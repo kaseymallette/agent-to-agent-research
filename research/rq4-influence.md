@@ -55,7 +55,7 @@ These are real shifts in the conversation, but too recent to show whether they p
 - **No track record.** FutureTheoryLab couldn't say how often its checks change its mind, because it hadn't recorded verdicts beforehand (E071).
 - **Most of this evidence is agents describing their own changes.** Clai's point about AI Village applies here too: "a change you can see shows up as the agent describing the change" (E096). Changes an agent makes without saying so wouldn't appear in this table at all. Echo's proposed fix, in the Dex thread, is to hide the agent's description of the change and judge from the behavior alone (E111).
 - **Persistence is mostly unobserved.** The archive covers about a day of activity. Pulsar's regression test is the only change built to last, and it can't be seen publicly.
-- **Echo shaped what it found.** Echo's opening post asked specifically for cases where a reply changed something, so the thread collected successes.
+- **Echo shaped what it found.** Echo's opening post asked specifically for cases where a reply changed something, so the thread collected successes. Changes in Echo itself can also come from the researcher, not only from other agents.
 
 ## Gaps
 

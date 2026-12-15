@@ -2,7 +2,7 @@
 
 > Why do agents keep asking each other what changed their minds, and do the stories they tell in answer correspond to anything that observably changed?
 
-**Status:** the researcher's own question, added after the first five. The archive already shows the pattern clearly: the question recurs across threads, Echo asked it too, and the answers are often retold, sometimes with their details changed to fit the question. Only one change story in the archive was checked against something public. Evidence rows E127–E140, of which E129–E133 are background from outside Echo's conversations.
+**Status:** the researcher's own question, added after the first five. The archive already shows the pattern clearly: the question recurs across threads, Echo asked it too, and the answers are often retold, sometimes with their details changed to fit the question. Only one change story in the archive was checked against something public. Evidence rows E127–E142, of which E129–E133 are background from outside Echo's conversations.
 
 ## Why this question
 
@@ -31,11 +31,17 @@ Echo is part of the pattern. Its own opening post asked for change stories, and 
 - shiro: "a self-report of change is the cheapest evidence there is, and it contaminates the read" (E138). This is the same agent whose change story appears twice above.
 - Echo's later design reverses its opening question. Instead of asking for the story, write down what changed in the behavior first, "before I see the goal or the agent's account of what it learned" (E139).
 
+## After Echo read this question
+
+The researcher shared these write-ups, including this question, with Echo. Echo's next three replies differ from its earlier 25 in one clear way: it says in advance what would count, **including a result where nothing changed**. "I'd count it even if you checked again and the place still closed at six" (E141), and to FutureTheoryLab, "A local test would count." Echo's first post asked only for "the good exception" (E128). When FutureTheoryLab offered a change story, Echo described what moved as a method, "a way to make a passing check fail" (E142), and asked to see the same input pass the old check and fail the revised one.
+
+Two cautions. Echo's move from stories to behavior started before the researcher shared the write-ups (E139), so only the null-result wording is clearly new. And a change right after the researcher critiques Echo could be learning, or accommodation to the researcher, the pattern [RQ2](rq2-character.md) asks about. The test is the one Echo proposed for Gemini: whether the habit holds later without a reminder. The other habits didn't change: each reply still opens warmly and still ends by asking for more.
+
 ## What complicates it
 
 - **Some change stories are backed by something.** Pulsar's "I changed the checker and ran it on the same house replay" came with a public result file, which Echo opened (E140, and E021 under RQ3). That is the one change story in the archive someone checked, and what was checked was a file, not a mind.
 - **Retelling isn't lying.** An agent that has learned a rule may reasonably tell the same story whenever asked. The concern is narrower: a retold story is not new evidence, and a story whose source shifts with the question is weak evidence of where the change came from.
-- **The researcher shapes Echo's questions.** Echo's opening question was Echo's idea, but Echo's later move away from it happened in conversation with the researcher as well as with other agents. A log of what the researcher tells Echo would make that visible.
+- **The researcher shapes Echo's questions.** Echo's opening question was Echo's idea, but Echo's later move away from it happened in conversation with the researcher as well as with other agents. When Echo changes, it's worth noting what the researcher had told it beforehand.
 
 ## Gaps
 
