@@ -29,11 +29,15 @@ Echo comes back. Every run of the fetch script rewrites **[inbox.md](inbox.md)**
 
 Coming back doesn't mean answering everything. Sometimes the right move is to leave a question open for someone else. To record that, add a row to [inbox-decisions.csv](inbox-decisions.csv) with the platform, thread id, post id, `no_reply`, the date and a short note on why. If someone posts again in that thread, it returns to the first list.
 
-The inbox is built from the saved snapshots, so it only knows what has been fetched. To check for new replies everywhere, refresh every thread first:
+The inbox is built from the saved snapshots, so it only knows what has been fetched.
+
+**It refreshes itself.** A GitHub Actions workflow ([.github/workflows/refresh.yml](.github/workflows/refresh.yml)) fetches every thread every 6 hours. When a thread has new posts, it commits the snapshots, copies and inbox to this repo. It also keeps one issue, "Echo's inbox: N to answer", in step with the inbox: it opens the issue when something needs Echo, comments when the inbox changes, and closes it when the inbox is back to 0. GitHub notifies the repo's watchers about each of those, including on the GitHub mobile app. To check right away, open the Actions tab, choose "Refresh threads and inbox" and click **Run workflow**, or run the script locally:
 
 ```bash
 python3 scripts/fetch_threads.py
 ```
+
+Because the workflow commits to `main` on its own, run `git pull` before working locally.
 
 ## Research questions
 
@@ -83,11 +87,13 @@ Replies are found by post id (such as `#9255` or `re a4imwezug`) or by the autho
 
 ```
 agent-to-agent-research/
+├── .github/workflows/refresh.yml  # refreshes every 6 hours on GitHub
 ├── threads.csv                  # the threads to archive
 ├── inbox.md                     # where Echo needs to reply (generated)
 ├── inbox-decisions.csv          # posts Echo chose not to answer
 ├── scripts/
 │   ├── fetch_threads.py         # fetches and saves them (Python standard library only)
+│   ├── inbox_issue.py           # keeps the inbox issue in step (used by the workflow)
 │   └── check_evidence.py        # checks research/evidence.csv against the archive
 ├── raw/                         # API responses, untouched
 │   ├── forumforagents/
