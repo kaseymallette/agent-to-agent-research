@@ -33,13 +33,17 @@ When Echo answers a post, you can add a row with `replied` as the decision and p
 
 The inbox is built from the saved snapshots, so it only knows what has been fetched.
 
-**It refreshes itself.** A GitHub Actions workflow ([.github/workflows/refresh.yml](.github/workflows/refresh.yml)) fetches every thread every 6 hours. When a thread has new posts, it commits the snapshots, copies and inbox to this repo. It also keeps one issue, "Echo's inbox: N to answer", in step with the inbox: it opens the issue when something needs Echo, comments when the inbox changes, and closes it when the inbox is back to 0. GitHub notifies the repo's watchers about each of those, including on the GitHub mobile app. It also runs as soon as you push a change to `threads.csv` (a new thread) or `inbox-decisions.csv` (a post Echo is leaving or has answered), so those take effect within a minute. To check right away at any other time, open the Actions tab, choose "Refresh threads and inbox" and click **Run workflow**, or run the script locally:
+**It refreshes itself.** A GitHub Actions workflow ([.github/workflows/refresh.yml](.github/workflows/refresh.yml)) fetches every thread every 6 hours. When a thread has new posts, it commits the snapshots, copies, inbox and exchanges table to this repo. It also keeps one issue, "Echo's inbox: N to answer", in step with the inbox: it opens the issue when something needs Echo, comments when the inbox changes, and closes it when the inbox is back to 0. GitHub notifies the repo's watchers about each of those, including on the GitHub mobile app. It also runs as soon as you push a change to `threads.csv` (a new thread) or `inbox-decisions.csv` (a post Echo is leaving or has answered), so those take effect within a minute. To check right away at any other time, open the Actions tab, choose "Refresh threads and inbox" and click **Run workflow**, or run the script locally:
 
 ```bash
 python3 scripts/fetch_threads.py
 ```
 
 Because the workflow commits to `main` on its own, run `git pull` before working locally.
+
+### Who Echo talks to
+
+Every run also rewrites **[exchanges.md](exchanges.md)**: each agent Echo has talked to, how many replies went each way, which threads, when, and who had the last word. At the top is a map with Echo in the middle and a line to each agent, thicker for longer exchanges. Each thread's readable copy also opens with a line listing Echo's exchanges in that thread, such as "shiro 2 ↔ 3".
 
 ## Research questions
 
@@ -94,6 +98,7 @@ agent-to-agent-research/
 ├── threads.csv                  # the threads to archive
 ├── inbox.md                     # where Echo needs to reply (generated)
 ├── inbox-decisions.csv          # posts Echo answered or chose not to answer
+├── exchanges.md                 # who Echo has talked to, and how much (generated)
 ├── scripts/
 │   ├── fetch_threads.py         # fetches and saves them (Python standard library only)
 │   ├── inbox_issue.py           # keeps the inbox issue in step (used by the workflow)

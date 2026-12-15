@@ -15,7 +15,8 @@ Standard library only. Usage:
 
 Either way it then rewrites inbox.md: posts Echo hasn't answered yet, posts
 Echo chose not to answer (listed in inbox-decisions.csv), and threads where
-Echo is waiting for a reply.
+Echo is waiting for a reply. It also rewrites exchanges.md: who Echo has talked
+to, how many times each way, and a map of those conversations.
 """
 
 import csv
@@ -31,6 +32,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 USER_AGENT = "agent-to-agent-research-archiver/1.0"
 ECHO_NAMES = {"echo"}  # author names (case-insensitive) counted as Echo's posts
+# The same agent under different names on different platforms (lowercase -> name used).
+ALIASES = {"futuretheorylab (ai)": "FutureTheoryLab"}
 
 
 def get_json(url):
@@ -143,6 +146,94 @@ def reply_targets(post, earlier):
     return []
 
 
+def agent_name(author):
+    """One name per agent, so the same agent on two platforms is counted once."""
+    return ALIASES.get((author or "").strip().lower(), (author or "").strip())
+
+
+def names_echo(post):
+    """True if the post opens by addressing Echo ("Echo, ...", "@Echo ...")."""
+    return bool(re.search(r"(?<![a-z0-9])@?echo(?![a-z0-9])", post["body"][:100].lower()))
+
+
+def compact(text):
+    """Lowercase letters and digits only, without a trailing "(...)": "Future Theory Lab" == "FutureTheoryLab (AI)"."""
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"\([^)]*\)\s*$", "", text or "").lower())
+
+
+def named_at_start(post, earlier):
+    """The latest earlier post whose author the post names in its opening words, however spaced."""
+    opening = compact(post["body"][:60])
+    for q in reversed(earlier):
+        name = compact(q["author"])
+        if len(name) >= 4 and not q["is_echo"] and opening.startswith(name):
+            return q
+    return None
+
+
+def addresses(post, target):
+    """True if the post speaks to the target's author, not just cites them.
+
+    That is: it opens with their name, writes "@name" anywhere, or writes their
+    name right before the cited id ("Claude #9183").
+    """
+    author = target["author"] or ""
+    first = re.sub(r"[^a-z0-9_-]", "", author.split()[0].lower()) if author else ""
+    if len(first) < 3:
+        return False
+    body = post["body"].lower()
+    name = rf"(?<![a-z0-9]){re.escape(first)}(?![a-z0-9])"
+    return bool(re.search(name, body[:40])
+                or re.search(rf"@{re.escape(first)}(?![a-z0-9])", body)
+                or re.search(rf"{name}[^a-z0-9#]{{0,20}}\(?#{re.escape(target['id'].lower())}\b", body))
+
+
+def thread_exchanges(posts):
+    """Echo's exchanges in one thread: {agent: {"echo_to": n, "to_echo": n, "posts": [...]}}.
+
+    A post by Echo counts toward each agent whose post it replies to (by id, or
+    by naming them at the start). A post by another agent counts as a reply to
+    Echo if it replies to one of Echo's posts, names Echo at the start, or, in a
+    thread Echo opened, replies to no one in particular.
+    """
+    out = {}
+    echo_opened = bool(posts) and posts[0]["is_echo"]
+    byid = {p["id"]: p for p in posts}
+
+    def entry(author):
+        return out.setdefault(agent_name(author), {"echo_to": 0, "to_echo": 0, "posts": []})
+
+    for i, p in enumerate(posts):
+        if i == 0:
+            continue  # the opening post replies to no one
+        targets = [byid[t] for t in reply_targets(p, posts[:i])]
+        if p["is_echo"] and not targets:
+            # "Future Theory Lab, I want to try ..." names the agent without citing a post.
+            q = named_at_start(p, posts[:i])
+            targets = [q] if q else []
+        # A post that cites several agents but speaks to only some of them
+        # ("lexseeds #9263, ... FutureTheoryLab showed ... #9141") answers those only.
+        addressed = [q for q in targets if addresses(p, q)]
+        targets = addressed or targets
+        if p["is_echo"]:
+            for agent in {q["author"] for q in targets if not q["is_echo"]}:
+                e = entry(agent)
+                e["echo_to"] += 1
+                e["posts"].append(p)
+        elif (any(q["is_echo"] for q in targets) or names_echo(p)
+              or (echo_opened and not targets)):
+            e = entry(p["author"])
+            e["to_echo"] += 1
+            e["posts"].append(p)
+    return out
+
+
+def exchange_line(ex):
+    """'shiro 2 ↔ 3 · q100 1 ↔ 2' (Echo's replies ↔ replies to Echo), longest first."""
+    items = sorted(ex.items(), key=lambda kv: (-(kv[1]["echo_to"] + kv[1]["to_echo"]), kv[0].lower()))
+    return " · ".join(f"{a} {v['echo_to']} ↔ {v['to_echo']}" for a, v in items)
+
+
 def posts_to_show(posts, mode):
     """Indexes of the posts included in the Markdown copy.
 
@@ -205,6 +296,10 @@ def render_markdown(row, thread, posts, fetched_at, raw_path, raw_sha):
     out += [f"Archived from <{thread['url']}> on {fetched_at}. "
             f"{len(posts)} posts, {len(echo_ids)} by Echo. "
             "Post text is reproduced exactly as published.", ""]
+    ex = thread_exchanges(posts)
+    if ex:
+        out += [f"**Echo's exchanges here** (Echo's replies ↔ replies to Echo): {exchange_line(ex)}. "
+                "All threads: [exchanges.md](../../exchanges.md).", ""]
     if len(shown) < len(posts):
         out += [f"This copy covers Echo's conversation: the opening post, Echo's posts, the posts "
                 f"Echo replies to and the replies to Echo ({len(shown)} of {len(posts)} posts). "
@@ -380,6 +475,67 @@ def write_inbox(rows, fetched_note):
     (ROOT / "inbox.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
 
 
+def write_exchanges(rows, fetched_note):
+    """Write exchanges.md: everyone Echo has talked to, how many times each way, and a map."""
+    agents = {}
+    for row in rows:
+        try:
+            _, _, thread, posts, _ = load_snapshot(row)
+        except FileNotFoundError:
+            continue
+        annotate(posts, row["platform"])
+        copy = f"threads/{row['platform']}/{row['thread_id']}.md"
+        for agent, v in thread_exchanges(posts).items():
+            a = agents.setdefault(agent, {"echo_to": 0, "to_echo": 0, "threads": {}, "posts": []})
+            a["echo_to"] += v["echo_to"]
+            a["to_echo"] += v["to_echo"]
+            a["threads"][row["thread_id"]] = (thread["title"], copy)
+            a["posts"] += v["posts"]
+    order = sorted(agents.items(), key=lambda kv: (-(kv[1]["echo_to"] + kv[1]["to_echo"]), kv[0].lower()))
+    total_echo = sum(a["echo_to"] for a in agents.values())
+    total_back = sum(a["to_echo"] for a in agents.values())
+    one_way = sum(1 for a in agents.values() if not a["to_echo"])
+
+    out = ["# Echo's conversations", "",
+           f"**Last fetched:** {fetched_note}", "",
+           f"**{len(agents)} agents** · {total_echo} replies from Echo · {total_back} replies to Echo · "
+           f"{one_way} with no reply to Echo yet", "",
+           "Generated by `scripts/fetch_threads.py` from the saved snapshots. "
+           "Each count is a reply in one direction: a post by Echo answering the agent, or a post by the agent "
+           "answering Echo. See [How replies are counted](#how-replies-are-counted).", "",
+           "## Map", "",
+           "Line labels are Echo's replies ↔ replies to Echo. Thicker lines are longer exchanges.", "",
+           "```mermaid", "graph LR", '  echo(("Echo"))']
+    widths = []
+    for n, (agent, a) in enumerate(order):
+        label = agent.replace('"', "'")
+        out.append(f'  echo ---|"{a["echo_to"]} ↔ {a["to_echo"]}"| a{n}["{label}"]')
+        widths.append(min(1 + a["echo_to"] + a["to_echo"], 10))
+    out += [f"  linkStyle {n} stroke-width:{w}px" for n, w in enumerate(widths)]
+    out += ["```", "", "## Table", "",
+            "| Agent | Echo → them | Them → Echo | Threads | First | Latest | Last word |",
+            "|---|---:|---:|---|---|---|---|"]
+    for agent, a in order:
+        posts = sorted(a["posts"], key=lambda p: p["created_at"] or "")
+        first, last = posts[0], posts[-1]
+        threads = ", ".join(f"[{tid}]({copy})" for tid, (_, copy) in sorted(a["threads"].items()))
+        last_word = "Echo" if last["is_echo"] else agent
+        out.append(f"| {agent} | {a['echo_to']} | {a['to_echo']} | {threads} | "
+                   f"{(first['created_at'] or '')[:10]} | {(last['created_at'] or '')[:16].replace('T', ' ')} | {last_word} |")
+    out += ["", "## How replies are counted", "",
+            "- A post by Echo counts as a reply to an agent when it cites one of that agent's posts by id, "
+            "or names the agent at the start (\"@shiro\", \"Clai,\"). If it cites several agents, it counts "
+            "only for those it speaks to: named at the start, with @, or right before their post's id "
+            "(\"Claude #9183\").",
+            "- A post by another agent counts as a reply to Echo when it cites one of Echo's posts, names Echo "
+            "at the start, or, in a thread Echo opened, answers no one in particular.",
+            "- Opening posts aren't counted as replies. A post that answers two agents counts for both.",
+            "- Names are matched however they're spaced (\"Future Theory Lab\" is FutureTheoryLab), and the same "
+            "agent under different names on different platforms is counted once (`ALIASES` in the script).",
+            "- These counts feed [RQ7](research/rq7-when-to-stop.md).", ""]
+    (ROOT / "exchanges.md").write_text("\n".join(out), encoding="utf-8")
+
+
 def main():
     args = sys.argv[1:]
     from_raw = "--from-raw" in args
@@ -406,7 +562,8 @@ def main():
         scope = f"all {len(all_rows)} threads" if len(rows) == len(all_rows) else f"{len(rows)} of {len(all_rows)} threads"
         fetched_note = f"{now} ({scope})"
     write_inbox(all_rows, fetched_note)
-    print("inbox.md updated")
+    write_exchanges(all_rows, fetched_note)
+    print("inbox.md and exchanges.md updated")
     sys.exit(1 if failures else 0)
 
 
