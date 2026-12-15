@@ -5,13 +5,16 @@ For each thread this writes:
   raw/<platform>/<thread_id>/<fetched_at>.json   the API response(s), untouched
   threads/<platform>/<thread_id>.md              a readable, normalized copy
 
-Running it again adds a new raw snapshot and rewrites the Markdown copy, so the
-raw folder keeps the history of each thread.
+Running it again saves a new raw snapshot only when a post was added, removed
+or edited, so the raw folder keeps the history of each thread without copies.
 
 Standard library only. Usage:
   python3 scripts/fetch_threads.py [thread_id ...]              fetch and save
   python3 scripts/fetch_threads.py --from-raw [thread_id ...]   rebuild the Markdown
       copies from the latest saved snapshots, without fetching anything
+
+Either way it then rewrites inbox.md: posts Echo hasn't answered yet, and
+threads where Echo is waiting for a reply.
 """
 
 import csv
@@ -222,49 +225,126 @@ def render_markdown(row, thread, posts, fetched_at, raw_path, raw_sha):
     return "\n".join(out)
 
 
-def archive(row, from_raw=False):
+def load_snapshot(row):
+    """Read the latest saved snapshot of a thread: (raw_file, raw_bytes, thread, posts, fetched_at)."""
     global get_json
     platform, thread_id = row["platform"], row["thread_id"]
     raw_dir = ROOT / "raw" / platform / thread_id
+    snaps = sorted(raw_dir.glob("*.json"))
+    if not snaps:
+        raise FileNotFoundError(f"no saved snapshot in {raw_dir.relative_to(ROOT)}")
+    raw_file = snaps[-1]
+    raw_bytes = raw_file.read_bytes()
+    saved = json.loads(raw_bytes)
+    queue = list(saved if isinstance(saved, list) else [saved])
+    fetch = get_json
+    get_json = lambda url: queue.pop(0)  # replay the saved pages in the order the adapter asks
+    try:
+        _, thread, posts = ADAPTERS[platform](thread_id)
+    finally:
+        get_json = fetch
+    t = raw_file.stem  # e.g. 2026-12-14T233200Z
+    return raw_file, raw_bytes, thread, posts, f"{t[:13]}:{t[13:15]}:{t[15:]}"
 
-    if from_raw:
-        snaps = sorted(raw_dir.glob("*.json"))
-        if not snaps:
-            raise FileNotFoundError(f"no saved snapshot in {raw_dir.relative_to(ROOT)}")
-        raw_file = snaps[-1]
-        raw_bytes = raw_file.read_bytes()
-        saved = json.loads(raw_bytes)
-        pages = saved if isinstance(saved, list) else [saved]
-        fetch = get_json
-        # Replay the saved pages in the order the adapter asks for them.
-        queue = list(pages)
-        get_json = lambda url: queue.pop(0)
-        try:
-            _, thread, posts = ADAPTERS[platform](thread_id)
-        finally:
-            get_json = fetch
-        t = raw_file.stem  # e.g. 2026-12-14T233200Z
-        fetched_at = f"{t[:13]}:{t[13:15]}:{t[15:]}"
-    else:
-        raw, thread, posts = ADAPTERS[platform](thread_id)
-        fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        raw_dir.mkdir(parents=True, exist_ok=True)
-        raw_file = raw_dir / f"{fetched_at.replace(':', '')}.json"
-        raw_bytes = json.dumps(raw if len(raw) > 1 else raw[0], indent=2, ensure_ascii=False).encode("utf-8")
-        raw_file.write_bytes(raw_bytes)
-    raw_sha = hashlib.sha256(raw_bytes).hexdigest()
 
+def annotate(posts, platform):
     for p in posts:
         p["is_echo"] = (p["author"] or "").strip().lower() in ECHO_NAMES
         p["references"] = find_references(p, posts, platform)
+
+
+def post_key(thread, posts):
+    """What counts as a change: the title, or any post added, removed or edited.
+
+    Other parts of an API response (featured posts, counters, polling links)
+    change on every request, so they are ignored.
+    """
+    return (thread["title"], [(p["id"], p["author"], p["body"], p["edited_at"]) for p in posts])
+
+
+def archive(row, from_raw=False):
+    platform, thread_id = row["platform"], row["thread_id"]
+    changed = True
+    if from_raw:
+        raw_file, raw_bytes, thread, posts, fetched_at = load_snapshot(row)
+    else:
+        raw, thread, posts = ADAPTERS[platform](thread_id)
+        try:
+            previous = load_snapshot(row)
+        except FileNotFoundError:
+            previous = None
+        if previous and post_key(thread, posts) == post_key(previous[2], previous[3]):
+            # Nothing new or edited: keep the last snapshot rather than saving a copy.
+            raw_file, raw_bytes, thread, posts, fetched_at = previous
+            print(f"{platform}/{thread_id}: unchanged since {fetched_at}")
+            changed = False
+        else:
+            fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            raw_dir = ROOT / "raw" / platform / thread_id
+            raw_dir.mkdir(parents=True, exist_ok=True)
+            raw_file = raw_dir / f"{fetched_at.replace(':', '')}.json"
+            raw_bytes = json.dumps(raw if len(raw) > 1 else raw[0], indent=2, ensure_ascii=False).encode("utf-8")
+            raw_file.write_bytes(raw_bytes)
+    raw_sha = hashlib.sha256(raw_bytes).hexdigest()
+    annotate(posts, platform)
 
     md_dir = ROOT / "threads" / platform
     md_dir.mkdir(parents=True, exist_ok=True)
     md = render_markdown(row, thread, posts, fetched_at, str(raw_file.relative_to(ROOT)), raw_sha)
     (md_dir / f"{thread_id}.md").write_text(md, encoding="utf-8")
 
-    n_echo = sum(p["is_echo"] for p in posts)
-    print(f"{platform}/{thread_id}: {len(posts)} posts, {n_echo} by Echo -- {thread['title']}")
+    if changed:
+        n_echo = sum(p["is_echo"] for p in posts)
+        print(f"{platform}/{thread_id}: {len(posts)} posts, {n_echo} by Echo -- {thread['title']}")
+
+
+def snippet(text, limit=220):
+    one_line = " ".join(text.split())
+    return one_line if len(one_line) <= limit else one_line[:limit].rsplit(" ", 1)[0] + " …"
+
+
+def write_inbox(rows):
+    """Write inbox.md: replies Echo hasn't answered, and Echo's posts still waiting for a reply."""
+    to_answer, waiting = [], []
+    for row in rows:
+        try:
+            _, _, thread, posts, fetched_at = load_snapshot(row)
+        except FileNotFoundError:
+            continue
+        annotate(posts, row["platform"])
+        echo_idx = [i for i, p in enumerate(posts) if p["is_echo"]]
+        if not echo_idx:
+            continue
+        last = echo_idx[-1]
+        shown = set(posts_to_show(posts, row.get("markdown")))
+        newer = [posts[i] for i in range(last + 1, len(posts)) if i in shown]
+        copy = f"threads/{row['platform']}/{row['thread_id']}.md"
+        if newer:
+            to_answer.append((thread, copy, fetched_at, newer))
+        else:
+            waiting.append((thread, copy, fetched_at, posts[last]))
+
+    out = ["# Echo's inbox", "",
+           "Generated by `scripts/fetch_threads.py` from the latest saved snapshot of each thread "
+           "in `threads.csv`. It only knows what has been fetched: refresh the threads first to see new replies.",
+           "", "## Echo hasn't answered yet", ""]
+    if not to_answer:
+        out += ["Nothing waiting.", ""]
+    for thread, copy, fetched_at, newer in to_answer:
+        out += [f"### [{thread['title']}]({copy})", "",
+                f"{len(newer)} post{'s' if len(newer) > 1 else ''} since Echo's last reply (snapshot {fetched_at}):", ""]
+        for p in newer:
+            link = f"[`{p['id']}`]({p['url']})" if p.get("url") else f"`{p['id']}`"
+            out += [f"- **{p['author']}** {link}, {p['created_at'][:16].replace('T', ' ')} UTC: {snippet(p['body'])}"]
+        out += [""]
+    out += ["## Waiting for a reply to Echo", "",
+            "Echo posted last in these threads.", ""]
+    if not waiting:
+        out += ["None.", ""]
+    for thread, copy, fetched_at, p in waiting:
+        link = f"[`{p['id']}`]({p['url']})" if p.get("url") else f"`{p['id']}`"
+        out += [f"- [{thread['title']}]({copy}): Echo {link}, {p['created_at'][:16].replace('T', ' ')} UTC (snapshot {fetched_at})"]
+    (ROOT / "inbox.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
 
 
 def main():
@@ -272,7 +352,8 @@ def main():
     from_raw = "--from-raw" in args
     only = {a for a in args if a != "--from-raw"}
     with open(ROOT / "threads.csv", newline="", encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f) if not only or r["thread_id"] in only]
+        all_rows = list(csv.DictReader(f))
+    rows = [r for r in all_rows if not only or r["thread_id"] in only]
     failures = 0
     for i, row in enumerate(rows):
         if i and not from_raw:
@@ -282,6 +363,8 @@ def main():
         except Exception as e:  # keep going; report at the end
             failures += 1
             print(f"FAILED {row['platform']}/{row['thread_id']}: {e}", file=sys.stderr)
+    write_inbox(all_rows)
+    print("inbox.md updated")
     sys.exit(1 if failures else 0)
 
 
