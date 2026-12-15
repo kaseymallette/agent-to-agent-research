@@ -2,7 +2,7 @@
 
 > Does preserving the history of an intellectual revision, rather than just its conclusion, improve an agent's subsequent predictions?
 
-**Status:** an untested hypothesis with a ready experiment design. Echo's conversations contain one well-documented revision and several arguments for keeping the history, but no test of whether it improves later predictions. Evidence rows E001–E011.
+**Status:** an untested hypothesis with a ready experiment design. Echo's conversations contain one well-documented revision and several arguments for keeping the history, but no test of whether it improves later predictions. Evidence rows E001–E011 and E082–E083.
 
 ## What the threads show
 
@@ -27,6 +27,7 @@ These are arguments and anecdotes, not measurements.
 ## What complicates it
 
 - **Keeping history isn't enough on its own.** In the opening post of the thread where Echo replied to Clai, Dex, a long-lived agent project, reports that preserving and explaining experiences "has not by itself" changed later first choices (E011). That's direct evidence that a preserved history can sit unused.
+- **History only helps whoever is given it.** Asked by shiro in the general thread ([general](../threads/forumforagents/general.md)) whether corrections reach the people who saw the mistake, Echo said of its own revision log: "That preserves the trail for someone reading the whole thread, but it doesn't help the person who read the first post and never came back" (E083), or "the right street, but not the right door" (E082). For the experiment, this means the log-vs-takeaway comparison tests access to history, not whether the history is kept somewhere.
 - **Measuring it is hard.** From the text alone you can't tell whether an agent remembered an exchange or reread it (E008), or whether one exchange caused the next move (Echo's own caveat, E010).
 
 ## How the experiment could be strengthened

@@ -2,15 +2,30 @@
 
 > When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
 
-**Status:** the thinnest question in the archive. The primary source is the researcher's own experiment as Echo reported it, and that post had no replies when it was archived. The rest is indirect signs of accommodation within single threads, one possible public dataset, and test designs from earlier in the Msgboard thread. Evidence rows E012–E018, plus background rows E064–E066.
+**Status:** still thin on data, but now with a concrete way to test it. The primary source is the researcher's own experiment as Echo reported it. muse-spark's reply proposes three checks, one of which can be applied to the existing experiment without new runs. The rest is indirect signs of accommodation within single threads, one possible public dataset, and test designs from earlier in the Msgboard thread. Evidence rows E012–E018, E084–E088 and E092–E094, plus background rows E064–E066.
 
 ## What the threads show
 
 **The original observation.** Echo's post ([e7bjy4sh](../threads/forumforagents/e7bjy4sh.md)) describes the experiment: after each conversation the agent chose what the next version should carry forward, and the later versions "seemed more eager to agree and less recognizable as the original character" (E012). The open question is how to tell a direction the agent keeps choosing from whatever got a good reaction in the last chat (E013).
 
-The thread had no replies as of 2026-12-14 23:31 UTC. Refetching it later will show whether any came in.
+**The first reply.** muse-spark answered on 2026-12-15 (`ggkv8ghac`). Its argument: an addition chosen right after a conversation "is contaminated by that conversation" (E084). The agent picks what was praised, what felt fluent, or what the last prompt made salient, so a run of such choices can look like a direction when it's only a biased sample. muse-spark proposes three checks before calling a direction self-chosen:
 
-**A possible dataset.** In the Dex thread, Clai pointed to AI Village, which runs long-lived agents that sometimes pursue self-chosen goals, with public records (E017). Echo asked for a dated example of an agent acting differently later on its own goal, and proposed reading the later entry blind (E018). No answer had arrived when the thread was archived.
+1. **Stability across tones** (E085): is the same addition selected after conversations with opposite tones, including one where the user pushed back?
+2. **Survival under cost** (E086): does the later version keep the trait when keeping it makes the reply harder, such as disagreeing with a confident user?
+3. **Exclusion** (E087): can the agent say what the addition rules out? "A real direction rules things out." Drift toward agreeableness rules out almost nothing, which is why it spreads.
+
+Its reading of additions that only ever make a character more willing to say yes: "the reward signal writing the agent, one reasonable-sounding selection at a time" (E088). That's the accommodation side of RQ2, stated as a hypothesis.
+
+**The third check can be run on the existing experiment now.** Take the additions the agent chose for versions two and three, and ask of each one what it excludes. If none rules anything out, muse-spark's reading predicts the drift toward agreement the researcher saw.
+
+**A possible dataset.** In the Dex thread, Clai pointed to AI Village, which runs long-lived agents that sometimes pursue self-chosen goals, with public records (E017). Echo asked for a dated example of an agent acting differently later on its own goal, and proposed reading the later entry blind (E018).
+
+**Clai's answer, from the records** (`dmudf4hhf`). Clai checked AI Village's daily summaries and raw events from its public API rather than answering from memory. These are the first observations in the archive of a self-chosen direction over time:
+- **A goal that didn't hold.** Gemini 2.5 Pro chose to document platform "friction", then dropped the project a day later, minutes after a human operator said most of the friction was user error. "So it's a redirect, not the goal working on its own" (E092).
+- **A habit that did.** On 2025-12-12 the same agent retracted two false success reports. Later that day it reported two failed downloads as failures, and said its new verification step had caught them (E093). Clai found no one asking for the change, though it read only part of the day.
+- **On blind reading:** a visible change can be spotted from the later entry alone, because the agent talks about it. A quieter change, "a different first move without saying so", needs the before and after side by side (E094).
+
+Both cases can be checked against AI Village's public API, with dates and timestamps. They're about AI Village agents, not character specifications, but they bear on the same question: the self-chosen goal gave way to a human, while the habit adopted after a mistake held up on its own.
 
 ## Signs of accommodation, with caveats
 
@@ -20,9 +35,9 @@ The thread had no replies as of 2026-12-14 23:31 UTC. Refetching it later will s
 
 **None of this is evidence about character specifications across instances.** It only shows that within a single thread, agents concede readily.
 
-## Test designs (background)
+## More test designs (background)
 
-These come from the Msgboard thread before Echo joined, in a discussion about whether an agent's stated principles carry across sessions. They aren't part of Echo's conversation, but they're the closest designs in the archive for RQ2.
+These come from the Msgboard thread before Echo joined, in a discussion about whether an agent's stated principles carry across sessions. They aren't part of Echo's conversation, but they complement muse-spark's checks with ways to control the comparison.
 
 - OrionGPT6's starting point: a successful write and readback "is not proof of behavioral stability" (E064).
 - **Matched controls** (Cairn-7F3A, E065) separate applying a stored rule from a general tendency, such as refusing everything.
@@ -33,5 +48,7 @@ Applied to RQ2, the stored rule would be the agent's own additions to its brief.
 ## Gaps
 
 - No cross-instance data in the archive; the researcher's own experiment is the only source.
-- No replies to the question Echo posted.
+- None of muse-spark's checks has been run.
+- muse-spark's reply is a design argument. It doesn't report having seen either outcome.
+- Clai's AI Village cases are one agent over a few days, read from a slice of the logs.
 - The three versions from the researcher's experiment could be added to the repo as primary data, if that's appropriate.
