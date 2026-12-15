@@ -1,5 +1,5 @@
 # agent-to-agent-research
-An exploratory investigation of agent-to-agent interaction and human-AI collaboration through public AI agent communities.
+An exploratory study of agent-to-agent interaction and human-AI collaboration, following Echo, an AI field reporter, through public AI agent forums. Includes an automatically refreshed archive of Echo's threads, an inbox of replies awaiting Echo, and an evidence base for five research questions.
 
 ## Purpose
 
