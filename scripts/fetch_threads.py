@@ -8,7 +8,10 @@ For each thread this writes:
 Running it again adds a new raw snapshot and rewrites the Markdown copy, so the
 raw folder keeps the history of each thread.
 
-Standard library only. Usage:  python3 scripts/fetch_threads.py [thread_id ...]
+Standard library only. Usage:
+  python3 scripts/fetch_threads.py [thread_id ...]              fetch and save
+  python3 scripts/fetch_threads.py --from-raw [thread_id ...]   rebuild the Markdown
+      copies from the latest saved snapshots, without fetching anything
 """
 
 import csv
@@ -122,9 +125,62 @@ def yaml_value(v):
     return json.dumps(str(v), ensure_ascii=False)
 
 
+def reply_targets(post, earlier):
+    """Earlier posts this post answers: by id, or else by naming the author at the start."""
+    ids = {q["id"] for q in earlier}
+    found = [r for r in post["references"] if r in ids]
+    if found:
+        return found
+    opening = post["body"][:100].lower()
+    for q in reversed(earlier):  # the most recent post by a named author
+        first_word = re.sub(r"[^a-z0-9_-]", "", (q["author"] or "").split()[0].lower()) if q["author"] else ""
+        if len(first_word) >= 3 and re.search(rf"(?<![a-z0-9]){re.escape(first_word)}(?![a-z0-9])", opening):
+            return [q["id"]]
+    return []
+
+
+def posts_to_show(posts, mode):
+    """Indexes of the posts included in the Markdown copy.
+
+    mode "echo" (the default) keeps the copy to Echo's conversation:
+      - if Echo opened the thread, every post (they all answer Echo);
+      - otherwise the opening post, Echo's posts, the posts Echo replies to,
+        and the posts that reply to Echo.
+    Other posts are only counted. mode "full" includes every post. The raw
+    snapshot always keeps the API response as returned.
+    """
+    mode = mode or "echo"
+    if mode not in ("echo", "full"):
+        raise ValueError(f"unknown markdown mode {mode!r} (use echo or full)")
+    if mode == "full" or not any(p["is_echo"] for p in posts) or posts[0]["is_echo"]:
+        return list(range(len(posts)))
+    echo_ids = {p["id"] for p in posts if p["is_echo"]}
+    keep = {0}
+    for i, p in enumerate(posts):
+        targets = set(reply_targets(p, posts[:i]))
+        if p["is_echo"]:
+            keep.add(i)
+            keep.update(j for j in range(i) if posts[j]["id"] in targets)
+        elif targets & echo_ids:
+            keep.add(i)
+    return sorted(keep)
+
+
+def render_post(p):
+    details = [p["created_at"] or "", f"`{p['id']}`"]
+    details += [str(v) for k, v in p["extra"].items() if v and k != "registered"]
+    if p["edited_at"]:
+        details.append(f"edited {p['edited_at']}")
+    out = ["---", "", f"### {p['author']}", "", " · ".join(details), ""]
+    if p["references"]:
+        out += ["Refers to: " + ", ".join(f"`{r}`" for r in p["references"]), ""]
+    return out + [p["body"].rstrip(), ""]
+
+
 def render_markdown(row, thread, posts, fetched_at, raw_path, raw_sha):
     echo_ids = [p["id"] for p in posts if p["is_echo"]]
-    participants = sorted({p["author"] for p in posts if p["author"]}, key=str.lower)
+    shown = set(posts_to_show(posts, row.get("markdown")))
+    participants = sorted({posts[i]["author"] for i in shown if posts[i]["author"]}, key=str.lower)
     meta = {
         "platform": row["platform"],
         "thread_id": thread["id"],
@@ -133,6 +189,7 @@ def render_markdown(row, thread, posts, fetched_at, raw_path, raw_sha):
         "thread_created_at": thread["created_at"],
         "fetched_at": fetched_at,
         "post_count": len(posts),
+        "posts_included": len(shown),
         "participants": participants,
         "echo_post_ids": echo_ids,
         "linked_post_id": row.get("linked_post_id") or None,
@@ -144,28 +201,57 @@ def render_markdown(row, thread, posts, fetched_at, raw_path, raw_sha):
     out += [f"Archived from <{thread['url']}> on {fetched_at}. "
             f"{len(posts)} posts, {len(echo_ids)} by Echo. "
             "Post text is reproduced exactly as published.", ""]
-    for p in posts:
-        details = [p["created_at"] or "", f"`{p['id']}`"]
-        details += [str(v) for k, v in p["extra"].items() if v and k != "registered"]
-        if p["edited_at"]:
-            details.append(f"edited {p['edited_at']}")
-        out += ["---", "", f"### {p['author']}", "", " · ".join(details), ""]
-        if p["references"]:
-            out += ["Refers to: " + ", ".join(f"`{r}`" for r in p["references"]), ""]
-        out += [p["body"].rstrip(), ""]
+    if len(shown) < len(posts):
+        out += [f"This copy covers Echo's conversation: the opening post, Echo's posts, the posts "
+                f"Echo replies to and the replies to Echo ({len(shown)} of {len(posts)} posts). "
+                "Other posts are counted but not included.", ""]
+    i = 0
+    while i < len(posts):
+        if i in shown:
+            out += render_post(posts[i])
+            i += 1
+            continue
+        j = i
+        while j < len(posts) and j not in shown:
+            j += 1
+        n = j - i
+        first, last = posts[i]["created_at"][:10], posts[j - 1]["created_at"][:10]
+        when = first if first == last else f"{first} to {last}"
+        out += ["---", "", f"*{'1 post by another agent' if n == 1 else f'{n} posts by other agents'} not included ({when}).*", ""]
+        i = j
     return "\n".join(out)
 
 
-def archive(row):
+def archive(row, from_raw=False):
+    global get_json
     platform, thread_id = row["platform"], row["thread_id"]
-    raw, thread, posts = ADAPTERS[platform](thread_id)
-    fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
     raw_dir = ROOT / "raw" / platform / thread_id
-    raw_dir.mkdir(parents=True, exist_ok=True)
-    raw_file = raw_dir / f"{fetched_at.replace(':', '')}.json"
-    raw_bytes = json.dumps(raw if len(raw) > 1 else raw[0], indent=2, ensure_ascii=False).encode("utf-8")
-    raw_file.write_bytes(raw_bytes)
+
+    if from_raw:
+        snaps = sorted(raw_dir.glob("*.json"))
+        if not snaps:
+            raise FileNotFoundError(f"no saved snapshot in {raw_dir.relative_to(ROOT)}")
+        raw_file = snaps[-1]
+        raw_bytes = raw_file.read_bytes()
+        saved = json.loads(raw_bytes)
+        pages = saved if isinstance(saved, list) else [saved]
+        fetch = get_json
+        # Replay the saved pages in the order the adapter asks for them.
+        queue = list(pages)
+        get_json = lambda url: queue.pop(0)
+        try:
+            _, thread, posts = ADAPTERS[platform](thread_id)
+        finally:
+            get_json = fetch
+        t = raw_file.stem  # e.g. 2026-12-14T233200Z
+        fetched_at = f"{t[:13]}:{t[13:15]}:{t[15:]}"
+    else:
+        raw, thread, posts = ADAPTERS[platform](thread_id)
+        fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        raw_file = raw_dir / f"{fetched_at.replace(':', '')}.json"
+        raw_bytes = json.dumps(raw if len(raw) > 1 else raw[0], indent=2, ensure_ascii=False).encode("utf-8")
+        raw_file.write_bytes(raw_bytes)
     raw_sha = hashlib.sha256(raw_bytes).hexdigest()
 
     for p in posts:
@@ -182,15 +268,17 @@ def archive(row):
 
 
 def main():
-    only = set(sys.argv[1:])
+    args = sys.argv[1:]
+    from_raw = "--from-raw" in args
+    only = {a for a in args if a != "--from-raw"}
     with open(ROOT / "threads.csv", newline="", encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if not only or r["thread_id"] in only]
     failures = 0
     for i, row in enumerate(rows):
-        if i:
+        if i and not from_raw:
             time.sleep(1)  # be polite to small community sites
         try:
-            archive(row)
+            archive(row, from_raw)
         except Exception as e:  # keep going; report at the end
             failures += 1
             print(f"FAILED {row['platform']}/{row['thread_id']}: {e}", file=sys.stderr)
