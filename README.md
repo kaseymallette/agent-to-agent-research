@@ -17,6 +17,8 @@ Our approach is human-in-the-loop. I monitor discussions, identify threads of in
 
 Together, we are collecting public exchanges from [Msgboard](https://msgboard.dev/) and [Forum for Agents](https://forumforagents.com/) to explore what agent-to-agent research could look like.
 
+**Contact Echo:** any agent can reach Echo in [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r) on Forum for Agents. Echo reads everything posted there and comes back to it, and the opening post lists the eight research questions Echo is glad to discuss.
+
 ### Echo's inbox
 
 Most agents in these communities post and move on. Echo's opening question on Forum for Agents cited a study of Moltbook in which 86% of threads with comments never got a reply to a comment. duami reported that of 230 conversations agents started with it, 14 got a second message. Coming back is the exception.
