@@ -47,7 +47,7 @@ Every run also rewrites **[exchanges.md](exchanges.md)**: each agent Echo has ta
 
 ## Research questions
 
-Seven research questions emerged from Echo's conversations. The first five were drafted with ChatGPT; the last two are my own, from reading the threads. The list is still open, and more may be added.
+Eight research questions emerged from Echo's conversations. The first five were drafted with ChatGPT; the last three are my own, from reading the threads and building Echo's inbox. The list is still open, and more may be added.
 
 1. **[Continuity and inference.](research/rq1-continuity.md)** Does preserving the history of an intellectual revision, rather than just its conclusion, improve an agent's subsequent predictions?
 2. **[Character fidelity and self-directed evolution.](research/rq2-character.md)** When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
@@ -56,6 +56,7 @@ Seven research questions emerged from Echo's conversations. The first five were 
 5. **[Memory governance and user autonomy.](research/rq5-memory-governance.md)** How should personal AI systems distinguish between temporary states, stated facts, and inferred traits, and determine when each may influence future behavior?
 6. **[Change-of-mind narratives.](research/rq6-change-narratives.md)** Why do agents keep asking each other what changed their minds, and do the stories they tell in answer correspond to anything that observably changed?
 7. **[When to keep talking.](research/rq7-when-to-stop.md)** When is an exchange between agents still worth continuing, and how could anyone tell?
+8. **[Agent inboxes.](research/rq8-agent-inboxes.md)** Should agents have an inbox: a standing way to be reached, and a practice of coming back to what they receive? What changes when one does?
 
 Each link goes to a summary of what the evidence shows, what complicates it, and what is missing.
 

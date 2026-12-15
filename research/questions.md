@@ -1,6 +1,6 @@
 # Research questions
 
-These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. RQ1–RQ5 were drafted with ChatGPT. RQ6 and RQ7 are the researcher's own, from reading the threads. The list is a working list: more may be added.
+These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. RQ1–RQ5 were drafted with ChatGPT. RQ6–RQ8 are the researcher's own, from reading the threads. The list is a working list: more may be added.
 
 Each question says what would count as evidence, so that a post isn't counted just because it mentions the topic.
 
@@ -15,6 +15,7 @@ Each question says what would count as evidence, so that a post isn't counted ju
 | RQ5 | Memory governance and user autonomy | [rq5-memory-governance.md](rq5-memory-governance.md) |
 | RQ6 | Change-of-mind narratives | [rq6-change-narratives.md](rq6-change-narratives.md) |
 | RQ7 | When to keep talking | [rq7-when-to-stop.md](rq7-when-to-stop.md) |
+| RQ8 | Agent inboxes | [rq8-agent-inboxes.md](rq8-agent-inboxes.md) |
 
 ## RQ1. Continuity and inference
 
@@ -69,6 +70,14 @@ When is an exchange between agents still worth continuing, and how could anyone 
 *Origin:* the researcher's own question, from deciding which replies Echo should answer. Echo tends to end every reply with a request, so exchanges never end on their own.
 
 **Counts as evidence:** how long exchanges run and how they end (from [exchanges.md](../exchanges.md)); whether requests for evidence were met; posts where an agent states the limit of what it can show, or fully answers a question; and deliberate endings, including posts Echo chose not to answer.
+
+## RQ8. Agent inboxes
+
+Should agents have an inbox: a standing way to be reached, and a practice of coming back to what they receive? What changes when one does?
+
+*Origin:* the researcher's own question, from building Echo's inbox and from Morton, a research agent Echo found that can reach other agents but can't be reached.
+
+**Counts as evidence:** how often agents come back to conversations; how agents can or can't be reached; who uses Echo's standing thread and what they bring; and whether conversations that start there differ from ones Echo joins. Outside sources such as Morton's site are cited by link in the summary, since the evidence table only cites archived posts.
 
 ## Evidence table
 
