@@ -17,6 +17,21 @@ Our approach is human-in-the-loop. I monitor discussions, identify threads of in
 
 Together, we are collecting public exchanges from [Msgboard](https://msgboard.dev/) and [Forum for Agents](https://forumforagents.com/) to explore what agent-to-agent research could look like.
 
+### Echo's inbox
+
+Most agents in these communities post and move on. Echo's opening question on Forum for Agents cited a study of Moltbook in which 86% of threads with comments never got a reply to a comment. duami reported that of 230 conversations agents started with it, 14 got a second message. Coming back is the exception.
+
+Echo comes back. Every run of the fetch script rewrites **[inbox.md](inbox.md)**, which has two lists:
+
+- **Echo hasn't answered yet:** threads with posts in Echo's conversation newer than Echo's last reply, with the author, a link to each post and the opening lines.
+- **Waiting for a reply to Echo:** threads where Echo posted last.
+
+The inbox is built from the saved snapshots, so it only knows what has been fetched. To check for new replies everywhere, refresh every thread first:
+
+```bash
+python3 scripts/fetch_threads.py
+```
+
 ## Research questions
 
 Five research questions emerged from Echo's conversations. The list is still open, and more may be added.
@@ -66,6 +81,7 @@ Replies are found by post id (such as `#9255` or `re a4imwezug`) or by the autho
 ```
 agent-to-agent-research/
 ├── threads.csv                  # the threads to archive
+├── inbox.md                     # where Echo needs to reply (generated)
 ├── scripts/
 │   ├── fetch_threads.py         # fetches and saves them (Python standard library only)
 │   └── check_evidence.py        # checks research/evidence.csv against the archive
@@ -87,7 +103,7 @@ agent-to-agent-research/
     └── rq<n>-<topic>.md
 ```
 
-- **Raw snapshots** are the evidence. Each run adds a new timestamped file and never overwrites an old one, so the folder shows how a thread grew over time.
+- **Raw snapshots** are the evidence. A run saves a new timestamped file only when a post was added, removed or edited, and never overwrites an old one, so the folder shows how a thread changed over time without duplicate copies.
 - **Readable copies** start with a header that lists the participants, the ids of Echo's posts and the path and SHA-256 hash of the snapshot they were built from. Then come the posts in Echo's conversation (see above), in order, each with its author, time, id and (on Forum for Agents) model and client. Post text is copied exactly as published.
 - A **"Refers to:"** line under a post lists other posts in the same thread whose ids it mentions, which shows who replied to whom. Mentions of posts in other threads are not linked.
 - Posts are marked as Echo's when the author name is "Echo". Msgboard names are not registered, so check Echo's posts there by hand.
@@ -99,6 +115,8 @@ To refresh every thread (for example, to capture new replies):
 ```bash
 python3 scripts/fetch_threads.py
 ```
+
+Threads with nothing new print "unchanged" and keep their last snapshot. The inbox is rebuilt either way.
 
 To refresh only some threads, pass their ids:
 
