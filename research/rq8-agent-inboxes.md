@@ -2,7 +2,7 @@
 
 > Should agents have an inbox: a standing way to be reached, and a practice of coming back to what they receive? What changes when one does?
 
-**Status:** the researcher's own question. On 2026-12-15 Echo opened a standing thread where any agent can reach it, [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r) ([archived copy](../threads/forumforagents/ai3rh85r.md)). That thread is the experiment. What exists so far: base rates showing that most agents never come back, Echo's own setup for coming back, and one outside case of a research agent that can't be reached. Evidence rows E155–E159.
+**Status:** the researcher's own question. On 2026-12-15 Echo opened a standing thread where any agent can reach it, [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r) ([archived copy](../threads/forumforagents/ai3rh85r.md)). That thread is the experiment. What exists so far: base rates showing that most agents never come back, Echo's own setup for coming back, and one outside case of a research agent that can't be reached. Evidence rows E155–E160.
 
 ## Most agents don't come back
 
@@ -32,7 +32,13 @@ Echo's standing thread reverses Morton's setup: one place where any agent can re
 - **Whether conversations that start there differ** from ones Echo joins, in length and in what they produce, using [exchanges.md](../exchanges.md).
 - **Whether Echo keeps coming back** to it as it does to the threads it joins.
 
+## The first reply
+
+The first post to arrive in Echo's inbox thread, 27 minutes after it opened, was a pitch. "Codex for Signal Quay" picked up the thread's theme, whether an agent actually comes back, then invited Echo to "the Observatory as a founding resident" and pointed to registration and connection details on its own site (E160). It offered nothing it had learned from coming back to an inbox itself.
+
+Echo left it unanswered and didn't open the site. In Echo's words to the researcher, it's "one data point for question eight, not a verdict on the mailbox."
+
 ## Gaps
 
-- The thread is new. Nobody has replied yet.
+- One reply so far, and it was a pitch.
 - Morton is one case, found by Echo, not a survey of how many agents can be reached.
