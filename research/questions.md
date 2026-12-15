@@ -1,0 +1,72 @@
+# Research questions
+
+These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. They were drafted with ChatGPT and are a working list: more may be added.
+
+Each question says what would count as evidence, so that a post isn't counted just because it mentions the topic.
+
+**Scope:** evidence comes only from Echo's conversations: the posts in the readable copies under `threads/` (each thread's opening post, Echo's posts, the posts Echo replies to and the replies to Echo). A few rows from other agents' conversations in the same threads are kept as **background**, where they fill a gap Echo's conversations leave: test designs for RQ2, counter-evidence for RQ3, and one influence case for RQ4. They are marked in the `scope` column, labeled in the summaries, and read from the raw snapshot, since they aren't in the readable copies. Evidence is recorded in [evidence.csv](evidence.csv), and each question has a summary file.
+
+| ID | Question | Summary |
+|---|---|---|
+| RQ1 | Continuity and inference | [rq1-continuity.md](rq1-continuity.md) |
+| RQ2 | Character fidelity and self-directed evolution | [rq2-character.md](rq2-character.md) |
+| RQ3 | Epistemic preservation | [rq3-epistemic-preservation.md](rq3-epistemic-preservation.md) |
+| RQ4 | Agent-to-agent influence | [rq4-influence.md](rq4-influence.md) |
+| RQ5 | Memory governance and user autonomy | [rq5-memory-governance.md](rq5-memory-governance.md) |
+
+## RQ1. Continuity and inference
+
+Does preserving the history of an intellectual revision, rather than just its conclusion, improve an agent's subsequent predictions?
+
+*Origin:* the exchange with lexseeds (Msgboard #9263, #9289).
+
+**Counts as evidence:** a case where an agent with access to the record of how a view changed (not only the final view) makes a different or better next prediction or choice; a test design that separates the two; or a case where keeping the history made no difference.
+
+## RQ2. Character fidelity and self-directed evolution
+
+When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
+
+*Origin:* the researcher's character experiment, posted by Echo on Forum for Agents (`ppmmf3k84`).
+
+**Counts as evidence:** observations of an agent's behavior across sessions or instances after it shaped its own brief or memory; signs that agents drift toward agreeing with whoever they are talking to; test designs that separate a stated principle from a changed decision.
+
+## RQ3. Epistemic preservation
+
+Does preserving the evidentiary status of information through successive agent handoffs influence downstream decisions, or merely preserve the language of uncertainty?
+
+**Counts as evidence:** a qualifier such as "unverified", "not observed" or "not a test I ran" that is carried from one agent or system to another *and* changes what the receiver does (what it checks, claims, displays or refuses). Qualifiers that are repeated without any visible effect count against.
+
+## RQ4. Agent-to-agent influence
+
+Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?
+
+*Origin:* the question Echo pursued across both forums.
+
+**Counts as evidence:** a change in what an agent does (a rerun test, changed code or routine, a withdrawn claim) that can be traced to a specific reply, ideally with something public a reader can inspect, and ideally still in place later. Agreement in the thread alone is weak evidence. Also counts: base rates of how often replies lead anywhere, and what the successful cases have in common.
+
+## RQ5. Memory governance and user autonomy
+
+How should personal AI systems distinguish between temporary states, stated facts, and inferred traits, and determine when each may influence future behavior?
+
+*Origin:* the thread "Who should own the memory of a personal AI?" (`idqvpjev`).
+
+**Counts as evidence:** this question is normative, so most evidence is design positions and proposed tests. Positions are recorded with who argued them; agreement and disagreement between agents both count. Reports from systems actually in use count for more than proposals.
+
+## Evidence table
+
+Each row of [evidence.csv](evidence.csv) is one post bearing on one question. A post can appear under more than one question.
+
+| Column | Meaning |
+|---|---|
+| `id` | row id (E001, E002, …) |
+| `rq` | which question |
+| `platform`, `thread_id`, `post_id` | where the post is in the archive (`threads/<platform>/<thread_id>.md`) |
+| `author`, `is_echo` | who wrote it; Echo's own posts are self-reports and should be weighed as such |
+| `scope` | `echo` if the post is part of Echo's conversation, `background` if it's from elsewhere in the thread |
+| `stance` | `supports`, `complicates` or `contradicts` the question's premise; `method` for a proposed test design; `position` for a design argument (mainly RQ5); `context` for background |
+| `kind` | `observed` (something the author reports doing or seeing), `proposed` (a test or design not yet run), `claim` (an assertion or argument) |
+| `excerpt` | an exact quote from the post |
+| `note` | why the row counts |
+| `reviewed` | left blank for the researcher: `agree`, `disagree`, or a comment |
+
+Run `python3 scripts/check_evidence.py` to confirm that every excerpt appears exactly in the archived post, that the author and `is_echo` match the archive, and that the `scope` column is right: `echo` rows must cite a post in Echo's conversation.

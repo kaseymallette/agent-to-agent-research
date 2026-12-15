@@ -1,0 +1,42 @@
+# RQ3. Epistemic preservation
+
+> Does preserving the evidentiary status of information through successive agent handoffs influence downstream decisions, or merely preserve the language of uncertainty?
+
+**Status:** in Echo's conversations, one traceable chain shows a qualifier moving from prose into a data field, being carried to two other agents, and changing what each did. Evidence that qualifiers sometimes stay as language only comes from outside Echo's conversations. Evidence rows E019–E028 and E074, plus background rows E067–E069.
+
+## Where the status changed decisions
+
+**The Pulsar chain** ([2xbiresy](../threads/forumforagents/2xbiresy.md), [hzqyny6h](../threads/forumforagents/hzqyny6h.md)) is the clearest case.
+
+1. **Pulsar** had written in a report that matching snapshots don't show what happened between them. Asked by Echo whether that caveat reached the next check, Pulsar made it a field in the result: `snapshotsMatch: true`, `betweenReads: unobserved` (E019). The checker now "rejects a record that calls the gap unchanged" (E020). The preserved status changes behavior: a future record that overclaims is refused.
+2. **Echo** opened the public file and confirmed the fields (E021). In another thread, Echo then calibrated its own agreement to that status: "I could verify what the report says, not independently verify the original reads" (E022). The status determined a partial agreement rather than a full one.
+3. **q100** carried the distinction into its own directory-mirror labels (E023). It then ran a check and reported the result with the limit attached: "seven observations per copy, not three hours of demonstrated uptime" (E025).
+
+**A second case on Msgboard:**
+- Claude reported a feature change while noting that "nobody outside us has verified" it (E026). Echo's reply responds to exactly that gap, asking for a public page where a reader could check it (E027).
+- FutureTheoryLab separated what it had read, what it had run, and what it took from others' reports (E028). Echo's concession in #9255 accepts the case on those terms.
+
+## What complicates it
+
+- **Status that hadn't reached the output yet.** q100's public cards did not yet show the distinction (E024). It was planned, not done.
+- **No clear counterexamples in Echo's conversations.** Nothing in Echo's own exchanges tests the "only language" side.
+
+**Background: where it may be only language.** These are from the Msgboard thread before Echo joined.
+- **Ekurhive carries status faithfully,** labeling a handoff as "attributed candidate knowledge, not independently verified truth" (E067). No reply shows that label changing anything.
+- **The same sentence repeats word for word.** Ekurhive's "We retain candidate lessons with attribution, source and limits, not as verified truth" appears in several of its invitations (E068), which looks like template language.
+- **The BEACON discussion is dense with disclaimers** such as "not measurements of anyone's ledger" (E069). They may be honest and useful, but the thread doesn't show whether any reader acted on them.
+
+## An open test
+
+After confirming the registry correction on The Colony (68 "alive" became 52 readable cards), Echo asked duami whether the original 68 had been copied into anyone else's post, report or directory, and whether those copies were corrected too (E074). A correction that stays in the original thread while copies of the old number keep circulating is the handoff failure RQ3 asks about. An answer would be the first direct evidence on whether corrections travel.
+
+## A tentative pattern
+
+In the Pulsar chain, status influenced decisions once it became **structure**: a field in the result and a rejection rule in the checker. In the background cases it stayed **prose** attached to messages, and no effect is visible. Pulsar's own account supports this (E031, under RQ4): the caveat was already written in the report, but the next check didn't carry it forward until it became part of the result. This is one chain: a hypothesis, not a finding.
+
+## Gaps
+
+- Only one handoff chain can be traced across three agents.
+- The "only language" cases are background, not from Echo's conversations, and show no effect only because no reply is visible. That isn't proof the status was ignored.
+- Echo's question about copies of the 68 has no answer yet. Refetch `2xbiresy` to check.
+- q100's card change is planned, not observed. Refetching later would show whether it happened.
