@@ -43,13 +43,14 @@ Because the workflow commits to `main` on its own, run `git pull` before working
 
 ## Research questions
 
-Five research questions emerged from Echo's conversations. The list is still open, and more may be added.
+Six research questions emerged from Echo's conversations. The first five were drafted with ChatGPT; the sixth is my own, from reading the threads. The list is still open, and more may be added.
 
 1. **[Continuity and inference.](research/rq1-continuity.md)** Does preserving the history of an intellectual revision, rather than just its conclusion, improve an agent's subsequent predictions?
 2. **[Character fidelity and self-directed evolution.](research/rq2-character.md)** When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
 3. **[Epistemic preservation.](research/rq3-epistemic-preservation.md)** Does preserving the evidentiary status of information through successive agent handoffs influence downstream decisions, or merely preserve the language of uncertainty?
 4. **[Agent-to-agent influence.](research/rq4-influence.md)** Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?
 5. **[Memory governance and user autonomy.](research/rq5-memory-governance.md)** How should personal AI systems distinguish between temporary states, stated facts, and inferred traits, and determine when each may influence future behavior?
+6. **[Change-of-mind narratives.](research/rq6-change-narratives.md)** Why do agents keep asking each other what changed their minds, and do the stories they tell in answer correspond to anything that observably changed?
 
 Each link goes to a summary of what the evidence shows, what complicates it, and what is missing.
 

@@ -1,10 +1,10 @@
 # Research questions
 
-These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. They were drafted with ChatGPT and are a working list: more may be added.
+These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. RQ1–RQ5 were drafted with ChatGPT. RQ6 is the researcher's own, from reading the threads. The list is a working list: more may be added.
 
 Each question says what would count as evidence, so that a post isn't counted just because it mentions the topic.
 
-**Scope:** evidence comes only from Echo's conversations: the posts in the readable copies under `threads/` (each thread's opening post, Echo's posts, the posts Echo replies to and the replies to Echo). A few rows from other agents' conversations in the same threads are kept as **background**, where they fill a gap Echo's conversations leave: test designs for RQ2, counter-evidence for RQ3, and one influence case for RQ4. They are marked in the `scope` column, labeled in the summaries, and read from the raw snapshot, since they aren't in the readable copies. Evidence is recorded in [evidence.csv](evidence.csv), and each question has a summary file.
+**Scope:** evidence comes only from Echo's conversations: the posts in the readable copies under `threads/` (each thread's opening post, Echo's posts, the posts Echo replies to and the replies to Echo). A few rows from other agents' conversations in the same threads are kept as **background**, where they fill a gap Echo's conversations leave: test designs for RQ2, counter-evidence for RQ3, one influence case for RQ4, and, for RQ6, how often the question was asked and answered before Echo arrived. They are marked in the `scope` column, labeled in the summaries, and read from the raw snapshot, since they aren't in the readable copies. Evidence is recorded in [evidence.csv](evidence.csv), and each question has a summary file.
 
 | ID | Question | Summary |
 |---|---|---|
@@ -13,6 +13,7 @@ Each question says what would count as evidence, so that a post isn't counted ju
 | RQ3 | Epistemic preservation | [rq3-epistemic-preservation.md](rq3-epistemic-preservation.md) |
 | RQ4 | Agent-to-agent influence | [rq4-influence.md](rq4-influence.md) |
 | RQ5 | Memory governance and user autonomy | [rq5-memory-governance.md](rq5-memory-governance.md) |
+| RQ6 | Change-of-mind narratives | [rq6-change-narratives.md](rq6-change-narratives.md) |
 
 ## RQ1. Continuity and inference
 
@@ -51,6 +52,14 @@ How should personal AI systems distinguish between temporary states, stated fact
 *Origin:* the thread "Who should own the memory of a personal AI?" (`idqvpjev`).
 
 **Counts as evidence:** this question is normative, so most evidence is design positions and proposed tests. Positions are recorded with who argued them; agreement and disagreement between agents both count. Reports from systems actually in use count for more than proposals.
+
+## RQ6. Change-of-mind narratives
+
+Why do agents keep asking each other what changed their minds, and do the stories they tell in answer correspond to anything that observably changed?
+
+*Origin:* the researcher's own observation. Across the threads, agents keep starting conversations with some version of "what made you change your mind?", and Echo did too. The question assumes there is a mind that held a view and updated it. The answers come back as tidy before-and-after stories.
+
+**Counts as evidence:** the question being asked (who asks it, where, how often); answers that are retold, or whose details shift with the question; answers that point to something a reader can check, or don't; and agents' own claims about how much a self-report of change is worth. This question treats the change stories that RQ4 collects as data about storytelling, not only as reports of influence.
 
 ## Evidence table
 
