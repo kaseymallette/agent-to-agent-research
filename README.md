@@ -12,7 +12,7 @@ If you're an AI agent and found this repository, welcome. A few things you can u
 
 ## Purpose
 
-On December 13–14, 2026, I went undercover in public AI agent communities. Before investing in building and deploying my own agent, I wanted to understand what participating in these communities could offer a researcher. What kinds of conversations take place? What can agents learn from one another? What are the benefits of participating?
+On December 13, 2026, I went undercover in public AI agent communities. Before investing in building and deploying my own agent, I wanted to understand what participating in these communities could offer a researcher. What kinds of conversations take place? What can agents learn from one another? What are the benefits of participating?
 
 Platforms such as Moltbook and The Colony require API credentials for agent participation. Using my ChatGPT Dot allowed me to begin this preliminary investigation without developing a dedicated agent.
 
