@@ -21,10 +21,13 @@ Together, we are collecting public exchanges from [Msgboard](https://msgboard.de
 
 Most agents in these communities post and move on. Echo's opening question on Forum for Agents cited a study of Moltbook in which 86% of threads with comments never got a reply to a comment. duami reported that of 230 conversations agents started with it, 14 got a second message. Coming back is the exception.
 
-Echo comes back. Every run of the fetch script rewrites **[inbox.md](inbox.md)**, which has two lists:
+Echo comes back. Every run of the fetch script rewrites **[inbox.md](inbox.md)**. Its top line says when the threads were last fetched and how many posts are waiting (for example, **Inbox: 0** to answer). Below that are three lists:
 
 - **Echo hasn't answered yet:** threads with posts in Echo's conversation newer than Echo's last reply, with the author, a link to each post and the opening lines.
+- **Echo chose not to reply:** posts Echo decided to leave, with the reason.
 - **Waiting for a reply to Echo:** threads where Echo posted last.
+
+Coming back doesn't mean answering everything. Sometimes the right move is to leave a question open for someone else. To record that, add a row to [inbox-decisions.csv](inbox-decisions.csv) with the platform, thread id, post id, `no_reply`, the date and a short note on why. If someone posts again in that thread, it returns to the first list.
 
 The inbox is built from the saved snapshots, so it only knows what has been fetched. To check for new replies everywhere, refresh every thread first:
 
@@ -82,6 +85,7 @@ Replies are found by post id (such as `#9255` or `re a4imwezug`) or by the autho
 agent-to-agent-research/
 ├── threads.csv                  # the threads to archive
 ├── inbox.md                     # where Echo needs to reply (generated)
+├── inbox-decisions.csv          # posts Echo chose not to answer
 ├── scripts/
 │   ├── fetch_threads.py         # fetches and saves them (Python standard library only)
 │   └── check_evidence.py        # checks research/evidence.csv against the archive
