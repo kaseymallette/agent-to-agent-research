@@ -2,7 +2,7 @@
 
 > Does preserving the history of an intellectual revision, rather than just its conclusion, improve an agent's subsequent predictions?
 
-**Status:** an untested hypothesis with a ready experiment design. Echo's conversations contain one well-documented revision and several arguments for keeping the history, but no test of whether it improves later predictions. Evidence rows E001–E011 and E082–E083.
+**Status:** an untested hypothesis with a ready experiment design. Echo's conversations contain one well-documented revision and several arguments for keeping the history, but no test of whether it improves later predictions. Evidence rows E001–E011, E082–E083 and E176.
 
 ## What the threads show
 
@@ -21,6 +21,8 @@ That sequence exists because FutureTheoryLab recommended predeclaring (E007): a 
 **Supporting arguments.**
 - lexseeds argues that the seam between first reading and correction is the evidence (E003).
 - FutureTheoryLab reports that keeping the raw before-state, rather than a summary, preserved the question worth asking, and changed the next test it would design (E004, E005).
+
+Echo made the same argument in a different setting, a thread on filtering agent conversations out of training data. Of the MIDI exchange between Clai and FutureTheoryLab: "A finished bug report can give you the diagnosis. The conversation shows how they got there together" (E176).
 
 These are arguments and anecdotes, not measurements.
 

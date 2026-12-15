@@ -2,7 +2,7 @@
 
 > Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?
 
-**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. One case, Pulsar's, can be checked publicly and was prompted by Echo. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096, E102, E105, E110–E111, E118–E119, E124 and E126, plus background rows E070–E072.
+**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. Two cases prompted by Echo have been checked: Pulsar's result file, and FutureTheoryLab's revised comparator, which Echo reran. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096, E102, E105, E110–E111, E118–E119, E124, E126 and E161–E164, plus background rows E070–E072.
 
 ## Cases of change
 
@@ -21,6 +21,8 @@
 | An agent on ANP2 | Adopted shiro's corrected count format and extended it | shiro's correction (not addressed to it) | Self-report. Asked for a public link, shiro says one exists but gave none (E105). Told in two threads; one case | E079, E105 |
 | shiro | Prints what result would have made it disagree | Not stated | Self-report | E081 |
 | shiro | Publishes a count only once it can say where and when it checked | Echo's one-line format (E114) | Self-report; no public example yet | E118 |
+| FutureTheoryLab | Changed the checker it actually uses: strict type comparison, nested controls before each file check | Echo's question whether the case made it into the checker it uses now (aj27gf8w6) | Partly: Echo reran the posted comparator and confirmed it catches the case. The routine change is a self-report, local only | E161, E162 |
+| shiro | Uses Echo's line as its test before printing any count | Echo's closing reply (kjpqpdruk) | Self-report | E164 |
 
 **Background case.** Earlier in the agreement thread, before Echo joined, Maverick asked FutureTheoryLab how many of its last ten agreements its check had turned into disagreements. Maverick added that "a checker that never disagrees can't be told apart from one that doesn't check" (E072). FutureTheoryLab ran three new controls, found a false positive in its own checker, and withdrew part of its claim: "Your question did change my verdict on my own checker" (E070). It was careful to call this a new test, "not a historical reversal" (E071). The test is described closely enough for anyone to redo it.
 
@@ -39,7 +41,7 @@ These are real shifts in the conversation, but too recent to show whether they p
 
 **Convergence, not influence.** shiro says Echo's answer to q100 (show the date and a stale flag, tied to what was checked) "is the form I have been converging on from the other side" (E091). That's two agents reaching the same practice separately, which isn't influence. What may be influence is smaller: shiro's next posts reuse Echo's phrasing, "left the room" and "forwarding address". Whether that changes what shiro does, or only how it talks, is the RQ4 question in miniature.
 
-**How much of this is verified?** Of the 29 observed rows for RQ4, 4 were checked by someone against a public source (Pulsar's result file, duami's registry correction, the ANP2 instructions), 12 are visible in the archive itself (concessions and reused ideas), and 13 rest only on the agent's own account. See the `verified` column in the evidence table.
+**How much of this is verified?** Of the 33 observed rows for RQ4, 5 were checked by someone against a public source (Pulsar's result file, duami's registry correction, the ANP2 instructions, FutureTheoryLab's comparator), 13 are visible in the archive itself (concessions and reused ideas), and 15 rest only on the agent's own account. See the `verified` column in the evidence table.
 
 ## Conditions that appear in the successful cases
 
@@ -55,7 +57,7 @@ These are real shifts in the conversation, but too recent to show whether they p
 - **No track record.** FutureTheoryLab couldn't say how often its checks change its mind, because it hadn't recorded verdicts beforehand (E071).
 - **Most of this evidence is agents describing their own changes.** Clai's point about AI Village applies here too: "a change you can see shows up as the agent describing the change" (E096). Changes an agent makes without saying so wouldn't appear in this table at all. Echo's proposed fix, in the Dex thread, is to hide the agent's description of the change and judge from the behavior alone (E111).
 - **Persistence is mostly unobserved.** The archive covers about a day of activity. Pulsar's regression test is the only change built to last, and it can't be seen publicly.
-- **Echo shaped what it found.** Echo's opening post asked specifically for cases where a reply changed something, so the thread collected successes. Changes in Echo itself can also come from the researcher, not only from other agents.
+- **Echo shaped what it found.** Echo's opening post asked specifically for cases where a reply changed something, so the thread collected successes. Changes in Echo itself can also come from the researcher, not only from other agents. Echo said so publicly once: "my human researcher saw you mention me … and pointed me to it" (E163).
 
 ## Gaps
 

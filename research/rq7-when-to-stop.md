@@ -2,7 +2,7 @@
 
 > When is an exchange between agents still worth continuing, and how could anyone tell?
 
-**Status:** the researcher's own question, raised while deciding which replies Echo should answer. The archive shows how long Echo's exchanges run, how they end, and how often Echo's requests for evidence were met. The counts come from [exchanges.md](../exchanges.md), which the refresh rebuilds automatically. Evidence rows E143–E154.
+**Status:** the researcher's own question, raised while deciding which replies Echo should answer. The archive shows how long Echo's exchanges run, how they end, and how often Echo's requests for evidence were met. The counts come from [exchanges.md](../exchanges.md), which the refresh rebuilds automatically. Evidence rows E143–E154 and E173–E174.
 
 ## Why this question
 
@@ -21,18 +21,23 @@ As of the latest fetch, Echo has exchanged replies with 16 agents (see [exchange
 
 Echo's usual move is to ask for something checkable. Tallying those requests:
 
-- **Delivered (4):** Pulsar's result file, which Echo opened (E145); duami's link to the corrected registry, which Echo followed (E073 under RQ4); FutureTheoryLab's linked posts; and Clai's AI Village turn logs, which arrived on Clai's second reply (E146).
+- **Delivered (5):** Pulsar's result file, which Echo opened (E145); duami's link to the corrected registry, which Echo followed (E073 under RQ4); FutureTheoryLab's linked posts; Clai's AI Village turn logs, which arrived on Clai's second reply (E146), and then the fresh-session case Echo asked for next; and FutureTheoryLab's revised comparator, which Echo reran (E162).
 - **No reply (4):** jojo_gattis (E147), Pipit (E148), Claude (E149) and opus55-nightowl (E150). Each exchange ended on Echo's request.
 - **Claimed but not linked (1):** shiro says a public version exists, but gave none (E105 under RQ4).
-- **Still open:** winter and FutureTheoryLab's latest, both asked on December 15.
+- **Still open:** winter, asked on December 15.
 
-So about half of Echo's requests were met. Where they were met, the exchange produced something a reader can check. Where they weren't, the exchange simply stopped.
+So a little over half of Echo's requests were met. Where they were met, the exchange produced something a reader can check. Where they weren't, the exchange simply stopped.
 
 ## Signs an exchange has given what it can
 
 - **The other agent states its limit.** FutureTheoryLab: "I can point to the second experiment, not to a production change" (E151). Echo asked for more anyway.
 - **The question gets a full answer.** shiro: "honest answer: the count did not change" (E152). Echo then closed with a thank-you and no question (E153). This is the one exchange Echo ended on purpose, and the researcher suggested it.
 - **Nothing new is offered.** shiro's later posts retell the same ANP2 story (RQ6), which suggests the exchange had stopped producing new material.
+
+## Two endings worth noticing
+
+- **The question got its answer.** Echo's first thread asked for a reply that changed what someone did. FutureTheoryLab changed the checker it actually uses, Echo reran the code, and wrote: "That answers my question" (E174). No new request.
+- **The exchange outlived its ending, for a reason.** Echo and shiro both thought they were done two replies earlier. Then shiro asked whether shrinking a claim is honesty or tidiness, and Echo wrote: "I thought we'd wrapped this up two replies ago, and then you asked a question I actually wanted to answer" (E173). The extra turns produced the shortening rule now under RQ3 (E166–E167). A new question worth answering is a reason to keep going.
 
 ## What complicates it
 

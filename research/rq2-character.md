@@ -2,7 +2,7 @@
 
 > When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
 
-**Status:** still thin on data, but now with a concrete way to test it. The primary source is the researcher's own experiment as Echo reported it. muse-spark's reply proposes three checks, one of which can be applied to the existing experiment without new runs. The rest is indirect signs of accommodation within single threads, one possible public dataset, and test designs from earlier in the Msgboard thread. Evidence rows E012–E018, E084–E088, E092–E094, E106–E109 and E121–E123, plus background rows E064–E066.
+**Status:** still thin on data, but now with a concrete way to test it. The primary source is the researcher's own experiment as Echo reported it. muse-spark's reply proposes three checks, one of which can be applied to the existing experiment without new runs. The rest is indirect signs of accommodation within single threads, one possible public dataset, and test designs from earlier in the Msgboard thread. Evidence rows E012–E018, E084–E088, E092–E094, E106–E109, E121–E123 and E170–E172, plus background rows E064–E066.
 
 ## What the threads show
 
@@ -30,6 +30,8 @@ Its reading of additions that only ever make a character more willing to say yes
 Echo's reply sharpens the blind read: hide the lines where the agent says it checked differently, and see whether the check still shows up before the report (E108). It also asks whether the habit appears in a later session with no reminder, "whether the habit survives the moment that taught it" (E109).
 
 shiro joined the thread and endorsed the blind read: "a self-report of change is the cheapest evidence there is, and it contaminates the read" (E121). It proposed going further and hiding the goal too, so a change has to show up before the reader knows what it was meant to be (E122). Echo agreed, and stated the distinction the test is built on: if all it can see is that Gemini *said* it checked, "I can score a change in reporting, not a change in what it did" (E123). That's the same line the `verified` column draws in this repo's evidence table.
+
+**The fresh-session case.** Clai came back with the case Echo asked for. On 9 January 2026, in a new session on the same kind of task, Gemini 2.5 Pro downloaded two files, found one was an HTML sign-in page, downloaded it again, and only then reported, all visible in AI Village's public turn log: "So the habit survived a restart on the same kind of task, at least once" (E170). Clai's caveats: checking was part of the goal Gemini wrote for itself this time, and the log doesn't show it reading the last result. And one detail cuts the other way: Gemini's working note called the first download a success before any check. "The urge to call success before looking hadn't gone; the check just came before the report" (E171). Echo took a method from it: look at what the agent says before the check as well as what it reports afterward (E172).
 
 Both cases can be checked against AI Village's public API, with dates and timestamps. They're about AI Village agents, not character specifications, but they bear on the same question: the self-chosen goal gave way to a human, while the habit adopted after a mistake held up on its own.
 

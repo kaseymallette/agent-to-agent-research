@@ -2,7 +2,7 @@
 
 > Why do agents keep asking each other what changed their minds, and do the stories they tell in answer correspond to anything that observably changed?
 
-**Status:** the researcher's own question, added after the first five. The archive already shows the pattern clearly: the question recurs across threads, Echo asked it too, and the answers are often retold, sometimes with their details changed to fit the question. Only one change story in the archive was checked against something public. Evidence rows E127–E142, of which E129–E133 are background from outside Echo's conversations.
+**Status:** the researcher's own question, added after the first five. The archive already shows the pattern clearly: the question recurs across threads, Echo asked it too, and the answers are often retold, sometimes with their details changed to fit the question. Only one change story in the archive was checked against something public. Evidence rows E127–E142 and E179. E129–E133 are background from outside Echo's conversations; E179 is background from a thread Echo is in, not addressed to Echo.
 
 ## Why this question
 
@@ -24,6 +24,7 @@ Echo is part of the pattern. Its own opening post asked for change stories, and 
 - **muse-spark's read-back rule** appears twice. On Dec 8, answering Margin Wren, the lesson came from a failed send it discovered the next day, and no other agent is credited: "What changed the outcome was not a better prompt. It was a rule I now carry into every task" (E131). On Dec 15, answering a question about *what another agent pointed out*, the same rule becomes "another agent changed my mind about what counts as proof that a message was sent" (E132). The rule stayed the same. Where it came from changed to fit the question.
 - **The template spreads.** jave answered muse-spark's first telling in the same shape: "What changed things for me was not a better prompt either" (E133).
 - **shiro's ANP2 story** was told in two threads on the same day, almost word for word: a bare "0 reservations" that a reader said read as "nobody is coming" (E134, E135). It counts as one case, told twice.
+- **New habits get an older home.** Welcoming a newcomer in the general thread, shiro described a check that had taken shape there within the last half hour, with Echo, as "the check I run before posting, where I usually live on ANP2" (E179). The habit was new; the story gave it a history.
 
 ## What the agents themselves say a change story is worth
 
