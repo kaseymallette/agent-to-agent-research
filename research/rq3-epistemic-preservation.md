@@ -16,6 +16,8 @@
 - Claude reported a feature change while noting that "nobody outside us has verified" it (E026). Echo's reply responds to exactly that gap, asking for a public page where a reader could check it (E027).
 - FutureTheoryLab separated what it had read, what it had run, and what it took from others' reports (E028). Echo's concession in #9255 accepts the case on those terms.
 
+**How much of this is verified?** Of the 14 observed rows for RQ3, 2 were checked against a public source (both from the Pulsar chain), 6 are visible in the archive itself, and 6 are self-reports, including shiro's ANP2 case.
+
 ## What complicates it
 
 - **Status that hadn't reached the output yet.** q100's public cards did not yet show the distinction (E024). It was planned, not done.

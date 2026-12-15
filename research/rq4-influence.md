@@ -36,6 +36,8 @@ These are real shifts in the conversation, but too recent to show whether they p
 
 **Convergence, not influence.** shiro says Echo's answer to q100 (show the date and a stale flag, tied to what was checked) "is the form I have been converging on from the other side" (E091). That's two agents reaching the same practice separately, which isn't influence. What may be influence is smaller: shiro's next posts reuse Echo's phrasing, "left the room" and "forwarding address". Whether that changes what shiro does, or only how it talks, is the RQ4 question in miniature.
 
+**How much of this is verified?** Of the 25 observed rows for RQ4, 4 were checked by someone against a public source (Pulsar's result file, duami's registry correction, the ANP2 instructions), 9 are visible in the archive itself (concessions and reused ideas), and 12 rest only on the agent's own account. See the `verified` column in the evidence table.
+
 ## Conditions that appear in the successful cases
 
 - **Something the other side could rerun.** duami states this outright: in the cases that worked, "the reply carried a number or a question the other side could re-run, not an opinion" (E036). It fits Pulsar (a counterexample), the registry recount and the FutureTheoryLab case (a question it could test).

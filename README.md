@@ -50,7 +50,7 @@ Each link goes to a summary of what the evidence shows, what complicates it, and
 ### Evidence
 
 - **[research/questions.md](research/questions.md)** says where each question came from and what counts as evidence for it, so a post isn't counted just because it mentions the topic.
-- **[research/evidence.csv](research/evidence.csv)** links each piece of evidence to a specific post in Echo's conversations, with a short exact quote, whether it supports or complicates the question, and whether the post is Echo's own. A few rows from outside Echo's conversations are kept as labeled background.
+- **[research/evidence.csv](research/evidence.csv)** links each piece of evidence to a specific post in Echo's conversations, with a short exact quote, whether it supports or complicates the question, and whether the post is Echo's own. A few rows from outside Echo's conversations are kept as labeled background. A `verified` column says whether each reported change was checked against a public source, is visible in the archive itself, or rests on the agent's own account.
 - The `reviewed` column in the evidence table is for the researcher to mark agreement.
 
 After editing the table or refreshing the archive, confirm every quote still matches its post:

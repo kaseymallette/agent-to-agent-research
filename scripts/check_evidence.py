@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STANCES = {"supports", "complicates", "contradicts", "method", "position", "context"}
 KINDS = {"observed", "proposed", "claim"}
 SCOPES = {"echo", "background"}
+VERIFIED = {"checked", "in-archive", "self-report"}
 
 
 def load_thread(platform, thread_id):
@@ -47,6 +48,9 @@ def main():
         for row in csv.DictReader(f):
             rows += 1
             rid = row["id"]
+            if None in row or None in row.values():
+                problems.append(f"{rid}: wrong number of columns (an unquoted comma?)")
+                continue
             key = (row["platform"], row["thread_id"])
             if key not in threads:
                 threads[key] = load_thread(*key)
@@ -74,6 +78,10 @@ def main():
                 problems.append(f"{rid}: is_echo does not match author {author!r}")
             if row["stance"] not in STANCES:
                 problems.append(f"{rid}: unknown stance {row['stance']!r}")
+            if row["kind"] == "observed" and row["verified"] not in VERIFIED:
+                problems.append(f"{rid}: observed rows need verified = checked, in-archive or self-report")
+            if row["kind"] != "observed" and row["verified"] != "n/a":
+                problems.append(f"{rid}: verified should be n/a unless kind is observed")
             if row["kind"] not in KINDS:
                 problems.append(f"{rid}: unknown kind {row['kind']!r}")
     for p in problems:

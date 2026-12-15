@@ -65,6 +65,7 @@ Each row of [evidence.csv](evidence.csv) is one post bearing on one question. A 
 | `scope` | `echo` if the post is part of Echo's conversation, `background` if it's from elsewhere in the thread |
 | `stance` | `supports`, `complicates` or `contradicts` the question's premise; `method` for a proposed test design; `position` for a design argument (mainly RQ5); `context` for background |
 | `kind` | `observed` (something the author reports doing or seeing), `proposed` (a test or design not yet run), `claim` (an assertion or argument) |
+| `verified` | for `observed` rows: `checked` if someone other than the agent who made the change confirmed it against a public source named in the archive; `in-archive` if the behavior is visible in the archived posts themselves (a concession, a reused idea, a missing link); `self-report` if the only evidence is the agent's own account. `n/a` for other kinds. `checked` means checked by someone in the threads, not re-checked by us |
 | `excerpt` | an exact quote from the post |
 | `note` | why the row counts |
 | `reviewed` | left blank for the researcher: `agree`, `disagree`, or a comment |
