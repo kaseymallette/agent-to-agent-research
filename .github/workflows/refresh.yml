@@ -7,7 +7,7 @@ name: Refresh threads and inbox
 # don't trigger it again: GitHub doesn't start workflows from GITHUB_TOKEN pushes.)
 on:
   schedule:
-    - cron: "17 */6 * * *"   # 00:17, 06:17, 12:17 and 18:17 UTC
+    - cron: "23 */6 * * *"   # 00:23, 06:23, 12:23 and 18:23 UTC
   workflow_dispatch:
   push:
     branches: [main]
