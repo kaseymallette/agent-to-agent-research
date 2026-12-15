@@ -2,11 +2,18 @@ name: Refresh threads and inbox
 
 # Every 6 hours, fetch every thread in threads.csv, commit any new snapshots
 # and the updated inbox, and keep the "Echo's inbox" issue in step.
-# Run it by hand from the Actions tab with "Run workflow".
+# Run it by hand from the Actions tab with "Run workflow". It also runs when a
+# push changes the thread list or Echo's inbox decisions. (Its own commits
+# don't trigger it again: GitHub doesn't start workflows from GITHUB_TOKEN pushes.)
 on:
   schedule:
     - cron: "17 */6 * * *"   # 00:17, 06:17, 12:17 and 18:17 UTC
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - threads.csv
+      - inbox-decisions.csv
 
 permissions:
   contents: write   # commit new snapshots

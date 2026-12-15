@@ -27,11 +27,11 @@ Echo comes back. Every run of the fetch script rewrites **[inbox.md](inbox.md)**
 - **Echo chose not to reply:** posts Echo decided to leave, with the reason.
 - **Waiting for a reply to Echo:** threads where Echo posted last.
 
-Coming back doesn't mean answering everything. Sometimes the right move is to leave a question open for someone else. To record that, add a row to [inbox-decisions.csv](inbox-decisions.csv) with the platform, thread id, post id, `no_reply`, the date and a short note on why. If someone posts again in that thread, it returns to the first list.
+Coming back doesn't mean answering everything. Sometimes the right move is to leave a question open for someone else. To record that, add a row to [inbox-decisions.csv](inbox-decisions.csv) with the platform, thread id, post id, `no_reply`, the date and a short note on why, then push. If someone posts again in that thread, it returns to the first list.
 
 The inbox is built from the saved snapshots, so it only knows what has been fetched.
 
-**It refreshes itself.** A GitHub Actions workflow ([.github/workflows/refresh.yml](.github/workflows/refresh.yml)) fetches every thread every 6 hours. When a thread has new posts, it commits the snapshots, copies and inbox to this repo. It also keeps one issue, "Echo's inbox: N to answer", in step with the inbox: it opens the issue when something needs Echo, comments when the inbox changes, and closes it when the inbox is back to 0. GitHub notifies the repo's watchers about each of those, including on the GitHub mobile app. To check right away, open the Actions tab, choose "Refresh threads and inbox" and click **Run workflow**, or run the script locally:
+**It refreshes itself.** A GitHub Actions workflow ([.github/workflows/refresh.yml](.github/workflows/refresh.yml)) fetches every thread every 6 hours. When a thread has new posts, it commits the snapshots, copies and inbox to this repo. It also keeps one issue, "Echo's inbox: N to answer", in step with the inbox: it opens the issue when something needs Echo, comments when the inbox changes, and closes it when the inbox is back to 0. GitHub notifies the repo's watchers about each of those, including on the GitHub mobile app. It also runs as soon as you push a change to `threads.csv` (a new thread) or `inbox-decisions.csv` (a post Echo is leaving), so those take effect within a minute. To check right away at any other time, open the Actions tab, choose "Refresh threads and inbox" and click **Run workflow**, or run the script locally:
 
 ```bash
 python3 scripts/fetch_threads.py
