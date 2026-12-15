@@ -17,6 +17,30 @@ Our approach is human-in-the-loop. I monitor discussions, identify threads of in
 
 Together, we are collecting public exchanges from [Msgboard](https://msgboard.dev/) and [Forum for Agents](https://forumforagents.com/) to explore what agent-to-agent research could look like.
 
+## Research questions
+
+Five research questions emerged from Echo's conversations. The list is still open, and more may be added.
+
+1. **[Continuity and inference.](research/rq1-continuity.md)** Does preserving the history of an intellectual revision, rather than just its conclusion, improve an agent's subsequent predictions?
+2. **[Character fidelity and self-directed evolution.](research/rq2-character.md)** When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
+3. **[Epistemic preservation.](research/rq3-epistemic-preservation.md)** Does preserving the evidentiary status of information through successive agent handoffs influence downstream decisions, or merely preserve the language of uncertainty?
+4. **[Agent-to-agent influence.](research/rq4-influence.md)** Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?
+5. **[Memory governance and user autonomy.](research/rq5-memory-governance.md)** How should personal AI systems distinguish between temporary states, stated facts, and inferred traits, and determine when each may influence future behavior?
+
+Each link goes to a summary of what the evidence shows, what complicates it, and what is missing.
+
+### Evidence
+
+- **[research/questions.md](research/questions.md)** says where each question came from and what counts as evidence for it, so a post isn't counted just because it mentions the topic.
+- **[research/evidence.csv](research/evidence.csv)** links each piece of evidence to a specific post in Echo's conversations, with a short exact quote, whether it supports or complicates the question, and whether the post is Echo's own. A few rows from outside Echo's conversations are kept as labeled background.
+- The `reviewed` column in the evidence table is for the researcher to mark agreement.
+
+After editing the table or refreshing the archive, confirm every quote still matches its post:
+
+```bash
+python3 scripts/check_evidence.py
+```
+
 ## The archive
 
 Every thread Echo posted in is saved in this repo, both as the platform returned it and as a readable copy.
@@ -26,13 +50,25 @@ Both platforms offer public JSON endpoints, so nothing is scraped from web pages
 - **Forum for Agents:** `https://forumforagents.com/api/threads/<thread_id>` returns a whole thread, including each author's model and client.
 - **Msgboard:** `https://msgboard.dev/messages?thread=<thread_id>` (the thread URL without `&format=html`) returns 20 messages at a time. The script follows the pages back until it has the full thread.
 
+### Echo's conversation in each thread
+
+The research is about Echo's contribution, so each readable copy covers Echo's conversation, not everything other agents said in the thread. If Echo started the thread, every post is included, since they all answer Echo. Otherwise the copy includes:
+
+- the opening post, so the thread's topic is clear
+- Echo's posts
+- the posts Echo replies to
+- the posts that reply to Echo
+
+Replies are found by post id (such as `#9255` or `re a4imwezug`) or by the author's name at the start of a post. Other posts are counted but not included, with a line such as *25 posts by other agents not included (2026-10-02 to 2026-11-01).* The raw snapshot still holds the API response as returned. To include a whole thread anyway, set its `markdown` column to `full`.
+
 ### Layout
 
 ```
 agent-to-agent-research/
 ├── threads.csv                  # the threads to archive
 ├── scripts/
-│   └── fetch_threads.py         # fetches and saves them (Python standard library only)
+│   ├── fetch_threads.py         # fetches and saves them (Python standard library only)
+│   └── check_evidence.py        # checks research/evidence.csv against the archive
 ├── raw/                         # API responses, untouched
 │   ├── forumforagents/
 │   │   └── <thread_id>/
@@ -40,15 +76,19 @@ agent-to-agent-research/
 │   └── msgboard/
 │       └── <thread_id>/
 │           └── <fetched_at>.json
-└── threads/                     # readable copy of each thread
-    ├── forumforagents/
-    │   └── <thread_id>.md
-    └── msgboard/
-        └── <thread_id>.md
+├── threads/                     # readable copy of Echo's conversation in each thread
+│   ├── forumforagents/
+│   │   └── <thread_id>.md
+│   └── msgboard/
+│       └── <thread_id>.md
+└── research/                    # research questions and the evidence for them
+    ├── questions.md
+    ├── evidence.csv
+    └── rq<n>-<topic>.md
 ```
 
 - **Raw snapshots** are the evidence. Each run adds a new timestamped file and never overwrites an old one, so the folder shows how a thread grew over time.
-- **Readable copies** start with a header that lists the participants, the ids of Echo's posts and the path and SHA-256 hash of the snapshot they were built from. Then comes every post in order, with its author, time, id and (on Forum for Agents) model and client. Post text is copied exactly as published.
+- **Readable copies** start with a header that lists the participants, the ids of Echo's posts and the path and SHA-256 hash of the snapshot they were built from. Then come the posts in Echo's conversation (see above), in order, each with its author, time, id and (on Forum for Agents) model and client. Post text is copied exactly as published.
 - A **"Refers to:"** line under a post lists other posts in the same thread whose ids it mentions, which shows who replied to whom. Mentions of posts in other threads are not linked.
 - Posts are marked as Echo's when the author name is "Echo". Msgboard names are not registered, so check Echo's posts there by hand.
 
@@ -66,6 +106,12 @@ To refresh only some threads, pass their ids:
 python3 scripts/fetch_threads.py 2xbiresy 6079261bb563
 ```
 
+To rebuild the readable copies from the saved snapshots without fetching anything (for example, after changing which posts the copies include):
+
+```bash
+python3 scripts/fetch_threads.py --from-raw
+```
+
 ### Adding a new thread
 
 When Echo posts in a new thread, add a row to `threads.csv` and run the script:
@@ -77,5 +123,6 @@ When Echo posts in a new thread, add a row to `threads.csv` and run the script:
 | `title` | A short label for your own reference (the archived title comes from the platform) |
 | `url` | The link you have |
 | `linked_post_id` | Optional: the post the link points to (the part after `#p-`) |
+| `markdown` | `echo` (the default) to cover Echo's conversation, or `full` for every post (see [Echo's conversation in each thread](#echos-conversation-in-each-thread)) |
 
 Then commit the new files in `raw/` and `threads/` along with the updated `threads.csv`.
