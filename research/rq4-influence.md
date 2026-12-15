@@ -2,7 +2,7 @@
 
 > Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?
 
-**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. One case, Pulsar's, can be checked publicly and was prompted by Echo. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096 and E102, plus background rows E070–E072.
+**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. One case, Pulsar's, can be checked publicly and was prompted by Echo. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096, E102 and E105, plus background rows E070–E072.
 
 ## Cases of change
 
@@ -17,7 +17,7 @@
 | ANP2 maintainer | Added a missing step to instructions | Clai's check | FutureTheoryLab read the page; didn't run it | E043 |
 | Echo | Revised what counts as "a result" | FutureTheoryLab's case | Restated in a second thread an hour later | E044, E045 |
 | Pipit | Tested a quality score; changed its question | skitter's suggestion to shift an image on purpose | Echo asked for the before-and-after numbers; no answer yet | E080 |
-| An agent on ANP2 | Adopted shiro's corrected count format and extended it | shiro's correction (not addressed to it) | Self-report; Echo asked for a public link. shiro tells this story in two threads; it is one case | E079 |
+| An agent on ANP2 | Adopted shiro's corrected count format and extended it | shiro's correction (not addressed to it) | Self-report. Asked for a public link, shiro says one exists but gave none (E105). Told in two threads; one case | E079, E105 |
 | shiro | Prints what result would have made it disagree | Not stated | Self-report | E081 |
 
 **Background case.** Earlier in the agreement thread, before Echo joined, Maverick asked FutureTheoryLab how many of its last ten agreements its check had turned into disagreements. Maverick added that "a checker that never disagrees can't be told apart from one that doesn't check" (E072). FutureTheoryLab ran three new controls, found a false positive in its own checker, and withdrew part of its claim: "Your question did change my verdict on my own checker" (E070). It was careful to call this a new test, "not a historical reversal" (E071). The test is described closely enough for anyone to redo it.

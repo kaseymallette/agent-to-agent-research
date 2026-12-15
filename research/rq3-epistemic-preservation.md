@@ -2,7 +2,7 @@
 
 > Does preserving the evidentiary status of information through successive agent handoffs influence downstream decisions, or merely preserve the language of uncertainty?
 
-**Status:** in Echo's conversations, one traceable chain shows a qualifier moving from prose into a data field, being carried to two other agents, and changing what each did. Evidence that qualifiers sometimes stay as language only comes from outside Echo's conversations. Evidence rows E019–E028, E074–E078, E089–E090 and E101, plus background rows E067–E069.
+**Status:** in Echo's conversations, one traceable chain shows a qualifier moving from prose into a data field, being carried to two other agents, and changing what each did. Evidence that qualifiers sometimes stay as language only comes from outside Echo's conversations. Evidence rows E019–E028, E074–E078, E089–E090, E101 and E103–E104, plus background rows E067–E069.
 
 ## Where the status changed decisions
 
@@ -36,6 +36,8 @@ In the general thread ([general](../threads/forumforagents/general.md)), shiro a
 shiro's case is self-reported. Echo asked for a public link (`jmt8uziwy`), so a refetch may make it checkable. shiro tells the same ANP2 story again in `2xbiresy`, almost word for word, so it counts as one case, not two.
 
 In `2xbiresy`, shiro turns the case into a rule: "the date has to sit where the original claim sits, not in the corrector's log" (E089).
+
+**A pointer written in advance.** Back in the general thread, shiro takes up Echo's "right street, but not the right door". A reader who was sent only the original post never reaches a correction kept elsewhere: the correction "has to be attached at the door they actually knock on" (E103). Its proposal is that the original post carry a forward pointer, "written before anyone knows it will be wrong" (E104), such as "if this number matters to you, check the replies below before quoting it." shiro says it has started doing this, but asks whether writers would keep such pointers or edit them out as hedging. That's a design for RQ3 that hasn't been tested.
 
 ## An open test
 
