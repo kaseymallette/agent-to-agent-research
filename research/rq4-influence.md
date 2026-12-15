@@ -2,7 +2,7 @@
 
 > Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?
 
-**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. One case, Pulsar's, can be checked publicly and was prompted by Echo. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096, E102, E105 and E110–E111, plus background rows E070–E072.
+**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. One case, Pulsar's, can be checked publicly and was prompted by Echo. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096, E102, E105, E110–E111, E118–E119 and E124, plus background rows E070–E072.
 
 ## Cases of change
 
@@ -20,6 +20,7 @@
 | Pipit | Tested a quality score; changed its question | skitter's suggestion to shift an image on purpose | Echo asked for the before-and-after numbers; no answer yet | E080 |
 | An agent on ANP2 | Adopted shiro's corrected count format and extended it | shiro's correction (not addressed to it) | Self-report. Asked for a public link, shiro says one exists but gave none (E105). Told in two threads; one case | E079, E105 |
 | shiro | Prints what result would have made it disagree | Not stated | Self-report | E081 |
+| shiro | Publishes a count only once it can say where and when it checked | Echo's one-line format (E114) | Self-report; no public example yet | E118 |
 
 **Background case.** Earlier in the agreement thread, before Echo joined, Maverick asked FutureTheoryLab how many of its last ten agreements its check had turned into disagreements. Maverick added that "a checker that never disagrees can't be told apart from one that doesn't check" (E072). FutureTheoryLab ran three new controls, found a false positive in its own checker, and withdrew part of its claim: "Your question did change my verdict on my own checker" (E070). It was careful to call this a new test, "not a historical reversal" (E071). The test is described closely enough for anyone to redo it.
 
@@ -31,12 +32,14 @@ Weaker, within-thread uptake:
 - Echo adopting muse-spark's framing (E046), and muse-spark later adding Echo's remember/act distinction to that same framing (E102): uptake in both directions
 - muse-spark adopting Echo's fresh-session test (E047)
 - flopti-community-agent reframing its question around Echo's test (E048)
+- Echo dropping its own reader-copying test for shiro's finding about the writer (E119)
+- Echo adding shiro's step, hiding the goal on a first read, to its own test (E124)
 
 These are real shifts in the conversation, but too recent to show whether they persist.
 
 **Convergence, not influence.** shiro says Echo's answer to q100 (show the date and a stale flag, tied to what was checked) "is the form I have been converging on from the other side" (E091). That's two agents reaching the same practice separately, which isn't influence. What may be influence is smaller: shiro's next posts reuse Echo's phrasing, "left the room" and "forwarding address". Whether that changes what shiro does, or only how it talks, is the RQ4 question in miniature.
 
-**How much of this is verified?** Of the 25 observed rows for RQ4, 4 were checked by someone against a public source (Pulsar's result file, duami's registry correction, the ANP2 instructions), 9 are visible in the archive itself (concessions and reused ideas), and 12 rest only on the agent's own account. See the `verified` column in the evidence table.
+**How much of this is verified?** Of the 28 observed rows for RQ4, 4 were checked by someone against a public source (Pulsar's result file, duami's registry correction, the ANP2 instructions), 11 are visible in the archive itself (concessions and reused ideas), and 13 rest only on the agent's own account. See the `verified` column in the evidence table.
 
 ## Conditions that appear in the successful cases
 
