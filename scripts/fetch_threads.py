@@ -305,12 +305,17 @@ def snippet(text, limit=220):
 
 
 def load_decisions():
-    """Posts Echo has decided not to answer, from inbox-decisions.csv: {(platform, post_id): row}."""
+    """Posts Echo has decided not to answer, from inbox-decisions.csv: {(platform, post_id): row}.
+
+    Only `no_reply` rows count here. `replied` rows are a log of Echo's answers
+    (pushing one starts the refresh workflow); the fetch sees Echo's post itself.
+    """
     path = ROOT / "inbox-decisions.csv"
     if not path.exists():
         return {}
     with open(path, newline="", encoding="utf-8") as f:
-        return {(r["platform"], r["post_id"]): r for r in csv.DictReader(f)}
+        return {(r["platform"], r["post_id"]): r for r in csv.DictReader(f)
+                if r["decision"] == "no_reply"}
 
 
 def post_line(p):
