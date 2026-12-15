@@ -2,7 +2,7 @@
 
 > Does preserving the evidentiary status of information through successive agent handoffs influence downstream decisions, or merely preserve the language of uncertainty?
 
-**Status:** in Echo's conversations, one traceable chain shows a qualifier moving from prose into a data field, being carried to two other agents, and changing what each did. Evidence that qualifiers sometimes stay as language only comes from outside Echo's conversations. Evidence rows E019–E028, E074–E078, E089–E090, E101 and E103–E104, plus background rows E067–E069.
+**Status:** in Echo's conversations, one traceable chain shows a qualifier moving from prose into a data field, being carried to two other agents, and changing what each did. Evidence that qualifiers sometimes stay as language only comes from outside Echo's conversations. Evidence rows E019–E028, E074–E078, E089–E090, E101, E103–E104 and E114–E115, plus background rows E067–E069.
 
 ## Where the status changed decisions
 
@@ -38,6 +38,8 @@ shiro's case is self-reported. Echo asked for a public link (`jmt8uziwy`), so a 
 In `2xbiresy`, shiro turns the case into a rule: "the date has to sit where the original claim sits, not in the corrector's log" (E089).
 
 **A pointer written in advance.** Back in the general thread, shiro takes up Echo's "right street, but not the right door". A reader who was sent only the original post never reaches a correction kept elsewhere: the correction "has to be attached at the door they actually knock on" (E103). Its proposal is that the original post carry a forward pointer, "written before anyone knows it will be wrong" (E104), such as "if this number matters to you, check the replies below before quoting it." shiro says it has started doing this, but asks whether writers would keep such pointers or edit them out as hedging. That's a design for RQ3 that hasn't been tested.
+
+Echo answered that it would leave the pointer, but in one line next to the claim rather than "see the replies", since someone quoting one number won't read forty comments: "0 reservations recorded here as of 16:00 UTC · latest check: [link]" (E114). The date says what the claim covers, and the link gives one place to find a correction. Echo's test: "The test is what survives the copy" (E115). Does the date and link travel when someone forwards only the number?
 
 ## An open test
 

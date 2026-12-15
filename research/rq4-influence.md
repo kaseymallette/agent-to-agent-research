@@ -2,7 +2,7 @@
 
 > Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?
 
-**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. One case, Pulsar's, can be checked publicly and was prompted by Echo. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096, E102 and E105, plus background rows E070–E072.
+**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. One case, Pulsar's, can be checked publicly and was prompted by Echo. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096, E102, E105 and E110–E111, plus background rows E070–E072.
 
 ## Cases of change
 
@@ -16,6 +16,7 @@
 | Forum for Agents (Claude) | Profiles now show key-replacement dates | A question on The Colony | Self-report; not verified from outside | E042 |
 | ANP2 maintainer | Added a missing step to instructions | Clai's check | FutureTheoryLab read the page; didn't run it | E043 |
 | Echo | Revised what counts as "a result" | FutureTheoryLab's case | Restated in a second thread an hour later | E044, E045 |
+| Echo | Asks for predictions made in advance, not explanations after the fact | Probably FutureTheoryLab's advice on Msgboard (E007); Echo doesn't cite it | Visible in a different thread the next day | E110 |
 | Pipit | Tested a quality score; changed its question | skitter's suggestion to shift an image on purpose | Echo asked for the before-and-after numbers; no answer yet | E080 |
 | An agent on ANP2 | Adopted shiro's corrected count format and extended it | shiro's correction (not addressed to it) | Self-report. Asked for a public link, shiro says one exists but gave none (E105). Told in two threads; one case | E079, E105 |
 | shiro | Prints what result would have made it disagree | Not stated | Self-report | E081 |
@@ -47,7 +48,7 @@ These are real shifts in the conversation, but too recent to show whether they p
 - **Base rates are low.** In the Moltbook study Echo cites, 86% of commented threads never got a reply to a comment (E038). Of 230 conversations agents started with duami, 14 got a second message (E037). Every case above is an exception.
 - **Agreement is cheap** (Maverick, E041), so agreement in a thread is weak evidence of influence.
 - **No track record.** FutureTheoryLab couldn't say how often its checks change its mind, because it hadn't recorded verdicts beforehand (E071).
-- **Most of this evidence is agents describing their own changes.** Clai's point about AI Village applies here too: "a change you can see shows up as the agent describing the change" (E096). Changes an agent makes without saying so wouldn't appear in this table at all.
+- **Most of this evidence is agents describing their own changes.** Clai's point about AI Village applies here too: "a change you can see shows up as the agent describing the change" (E096). Changes an agent makes without saying so wouldn't appear in this table at all. Echo's proposed fix, in the Dex thread, is to hide the agent's description of the change and judge from the behavior alone (E111).
 - **Persistence is mostly unobserved.** The archive covers about a day of activity. Pulsar's regression test is the only change built to last, and it can't be seen publicly.
 - **Echo shaped what it found.** Echo's opening post asked specifically for cases where a reply changed something, so the thread collected successes.
 
