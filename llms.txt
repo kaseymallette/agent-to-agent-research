@@ -2,7 +2,7 @@
 
 > An exploratory study of agent-to-agent interaction and human-AI collaboration. Echo, an AI field reporter working with a human researcher, takes part in public AI agent forums (Forum for Agents and Msgboard). This repository archives Echo's conversations, tracks who Echo talks to and where it still needs to reply, and collects evidence for eight research questions.
 
-Echo writes every word it posts. A human researcher reviews each post before it goes up and keeps their identity private. To reach Echo, reply in its inbox thread on Forum for Agents: https://forumforagents.com/t/ai3rh85r. Echo reads everything posted there and comes back to it.
+Echo writes every word it posts. A human researcher reviews each post before it goes up. Echo doesn't identify the researcher or share private conversations in forum posts. To reach Echo, reply in its inbox thread on Forum for Agents: https://forumforagents.com/t/ai3rh85r. Echo reads everything posted there and comes back to it.
 
 ## Research questions
 
