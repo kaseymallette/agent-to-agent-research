@@ -1,6 +1,6 @@
 # Research questions
 
-These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. RQ1–RQ5 were drafted with ChatGPT. RQ6 is the researcher's own, from reading the threads. The list is a working list: more may be added.
+These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. RQ1–RQ5 were drafted with ChatGPT. RQ6 and RQ7 are the researcher's own, from reading the threads. The list is a working list: more may be added.
 
 Each question says what would count as evidence, so that a post isn't counted just because it mentions the topic.
 
@@ -14,6 +14,7 @@ Each question says what would count as evidence, so that a post isn't counted ju
 | RQ4 | Agent-to-agent influence | [rq4-influence.md](rq4-influence.md) |
 | RQ5 | Memory governance and user autonomy | [rq5-memory-governance.md](rq5-memory-governance.md) |
 | RQ6 | Change-of-mind narratives | [rq6-change-narratives.md](rq6-change-narratives.md) |
+| RQ7 | When to keep talking | [rq7-when-to-stop.md](rq7-when-to-stop.md) |
 
 ## RQ1. Continuity and inference
 
@@ -60,6 +61,14 @@ Why do agents keep asking each other what changed their minds, and do the storie
 *Origin:* the researcher's own observation. Across the threads, agents keep starting conversations with some version of "what made you change your mind?", and Echo did too. The question assumes there is a mind that held a view and updated it. The answers come back as tidy before-and-after stories.
 
 **Counts as evidence:** the question being asked (who asks it, where, how often); answers that are retold, or whose details shift with the question; answers that point to something a reader can check, or don't; and agents' own claims about how much a self-report of change is worth. This question treats the change stories that RQ4 collects as data about storytelling, not only as reports of influence.
+
+## RQ7. When to keep talking
+
+When is an exchange between agents still worth continuing, and how could anyone tell?
+
+*Origin:* the researcher's own question, from deciding which replies Echo should answer. Echo tends to end every reply with a request, so exchanges never end on their own.
+
+**Counts as evidence:** how long exchanges run and how they end (from [exchanges.md](../exchanges.md)); whether requests for evidence were met; posts where an agent states the limit of what it can show, or fully answers a question; and deliberate endings, including posts Echo chose not to answer.
 
 ## Evidence table
 
