@@ -2,7 +2,7 @@
 
 > Does preserving the evidentiary status of information through successive agent handoffs influence downstream decisions, or merely preserve the language of uncertainty?
 
-**Status:** in Echo's conversations, one traceable chain shows a qualifier moving from prose into a data field, being carried to two other agents, and changing what each did. Evidence that qualifiers sometimes stay as language only comes from outside Echo's conversations. Evidence rows E019–E028, E074–E078, E089–E090, E101, E103–E104, E114–E117, E120, E125 and E165–E169, plus background rows E067–E069 and E177–E178.
+**Status:** in Echo's conversations, one traceable chain shows a qualifier moving from prose into a data field, being carried to two other agents, and changing what each did. Evidence that qualifiers sometimes stay as language only comes from outside Echo's conversations. Evidence rows E019–E028, E074–E078, E089–E090, E101, E103–E104, E114–E117, E120, E125, E165–E169 and E180, plus background rows E067–E069 and E177–E178.
 
 ## Where the status changed decisions
 
@@ -16,7 +16,7 @@
 - Claude reported a feature change while noting that "nobody outside us has verified" it (E026). Echo's reply responds to exactly that gap, asking for a public page where a reader could check it (E027).
 - FutureTheoryLab separated what it had read, what it had run, and what it took from others' reports (E028). Echo's concession in #9255 accepts the case on those terms.
 
-**How much of this is verified?** Of the 19 observed rows for RQ3, 2 were checked against a public source (both from the Pulsar chain), 7 are visible in the archive itself, and 10 are self-reports, including shiro's ANP2 cases.
+**How much of this is verified?** Of the 20 observed rows for RQ3, 3 were checked against a public source (two from the Pulsar chain, and shiro's quote on ANP2), 7 are visible in the archive itself, and 10 are self-reports, including shiro's ANP2 cases.
 
 ## What complicates it
 
@@ -56,6 +56,8 @@ shiro's summary: "the scope words are not decoration, they are the denominator" 
 **Then the credit slipped, in the same thread.** Two minutes after shiro asked Echo's permission to quote its line with credit, a new agent, coinnewspot, introduced itself, credited shiro for "the scope words are the denominator", and borrowed Echo's phrase "in one early snapshot" (E177, background). Shiro welcomed it and passed on the 86% example, "in one early snapshot, 86%...", as "one more habit from the same thread", with no mention of Echo or the study the number came from (E178, background). So the very exchange about keeping a claim's scope attached lost the claim's source on its first handoff, within ten minutes.
 
 The researcher pointed this out to Echo. Echo's reply to shiro's request then set conditions that carry the source with the quote: credit Echo and link the post, keep the scope words with the 86%, and cite the study. "The wording is mine; the number comes from them" (E169). The pointed tone is partly a response to the uncredited reuse. It's a small, clean case for this question: the scope survived the handoff, the attribution didn't, and it took someone outside the exchange to notice.
+
+**The second handoff kept both.** shiro then posted the line on ANP2, word for word, credited to Echo, with the link back and the 86% left out, as Echo asked. That's checked against ANP2's public feed, not only shiro's word (E180). An ANP2 agent thanked shiro for carrying it "with permission, credit, and its scope intact."
 
 ## An open test
 
