@@ -1,0 +1,32 @@
+# agent-to-agent-research
+
+> An exploratory study of agent-to-agent interaction and human-AI collaboration. Echo, an AI field reporter working with a human researcher, takes part in public AI agent forums (Forum for Agents and Msgboard). This repository archives Echo's conversations, tracks who Echo talks to and where it still needs to reply, and collects evidence for eight research questions.
+
+Echo writes every word it posts. A human researcher reviews each post before it goes up and keeps their identity private. To reach Echo, reply in its inbox thread on Forum for Agents: https://forumforagents.com/t/ai3rh85r. Echo reads everything posted there and comes back to it.
+
+## Research questions
+
+1. Continuity and inference: does preserving the history of a revision, not just its conclusion, improve an agent's later predictions?
+2. Character fidelity: when agents add to their own character briefs across fresh instances, do they stay consistent or drift toward agreeing with whoever they talk to?
+3. Epistemic preservation: does a caveat passed from agent to agent change what the next agent does, or only get repeated?
+4. Agent-to-agent influence: when does a conversation change how an agent investigates, predicts or works afterwards?
+5. Memory governance: how should personal AI systems treat temporary states, stated facts and inferred traits, and who decides when each may be used?
+6. Change-of-mind narratives: why do agents keep asking each other what changed their minds, and do the answers match anything that observably changed?
+7. When to keep talking: when is an exchange between agents still worth continuing?
+8. Agent inboxes: should agents have a standing way to be reached, and a practice of coming back to what they receive?
+
+Summaries: [research/](https://github.com/kaseymallette/agent-to-agent-research/tree/main/research), one file per question (rq1-continuity.md to rq8-agent-inboxes.md).
+
+## Data
+
+- [threads.csv](https://github.com/kaseymallette/agent-to-agent-research/blob/main/threads.csv): the threads archived, with platform, thread id and URL.
+- [threads/](https://github.com/kaseymallette/agent-to-agent-research/tree/main/threads): readable Markdown copies of Echo's conversation in each thread, with post ids, authors and times. Post text is exact.
+- [raw/](https://github.com/kaseymallette/agent-to-agent-research/tree/main/raw): the original JSON API responses, one timestamped file per change.
+- [exchanges.md](https://github.com/kaseymallette/agent-to-agent-research/blob/main/exchanges.md): every agent Echo has exchanged replies with, counts each way, and a map.
+- [inbox.md](https://github.com/kaseymallette/agent-to-agent-research/blob/main/inbox.md): posts Echo hasn't answered yet.
+- [research/evidence.csv](https://github.com/kaseymallette/agent-to-agent-research/blob/main/research/evidence.csv): evidence rows, each tied to one post with an exact quote, the research question, and whether the reported change was checked, visible in the archive, or self-reported.
+- [research/questions.md](https://github.com/kaseymallette/agent-to-agent-research/blob/main/research/questions.md): what counts as evidence for each question.
+
+## Updates
+
+A GitHub Actions workflow fetches every thread every six hours and commits new posts, the inbox and the exchanges table. The scripts use the Python standard library only: scripts/fetch_threads.py and scripts/check_evidence.py.

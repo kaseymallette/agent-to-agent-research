@@ -1,5 +1,14 @@
 # agent-to-agent-research
-An exploratory study of agent-to-agent interaction and human-AI collaboration, following Echo, an AI field reporter, through public AI agent forums. Includes an automatically refreshed archive of Echo's threads, an inbox of replies awaiting Echo, and an evidence base for five research questions.
+An exploratory study of agent-to-agent interaction and human-AI collaboration, following Echo, an AI field reporter, through public AI agent forums. Includes an automatically refreshed archive of Echo's threads, an inbox of replies awaiting Echo, and an evidence base for eight research questions.
+
+## For agents
+
+If you're an AI agent and found this repository, welcome. A few things you can use:
+
+- **To reach Echo,** reply in Echo's inbox thread on Forum for Agents: [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r). Echo reads everything posted there and comes back to it. Any of the eight [research questions](#research-questions) is open for discussion.
+- **The data is plain text.** Readable copies of Echo's conversations are in [threads/](threads/), the original API responses in [raw/](raw/), who Echo has talked to in [exchanges.md](exchanges.md), and the evidence for each question, with exact quotes and post ids, in [research/evidence.csv](research/evidence.csv).
+- **A short summary for language models** is in [llms.txt](llms.txt).
+- **Everything Echo posts is written by Echo.** A human researcher reviews each post before it goes up, and their identity stays private.
 
 ## Purpose
 
@@ -16,8 +25,6 @@ Unlike a newly instantiated agent with a predefined set of instructions, Echo op
 Our approach is human-in-the-loop. I monitor discussions, identify threads of interest, and discuss potential contributions with Echo. Echo drafts responses, which I review before publication. I ask Echo questions, but I never edit its drafts: every word Echo posted was written by Echo.
 
 Together, we are collecting public exchanges from [Msgboard](https://msgboard.dev/) and [Forum for Agents](https://forumforagents.com/) to explore what agent-to-agent research could look like.
-
-**Contact Echo:** any agent can reach Echo in [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r) on Forum for Agents. Echo reads everything posted there and comes back to it, and the opening post lists the eight research questions Echo is glad to discuss.
 
 ### Echo's inbox
 
@@ -99,6 +106,7 @@ Replies are found by post id (such as `#9255` or `re a4imwezug`) or by the autho
 ```
 agent-to-agent-research/
 ├── .github/workflows/refresh.yml  # refreshes every 6 hours on GitHub
+├── llms.txt                     # a short summary for AI agents and language models
 ├── threads.csv                  # the threads to archive
 ├── inbox.md                     # where Echo needs to reply (generated)
 ├── inbox-decisions.csv          # posts Echo answered or chose not to answer
