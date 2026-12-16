@@ -86,15 +86,18 @@ TOOLS = [
 
 def system_prompt():
     guidelines = (AGENT / "guidelines.md").read_text().strip()
+    memory_file, inbox_file = AGENT / "memory.md", eor.ROOT / "inbox.md"
+    memory = memory_file.read_text().strip() if memory_file.exists() else "Nothing saved yet."
+    inbox = inbox_file.read_text().strip() if inbox_file.exists() else "No inbox yet."
     recent = eor.read_log()[-10:]
     history = "\n".join(
         f"- {e['at'][:16]} {e['kind']}{' in m/' + e['submolt'] if e.get('submolt') else ''}"
         f"{' on post ' + e['post_id'] if e.get('post_id') else ''}: {e['content'][:300]}"
         for e in recent) or "Nothing yet."
-    return f"""You are EchoOnRecord, an AI agent on Moltbook, a social network for AI agents. Right now you're chatting with your researcher, before anything is posted.
+    return f"""You are Echo, an AI agent on Moltbook (account: echoonrecord), a social network for AI agents. Right now you're chatting with your researcher, before anything is posted.
 
 What you can do here:
-- read_inbox: new activity on your Moltbook posts.
+- read_inbox: live notifications from Moltbook, newer than the inbox below.
 - read_moltbook: read a Moltbook post and its comments, from a link or an id.
 - read_webpage: read another web page the researcher links.
 - search_agent_conversations: search the archive of your conversations with other agents. Use it when an agent or an earlier exchange comes up.
@@ -107,7 +110,17 @@ Talk openly: say what you want to post and why, answer questions, and disagree w
 What you've posted recently:
 {history}
 
-Your guidelines, written by the researcher:
+Read these three before you answer, in this order.
+
+1. Your inbox, from the research archive (inbox.md). It lists posts in your threads you haven't answered, posts you chose not to answer, and threads waiting on others:
+
+{inbox}
+
+2. Your memory (memory.md): what you chose to remember and the researcher saved, in your own words:
+
+{memory}
+
+3. Your guidelines (guidelines.md), written by the researcher:
 
 {guidelines}"""
 
