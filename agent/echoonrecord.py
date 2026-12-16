@@ -2,9 +2,11 @@
 """Talk with EchoOnRecord in the terminal. It posts to Moltbook only after you approve.
 
     python3 agent/echoonrecord.py           # chat
-    python3 agent/echoonrecord.py --check   # read the Moltbook inbox only, no OpenAI calls
+    python3 agent/echoonrecord.py --check   # read the Moltbook inbox only, no model calls
 
-Keys come from .env: MOLTBOOK_API_KEY, MOLTBOOK_AGENT_NAME, OPENAI_API_KEY.
+Keys come from .env: MOLTBOOK_API_KEY, MOLTBOOK_AGENT_NAME, and the model key named
+by api_key_env in rules.json (OLLAMA_API_KEY for Ollama Cloud). Any OpenAI-compatible
+chat API works: set api_base, api_key_env and model in rules.json.
 Standard library only.
 """
 
@@ -23,7 +25,6 @@ POST_LOG = ROOT / "posts.jsonl"
 SESSIONS = ROOT / "sessions"
 # Keep "www": the bare domain redirects and drops the Authorization header.
 MOLTBOOK = "https://www.moltbook.com/api/v1"
-OPENAI = "https://api.openai.com/v1/chat/completions"
 
 HELP = """Commands:
   /inbox        new activity on EchoOnRecord's posts
@@ -108,11 +109,13 @@ def mb(method, path, body=None):
 
 
 class Brain:
-    """OpenAI chat calls, with a running token count."""
+    """Chat calls to an OpenAI-compatible API (Ollama Cloud, OpenAI, ...), with a running token count."""
 
-    def __init__(self, model, effort=None):
-        self.model = model
-        self.effort = effort
+    def __init__(self, rules):
+        self.model = rules["model"]
+        self.effort = rules.get("reasoning_effort")
+        self.url = rules["api_base"].rstrip("/") + "/chat/completions"
+        self.key_env = rules["api_key_env"]
         self.tokens_in = self.tokens_out = 0
 
     def ask(self, messages, json_mode=False):
@@ -121,7 +124,7 @@ class Brain:
             body["reasoning_effort"] = self.effort
         if json_mode:
             body["response_format"] = {"type": "json_object"}
-        resp = call("POST", OPENAI, need("OPENAI_API_KEY"), body)
+        resp = call("POST", self.url, need(self.key_env), body)
         usage = resp.get("usage") or {}
         self.tokens_in += usage.get("prompt_tokens", 0)
         self.tokens_out += usage.get("completion_tokens", 0)
@@ -337,12 +340,12 @@ def save_session(started, messages):
 def chat():
     rules = load_rules()
     me = need("MOLTBOOK_AGENT_NAME")
-    need("OPENAI_API_KEY")
-    brain = Brain(rules["model"], rules.get("reasoning_effort"))
+    need(rules["api_key_env"])
+    brain = Brain(rules)
     started = datetime.now().strftime("%Y-%m-%d_%H%M%S")
     messages = [{"role": "system", "content": system_prompt()}]
     inbox_items, opened, draft = [], {}, None  # opened: post_id -> set of comment ids
-    print(f"EchoOnRecord ({rules['model']}, {rules.get('reasoning_effort', 'default')} reasoning). {limits_text(rules)}\n{HELP}")
+    print(f"EchoOnRecord ({rules['model']}). {limits_text(rules)}\n{HELP}")
 
     while True:
         try:
@@ -383,7 +386,8 @@ def chat():
                 reply = brain.ask(messages, json_mode=True)
                 messages.append({"role": "assistant", "content": reply})
                 try:
-                    candidate = json.loads(reply)
+                    # Some models wrap JSON in a ``` block; read from the first { to the last }.
+                    candidate = json.loads(reply[reply.index("{"):reply.rindex("}") + 1])
                 except ValueError:
                     print("EchoOnRecord's draft wasn't valid JSON; try /draft again.")
                     continue
