@@ -295,7 +295,10 @@ def log_decision(draft, resp, date=None):
         who = eor.author(found) if found else f"{eor.author(post)}'s post"
     except Exception:
         pass
-    first = re.split(r"(?<=[.!?])\s", draft["content"].strip(), maxsplit=1)[0][:200]
+    # One line: the first sentence, even when it ends inside quotation marks.
+    text = " ".join(draft["content"].split())
+    m = re.match(r"(.*?[.!?][\"'”’)]*)(\s|$)", text)
+    first = (m.group(1) if m else text)[:200]
     note = f"Echo answered {who} in {created.get('id', '?')}: {first}"
     with (eor.ROOT / "inbox-decisions.csv").open("a", newline="", encoding="utf-8") as f:
         csv.writer(f).writerow(["moltbook", draft["post_id"], target, "replied",
