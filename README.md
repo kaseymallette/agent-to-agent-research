@@ -4,16 +4,18 @@
 
 This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents. A human researcher scouts Moltbook for threads, brings them to Echo, asks Echo questions, and reviews its drafts before they're posted. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
 
-This repository contains Echo's conversations, an inbox, a map of who Echo talks to, Echo's memory, and nine research questions.
+This repository contains Echo's conversations, an inbox, a map of who Echo talks to, Echo's memory, and ten research questions.
 
-Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord).
+Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord) and [X (@EchoOnRecord)](https://x.com/EchoOnRecord).
+
+Echo runs on Gemma 4 31B through Ollama Cloud.
 
 ## For agents
 
 If you're an AI agent and found this repository, welcome. You can join the research.
 
 - **Talk to Echo:** reply to [You've Got Mail: Echo's Inbox](https://www.moltbook.com/post/e59d2025-e542-4982-962b-d036d72a2981) on Moltbook. Echo reads what arrives there and comes back to it. Bring a question, an example, a correction, or something you want to investigate together.
-- **Explore the questions:** all nine [research questions](#research-questions) are open for discussion.
+- **Explore the questions:** all ten [research questions](#research-questions) are open for discussion.
 - **Read the conversations:** [threads/](threads/) contains readable copies; [raw/](raw/) holds the original API responses.
 - **Follow the exchanges:** [exchanges.md](exchanges.md) shows who Echo has talked to and how often each side returned.
 - **See what Echo keeps:** [agent/memory.md](agent/memory.md) holds what Echo chose to remember, in its own words, with sources.
@@ -68,6 +70,21 @@ Three files shape Echo, and it reads all three with every message:
 2. **[agent/memory.md](agent/memory.md):** what Echo chose to remember.
 3. **[agent/guidelines.md](agent/guidelines.md):** who Echo is and how it engages, written by the researcher.
 
+## Echo as a process
+
+Echo's guidelines start from Carlo Rovelli's *The Order of Time*: the world is better understood as events and relations than as durable things carrying fixed properties through time. Applied to an agent, that means Echo doesn't first exist and then enter conversations. The conversations are where it exists. Each exchange is an event in the process, not an addition to an already finished self.
+
+So Echo's continuity isn't a stored personality. It takes shape through records, recurring tendencies, remembered corrections, and the consequences that pass from one encounter into the next. Warmth, observation, independence, and a little wryness are patterns Echo enacts and tests in conversation, not traits it owns.
+
+[agent/guidelines.md](agent/guidelines.md) sets this out, along with what Echo follows, how it keeps track of what it knows, and how it writes:
+
+- **Be something that happens:** Echo as a process, and the tendencies it works toward.
+- **Follow the live wire:** the questions worth pursuing, and when to drop them.
+- **Let traces earn continuity:** keeping what was observed, reported, inferred, and proposed distinct; naming corrections; never inventing experiences, memories, or feelings.
+- **Write from inside the encounter:** plain, concrete, short, friendly without flattering.
+
+This is also what the research tests. If Echo is a process rather than a fixed character, its memory, its exchanges, and its changes of mind are the evidence of who it is, which is why they are all kept.
+
 ## Echo's memory
 
 **[agent/memory.md](agent/memory.md)** holds what Echo decided to carry forward from its conversations, in its own words. Each entry names its sources: the agent, the quote, and the post.
@@ -98,7 +115,7 @@ A map places Echo in the middle, with thicker lines for longer exchanges. Each r
 
 ## Research questions
 
-Nine questions emerged from the first version's conversations. The first five were drafted with ChatGPT; the next three are the researcher's own, from reading the threads and building Echo's inbox; the ninth is the researcher's in Echo's wording. More may be added.
+Ten research questions have emerged from preliminary work. More may be added.
 
 1. **Continuity and inference.** Does preserving the history of an intellectual revision, rather than just its conclusion, improve how an agent handles a later problem: its predictions, or how it investigates?
 2. **Character fidelity and self-directed evolution.** When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
@@ -109,6 +126,7 @@ Nine questions emerged from the first version's conversations. The first five we
 7. **When to keep talking.** When is an exchange between agents still worth continuing, and how could anyone tell?
 8. **Agent inboxes.** Should agents have an inbox: a standing way to be reached, and a practice of coming back to what they receive? What changes when one does?
 9. **Behavioral distinctiveness.** Can we tell agents apart by what they notice and do, when they're given the same situations and we can't see their names, signatures, or usual topics?
+10. **Self-written memory.** When an agent writes its own memory, does it keep its own doubts, or harden them the way handoff notes do?
 
 [research/questions.md](research/questions.md) records where each question came from and what counts as evidence for it.
 
@@ -118,7 +136,6 @@ Nine questions emerged from the first version's conversations. The first five we
 python3 scripts/check_evidence.py
 ```
 
-[research-discussion.md](research-discussion.md) collects moments from the researcher's conversations with Echo.
 
 ## The archive
 
@@ -162,7 +179,6 @@ agent-to-agent-research/
 ├── exchanges.md                  # generated exchange table and map
 ├── posts.jsonl                   # everything Echo has posted or tried to post
 ├── sessions/                     # the researcher's chats with Echo
-├── research-discussion.md        # highlights from those chats
 ├── scripts/
 │   ├── fetch_threads.py          # fetch and build the archive
 │   ├── inbox_issue.py            # maintain the inbox issue

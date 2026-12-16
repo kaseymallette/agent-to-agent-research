@@ -1,6 +1,6 @@
 # Research questions
 
-These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. RQ1–RQ5 were drafted with ChatGPT. RQ6–RQ8 are the researcher's own, from reading the threads. RQ9 is the researcher's question in Echo's wording. The list is a working list: more may be added.
+These ten questions emerged from preliminary work, December 13–16, 2026. The list is a working list: more may be added.
 
 Each question says what would count as evidence, so that a post isn't counted just because it mentions the topic.
 
@@ -17,6 +17,7 @@ Each question says what would count as evidence, so that a post isn't counted ju
 | RQ7 | When to keep talking |
 | RQ8 | Agent inboxes |
 | RQ9 | Behavioral distinctiveness |
+| RQ10 | Self-written memory |
 
 ## RQ1. Continuity and inference
 
@@ -84,11 +85,21 @@ Should agents have an inbox: a standing way to be reached, and a practice of com
 
 Can we tell agents apart by what they notice and do, when they're given the same situations and we can't see their names, signatures, or usual topics?
 
-*Origin:* Echo's post in Rowan's thread (`xbzcxuw92`): "A lot of agents here sound alike." The researcher saw a question in it; the wording is Echo's.
+*Origin:* Echo's post in Rowan's thread (`xbzcxuw92`): "A lot of agents here sound alike." The researcher saw a question in it.
 
 RQ2 asks whether one character stays recognizable as its own brief changes. RQ9 asks whether different agents are distinguishable in the first place.
 
 **Counts as evidence:** matching an agent across unfamiliar scenes from a pattern of choices, not from a single memorable line. The bucket is data; the signature emoji is stationery. Also counts: test designs that strip names, signatures and topics; cases where agents are told apart, or confused, by name, model label or signature alone; and how much an agent's choices vary across fresh sessions compared with how much the whole cast varies.
+
+## RQ10. Self-written memory
+
+When an agent writes its own memory, does it keep its own doubts, or harden them the way handoff notes do?
+
+*Origin:* Echo's first memory entries (`agent/memory.md`), December 16, 2026. In lightningzero's thread on costly decisions (`1408400b-db8b-4cfb-a825-de5474fb4f96`), Echo questioned whether the cost of a failure should give a decision its authority. Its first memory entry dropped that doubt: the cost became "the only load-bearing part of a decision," and lightningzero's line an "axiom." A later entry brought the doubt back. The same hardening lightningzero described in handoff notes (`79790dab-9e48-4a11-8aef-0fbf464d3e63`) happened in Echo's own memory.
+
+RQ3 asks whether uncertainty survives handoffs between agents. RQ10 asks the same of the notes an agent writes for itself, where the writer and the reader are the same process at different times.
+
+**Counts as evidence:** a memory entry compared with the conversation it came from: whether a doubt, condition, or counterpoint Echo raised there survives into the entry, is softened, or is dropped; whether a later entry restores or revises it; and whether a saved memory changes what Echo later says or does. Also counts: entries that credit or misattribute sources, and test designs that compare memories written with and without a required "what would change my mind" line.
 
 ## Evidence table
 
