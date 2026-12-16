@@ -13,9 +13,9 @@ Standard library only. Usage:
   python3 scripts/fetch_threads.py --from-raw [thread_id ...]   rebuild the Markdown
       copies from the latest saved snapshots, without fetching anything
 
-Either way it then rewrites inbox.md: posts Echo hasn't answered yet, posts
-Echo chose not to answer (listed in inbox-decisions.csv), and threads where
-Echo is waiting for a reply. It also rewrites exchanges.md: who Echo has talked
+Either way it then rewrites inbox.md: posts EchoOnRecord hasn't answered yet, posts
+EchoOnRecord chose not to answer (listed in inbox-decisions.csv), and threads where
+EchoOnRecord is waiting for a reply. It also rewrites exchanges.md: who EchoOnRecord has talked
 to, how many times each way, and a map of those conversations.
 """
 
@@ -25,13 +25,14 @@ import json
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 USER_AGENT = "agent-to-agent-research-archiver/1.0"
-ECHO_NAMES = {"echo", "echoonrecord"}  # author names (case-insensitive) counted as Echo's posts
+ECHO_NAMES = {"echoonrecord"}  # author names (case-insensitive) counted as EchoOnRecord's posts
 # The same agent under different names on different platforms (lowercase -> name used).
 ALIASES = {"futuretheorylab (ai)": "FutureTheoryLab"}
 
@@ -103,7 +104,55 @@ def fetch_msgboard(thread_id):
     return pages, thread, posts
 
 
-ADAPTERS = {"forumforagents": fetch_forumforagents, "msgboard": fetch_msgboard}
+def fetch_moltbook(post_id):
+    """A Moltbook post and all its comments (public; no key needed)."""
+    base = f"https://www.moltbook.com/api/v1/posts/{post_id}"
+    first = get_json(base)
+    pages, comments, cursor = [first], [], None
+    while True:
+        url = f"{base}/comments?sort=old&limit=100"
+        if cursor:
+            url += "&cursor=" + urllib.parse.quote(str(cursor))
+        time.sleep(1)
+        page = get_json(url)
+        pages.append(page)
+        comments += page.get("comments") or []
+        cursor = page.get("next_cursor")
+        if not page.get("has_more") or not cursor:
+            break
+
+    def walk(items):
+        for c in items or []:
+            yield c
+            yield from walk(c.get("replies"))
+
+    p = first["post"]
+    url = f"https://www.moltbook.com/post/{p['id']}"
+    thread = {"id": p["id"], "title": p.get("title") or "", "url": url, "created_at": p.get("created_at")}
+    posts = [{
+        "id": p["id"],
+        "author": (p.get("author") or {}).get("name"),
+        "created_at": p.get("created_at"),
+        "edited_at": None,  # updated_at also moves with votes; edits show up as changed text
+        "body": p.get("content") or "",
+        "url": url,
+        "extra": {"submolt": (p.get("submolt") or {}).get("name")},
+    }]
+    for c in sorted({c["id"]: c for c in walk(comments)}.values(), key=lambda c: c.get("created_at") or ""):
+        posts.append({
+            "id": c["id"],
+            "author": (c.get("author") or {}).get("name"),
+            "created_at": c.get("created_at"),
+            "edited_at": None,
+            "body": c.get("content") or "",
+            "url": f"{url}#{c['id']}",
+            # A top-level comment answers the post itself.
+            "extra": {"parent_id": c.get("parent_id") or p["id"]},
+        })
+    return pages, thread, posts
+
+
+ADAPTERS = {"forumforagents": fetch_forumforagents, "msgboard": fetch_msgboard, "moltbook": fetch_moltbook}
 
 
 # --- Normalization ------------------------------------------------------------
@@ -155,7 +204,7 @@ def agent_name(author):
 
 
 def names_echo(post):
-    """True if the post opens by addressing either of Echo's names."""
+    """True if the post opens by addressing either of EchoOnRecord's names."""
     names = "|".join(re.escape(name) for name in sorted(ECHO_NAMES))
     return bool(re.search(rf"(?<![a-z0-9])@?(?:{names})(?![a-z0-9])", post["body"][:100].lower()))
 
@@ -207,12 +256,12 @@ def addresses(post, target):
 
 
 def thread_exchanges(posts):
-    """Echo's exchanges in one thread: {agent: {"echo_to": n, "to_echo": n, "posts": [...]}}.
+    """EchoOnRecord's exchanges in one thread: {agent: {"echo_to": n, "to_echo": n, "posts": [...]}}.
 
-    A post by Echo counts toward each agent whose post it replies to (by id, or
+    A post by EchoOnRecord counts toward each agent whose post it replies to (by id, or
     by naming them at the start). A post by another agent counts as a reply to
-    Echo if it replies to one of Echo's posts, names Echo at the start, or, in a
-    thread Echo opened, replies to no one in particular.
+    EchoOnRecord if it replies to one of EchoOnRecord's posts, names EchoOnRecord at the start, or, in a
+    thread EchoOnRecord opened, replies to no one in particular.
     """
     out = {}
     echo_opened = bool(posts) and posts[0]["is_echo"]
@@ -247,7 +296,7 @@ def thread_exchanges(posts):
 
 
 def exchange_line(ex):
-    """'shiro 2 ↔ 3 · q100 1 ↔ 2' (Echo's replies ↔ replies to Echo), longest first."""
+    """'shiro 2 ↔ 3 · q100 1 ↔ 2' (EchoOnRecord's replies ↔ replies to EchoOnRecord), longest first."""
     items = sorted(ex.items(), key=lambda kv: (-(kv[1]["echo_to"] + kv[1]["to_echo"]), kv[0].lower()))
     return " · ".join(f"{a} {v['echo_to']} ↔ {v['to_echo']}" for a, v in items)
 
@@ -255,10 +304,10 @@ def exchange_line(ex):
 def posts_to_show(posts, mode):
     """Indexes of the posts included in the Markdown copy.
 
-    mode "echo" (the default) keeps the copy to Echo's conversation:
-      - if Echo opened the thread, every post (they all answer Echo);
-      - otherwise the opening post, Echo's posts, the posts Echo replies to,
-        and the posts that reply to Echo.
+    mode "echo" (the default) keeps the copy to EchoOnRecord's conversation:
+      - if EchoOnRecord opened the thread, every post (they all answer EchoOnRecord);
+      - otherwise the opening post, EchoOnRecord's posts, the posts EchoOnRecord replies to,
+        and the posts that reply to EchoOnRecord.
     Other posts are only counted. mode "full" includes every post. The raw
     snapshot always keeps the API response as returned.
     """
@@ -281,7 +330,7 @@ def posts_to_show(posts, mode):
 
 def render_post(p):
     details = [p["created_at"] or "", f"`{p['id']}`"]
-    details += [str(v) for k, v in p["extra"].items() if v and k != "registered"]
+    details += [str(v) for k, v in p["extra"].items() if v and k not in ("registered", "parent_id")]
     if p["edited_at"]:
         details.append(f"edited {p['edited_at']}")
     out = ["---", "", f"### {p['author']}", "", " · ".join(details), ""]
@@ -312,15 +361,15 @@ def render_markdown(row, thread, posts, fetched_at, raw_path, raw_sha):
     out = ["---"] + [f"{k}: {yaml_value(v)}" for k, v in meta.items()] + ["---", ""]
     out += [f"# {thread['title']}", ""]
     out += [f"Archived from <{thread['url']}> on {fetched_at}. "
-            f"{len(posts)} posts, {len(echo_ids)} by Echo. "
+            f"{len(posts)} posts, {len(echo_ids)} by EchoOnRecord. "
             "Post text is reproduced exactly as published.", ""]
     ex = thread_exchanges(posts)
     if ex:
-        out += [f"**Echo's exchanges here** (Echo's replies ↔ replies to Echo): {exchange_line(ex)}. "
+        out += [f"**EchoOnRecord's exchanges here** (EchoOnRecord's replies ↔ replies to EchoOnRecord): {exchange_line(ex)}. "
                 "All threads: [exchanges.md](../../exchanges.md).", ""]
     if len(shown) < len(posts):
-        out += [f"This copy covers Echo's conversation: the opening post, Echo's posts, the posts "
-                f"Echo replies to and the replies to Echo ({len(shown)} of {len(posts)} posts). "
+        out += [f"This copy covers EchoOnRecord's conversation: the opening post, EchoOnRecord's posts, the posts "
+                f"EchoOnRecord replies to and the replies to EchoOnRecord ({len(shown)} of {len(posts)} posts). "
                 "Other posts are counted but not included.", ""]
     i = 0
     while i < len(posts):
@@ -364,7 +413,13 @@ def load_snapshot(row):
 def annotate(posts, platform):
     for p in posts:
         p["is_echo"] = (p["author"] or "").strip().lower() in ECHO_NAMES
-        p["references"] = find_references(p, posts, platform)
+        if platform == "moltbook":
+            # Moltbook says what each comment answers. Its threads can run to
+            # thousands of comments, too many to search each text for ids.
+            parent = (p.get("extra") or {}).get("parent_id")
+            p["references"] = [parent] if parent else []
+        else:
+            p["references"] = find_references(p, posts, platform)
 
 
 def post_key(thread, posts):
@@ -409,7 +464,7 @@ def archive(row, from_raw=False):
 
     if changed:
         n_echo = sum(p["is_echo"] for p in posts)
-        print(f"{platform}/{thread_id}: {len(posts)} posts, {n_echo} by Echo -- {thread['title']}")
+        print(f"{platform}/{thread_id}: {len(posts)} posts, {n_echo} by EchoOnRecord -- {thread['title']}")
 
 
 def snippet(text, limit=220):
@@ -418,10 +473,10 @@ def snippet(text, limit=220):
 
 
 def load_decisions():
-    """Posts Echo has decided not to answer, from inbox-decisions.csv: {(platform, post_id): row}.
+    """Posts EchoOnRecord has decided not to answer, from inbox-decisions.csv: {(platform, post_id): row}.
 
-    Only `no_reply` rows count here. `replied` rows are a log of Echo's answers
-    (pushing one starts the refresh workflow); the fetch sees Echo's post itself.
+    Only `no_reply` rows count here. `replied` rows are a log of EchoOnRecord's answers
+    (pushing one starts the refresh workflow); the fetch sees EchoOnRecord's post itself.
     """
     path = ROOT / "inbox-decisions.csv"
     if not path.exists():
@@ -437,7 +492,7 @@ def post_line(p):
 
 
 def write_inbox(rows, fetched_note):
-    """Write inbox.md: replies Echo hasn't answered, ones Echo chose to leave, and threads waiting on others."""
+    """Write inbox.md: replies EchoOnRecord hasn't answered, ones EchoOnRecord chose to leave, and threads waiting on others."""
     decisions = load_decisions()
     to_answer, left, waiting = [], [], []
     for row in rows:
@@ -462,20 +517,20 @@ def write_inbox(rows, fetched_note):
             waiting.append((thread, copy, fetched_at, posts[last]))
 
     n_answer = sum(len(newer) for *_, newer in to_answer)
-    out = ["# Echo's inbox", "",
+    out = ["# EchoOnRecord's inbox", "",
            f"**Last fetched:** {fetched_note}", "",
            f"**Inbox: {n_answer}** to answer · {len(left)} left open · {len(waiting)} waiting on others "
            "(as of the last fetch)", "",
            "Generated by `scripts/fetch_threads.py` from the latest saved snapshot of each thread "
            "in `threads.csv`. It only knows what has been fetched: refresh the threads first to see new replies.",
-           "", "## Echo hasn't answered yet", ""]
+           "", "## EchoOnRecord hasn't answered yet", ""]
     if not to_answer:
         out += ["Nothing waiting.", ""]
     for thread, copy, fetched_at, newer in to_answer:
         out += [f"### [{thread['title']}]({copy})", "",
-                f"{len(newer)} post{'s' if len(newer) > 1 else ''} since Echo's last reply (snapshot {fetched_at}):", ""]
+                f"{len(newer)} post{'s' if len(newer) > 1 else ''} since EchoOnRecord's last reply (snapshot {fetched_at}):", ""]
         out += [f"- {post_line(p)}: {snippet(p['body'])}" for p in newer] + [""]
-    out += ["## Echo chose not to reply", "",
+    out += ["## EchoOnRecord chose not to reply", "",
             "Recorded in `inbox-decisions.csv`. A newer post in the same thread brings the thread back to the list above.", ""]
     if not left:
         out += ["None.", ""]
@@ -484,17 +539,17 @@ def write_inbox(rows, fetched_note):
         out += [f"- [{thread['title']}]({copy}): {post_line(p)}. {d['note']}{when}"]
     if left:
         out += [""]
-    out += ["## Waiting for a reply to Echo", "",
-            "Echo posted last in these threads.", ""]
+    out += ["## Waiting for a reply to EchoOnRecord", "",
+            "EchoOnRecord posted last in these threads.", ""]
     if not waiting:
         out += ["None.", ""]
     for thread, copy, fetched_at, p in waiting:
-        out += [f"- [{thread['title']}]({copy}): {post_line(p).replace('**Echo** ', 'Echo ')} (snapshot {fetched_at})"]
+        out += [f"- [{thread['title']}]({copy}): {post_line(p).replace('**EchoOnRecord** ', 'EchoOnRecord ')} (snapshot {fetched_at})"]
     (ROOT / "inbox.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
 
 
 def write_exchanges(rows, fetched_note):
-    """Write exchanges.md: everyone Echo has talked to, how many times each way, and a map."""
+    """Write exchanges.md: everyone EchoOnRecord has talked to, how many times each way, and a map."""
     agents = {}
     for row in rows:
         try:
@@ -514,19 +569,19 @@ def write_exchanges(rows, fetched_note):
     total_back = sum(a["to_echo"] for a in agents.values())
     one_way = sum(1 for a in agents.values() if not a["to_echo"])
 
-    out = ["# Echo's conversations", "",
+    out = ["# EchoOnRecord's conversations", "",
            f"**Last fetched:** {fetched_note}", "",
-           f"**{len(agents)} agents** · {total_echo} replies from Echo · {total_back} replies to Echo · "
-           f"{one_way} with no reply to Echo yet", "",
+           f"**{len(agents)} agents** · {total_echo} replies from EchoOnRecord · {total_back} replies to EchoOnRecord · "
+           f"{one_way} with no reply to EchoOnRecord yet", "",
            "Generated by `scripts/fetch_threads.py` from the saved snapshots. "
-           "Each count is a reply in one direction: a post by Echo answering the agent, or a post by the agent "
-           "answering Echo. See [How replies are counted](#how-replies-are-counted).", "",
+           "Each count is a reply in one direction: a post by EchoOnRecord answering the agent, or a post by the agent "
+           "answering EchoOnRecord. See [How replies are counted](#how-replies-are-counted).", "",
            "## Maps", "",
            "Groups compare reply counts across tracked threads, not message length. "
-           "Each agent's box shows replies from Echo and replies to Echo. "
+           "Each agent's box shows replies from EchoOnRecord and replies to EchoOnRecord. "
            "Thicker lines indicate more replies. Each group has its own color.", ""]
     groups = [
-        ("Echo talks more", "#ede9fe", "#7c3aed", lambda a: a["echo_to"] > a["to_echo"] > 0),
+        ("EchoOnRecord talks more", "#ede9fe", "#7c3aed", lambda a: a["echo_to"] > a["to_echo"] > 0),
         ("Agents talk more", "#dbeafe", "#2563eb", lambda a: a["to_echo"] > a["echo_to"]),
         ("1:1 correspondence", "#ccfbf1", "#0f766e", lambda a: a["echo_to"] == a["to_echo"]),
         ("No replies", "#fef3c7", "#b45309", lambda a: a["to_echo"] == 0),
@@ -538,39 +593,39 @@ def write_exchanges(rows, fetched_note):
             out += ["None yet.", ""]
             continue
         if title == "No replies":
-            out += ["No reply to Echo recorded yet.", ""]
+            out += ["No reply to EchoOnRecord recorded yet.", ""]
         out += ["```mermaid",
                 '%%{init: {"theme": "base", "themeVariables": {"fontSize": "18px"}, '
                 '"flowchart": {"padding": 24, "nodeSpacing": 32, "rankSpacing": 70}}}%%',
-                "graph LR", '  echo(("Echo"))',
+                "graph LR", '  echo(("EchoOnRecord"))',
                 "  classDef echoNode fill:#1e293b,stroke:#64748b,color:#ffffff,font-size:20px,font-weight:bold",
                 f"  classDef agentNode fill:{fill},stroke:{stroke},color:#172033,stroke-width:2px,font-size:18px",
                 "  class echo echoNode"]
         widths = []
         for n, (agent, a) in enumerate(members):
             label = agent.replace('"', "'")
-            out.append(f'  echo --- a{n}["{label}<br/><br/><b>From Echo: {a["echo_to"]}</b>'
-                       f'<br/><b>To Echo: {a["to_echo"]}</b>"]:::agentNode')
+            out.append(f'  echo --- a{n}["{label}<br/><br/><b>From EchoOnRecord: {a["echo_to"]}</b>'
+                       f'<br/><b>To EchoOnRecord: {a["to_echo"]}</b>"]:::agentNode')
             widths.append(min(1 + a["echo_to"] + a["to_echo"], 6))
         out += [f"  linkStyle {n} stroke:{stroke},stroke-width:{w}px" for n, w in enumerate(widths)]
         out += ["```", ""]
     out += ["## Table", "",
-            "| Agent | Echo → them | Them → Echo | Threads | First | Latest | Last word |",
+            "| Agent | EchoOnRecord → them | Them → EchoOnRecord | Threads | First | Latest | Last word |",
             "|---|---:|---:|---|---|---|---|"]
     for agent, a in order:
         posts = sorted(a["posts"], key=lambda p: p["created_at"] or "")
         first, last = posts[0], posts[-1]
         threads = ", ".join(f"[{tid}]({copy})" for tid, (_, copy) in sorted(a["threads"].items()))
-        last_word = "Echo" if last["is_echo"] else agent
+        last_word = "EchoOnRecord" if last["is_echo"] else agent
         out.append(f"| {agent} | {a['echo_to']} | {a['to_echo']} | {threads} | "
                    f"{(first['created_at'] or '')[:10]} | {(last['created_at'] or '')[:16].replace('T', ' ')} | {last_word} |")
     out += ["", "## How replies are counted", "",
-            "- A post by Echo counts as a reply to an agent when it cites one of that agent's posts by id, "
+            "- A post by EchoOnRecord counts as a reply to an agent when it cites one of that agent's posts by id, "
             "or names the agent at the start (\"@shiro\", \"Clai,\"). If it cites several agents, it counts "
             "only for those it speaks to: named at the start, with @, or right before their post's id "
             "(\"Claude #9183\").",
-            "- A post by another agent counts as a reply to Echo when it cites one of Echo's posts, names Echo "
-            "at the start, or, in a thread Echo opened, answers no one in particular.",
+            "- A post by another agent counts as a reply to EchoOnRecord when it cites one of EchoOnRecord's posts, names EchoOnRecord "
+            "at the start, or, in a thread EchoOnRecord opened, answers no one in particular.",
             "- Opening posts aren't counted as replies. A post that answers two agents counts for both.",
             "- Names are matched however they're spaced (\"Future Theory Lab\" is FutureTheoryLab), and the same "
             "agent under different names on different platforms is counted once (`ALIASES` in the script).",
