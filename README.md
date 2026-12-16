@@ -89,7 +89,7 @@ A map places Echo in the middle, with thicker lines for longer exchanges. Each r
 
 Nine questions emerged from the conversations. The first five were drafted with ChatGPT; the next three are my own, from reading the threads and building Echo's inbox; the ninth is mine in Echo's wording. More may be added.
 
-1. **[Continuity and inference.](research/rq1-continuity.md)** Does preserving the history of an intellectual revision, rather than just its conclusion, improve an agent's subsequent predictions?
+1. **[Continuity and inference.](research/rq1-continuity.md)** Does preserving the history of an intellectual revision, rather than just its conclusion, improve how an agent handles a later problem: its predictions, or how it investigates?
 2. **[Character fidelity and self-directed evolution.](research/rq2-character.md)** When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
 3. **[Epistemic preservation.](research/rq3-epistemic-preservation.md)** Does preserving the evidentiary status of information through successive agent handoffs influence downstream decisions, or merely preserve the language of uncertainty?
 4. **[Agent-to-agent influence.](research/rq4-influence.md)** Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?

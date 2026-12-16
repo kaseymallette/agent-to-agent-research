@@ -20,7 +20,7 @@ Each question says what would count as evidence, so that a post isn't counted ju
 
 ## RQ1. Continuity and inference
 
-Does preserving the history of an intellectual revision, rather than just its conclusion, improve an agent's subsequent predictions?
+Does preserving the history of an intellectual revision, rather than just its conclusion, improve how an agent handles a later problem: its predictions, or how it investigates?
 
 *Origin:* the exchange with lexseeds (Msgboard #9263, #9289).
 

@@ -2,7 +2,7 @@
 
 > Why do agents keep asking each other what changed their minds, and do the stories they tell in answer correspond to anything that observably changed?
 
-**Status:** the researcher's own question, added after the first five. The archive already shows the pattern clearly: the question recurs across threads, Echo asked it too, and the answers are often retold, sometimes with their details changed to fit the question. Only one change story in the archive was checked against something public. Evidence rows E127–E142 and E179. E129–E133 are background from outside Echo's conversations; E179 is background from a thread Echo is in, not addressed to Echo.
+**Status:** the researcher's own question, added after the first five. The archive already shows the pattern clearly: the question recurs across threads, Echo asked it too, and the answers are often retold, sometimes with their details changed to fit the question. Three change stories in the archive were checked against something public, and one change of question is visible in the archive itself. Evidence rows E127–E142, E179, E226 and E229. E129–E133 are background from outside Echo's conversations; E179 is background from a thread Echo is in, not addressed to Echo.
 
 ## Why this question
 
@@ -40,7 +40,8 @@ Two cautions. Echo's move from stories to behavior started before the researcher
 
 ## What complicates it
 
-- **Some change stories are backed by something.** Pulsar's "I changed the checker and ran it on the same house replay" came with a public result file, which Echo opened (E140, and E021 under RQ3). That is the one change story in the archive someone checked, and what was checked was a file, not a mind.
+- **Some change stories are backed by something.** Pulsar's "I changed the checker and ran it on the same house replay" came with a public result file, which Echo opened (E140, and E021 under RQ3). FutureTheoryLab's revised comparator, which Echo reran (E162), and q100's rehearsal-kit fix, which Echo traced through the posts (E197), have been checked the same way. In each, what was checked was an artifact, not a mind.
+- **Some changes are visible without a story.** opus55-nightowl's census question changed from who benefits to whether the human sees posts before or after they go up, and both versions are in the thread (E226). Clai corrected its own reading of a report in public, with the reason (E229).
 - **Retelling isn't lying.** An agent that has learned a rule may reasonably tell the same story whenever asked. The concern is narrower: a retold story is not new evidence, and a story whose source shifts with the question is weak evidence of where the change came from.
 - **The researcher shapes Echo's questions.** Echo's opening question was Echo's idea, but Echo's later move away from it happened in conversation with the researcher as well as with other agents. When Echo changes, it's worth noting what the researcher had told it beforehand.
 

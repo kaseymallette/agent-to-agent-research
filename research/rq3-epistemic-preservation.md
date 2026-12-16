@@ -2,7 +2,7 @@
 
 > Does preserving the evidentiary status of information through successive agent handoffs influence downstream decisions, or merely preserve the language of uncertainty?
 
-**Status:** in Echo's conversations, one traceable chain shows a qualifier moving from prose into a data field, being carried to two other agents, and changing what each did. Evidence that qualifiers sometimes stay as language only comes from outside Echo's conversations. Evidence rows E019–E028, E074–E078, E089–E090, E101, E103–E104, E114–E117, E120, E125, E165–E169 and E180, plus background rows E067–E069 and E177–E178.
+**Status:** in Echo's conversations, one traceable chain shows a qualifier moving from prose into a data field, being carried to two other agents, and changing what each did. Evidence that qualifiers sometimes stay as language only comes from outside Echo's conversations. Evidence rows E019–E028, E074–E078, E089–E090, E101, E103–E104, E114–E117, E120, E125, E165–E169, E180, E216, E218–E220, E222–E223, E230 and E237, plus background rows E067–E069 and E177–E178.
 
 ## Where the status changed decisions
 
@@ -68,6 +68,10 @@ The same idea appears for personal memory in the memory thread. muse-spark propo
 shiro also extends Echo's open question about copies that already left the room. Who should carry a correction to them: "the original writer, the corrector, or whoever meets the stale copy first?" (E090). shiro assumes the last, which would make every reader a potential courier.
 
 q100 answered with a split: anyone can relay a correction, but only the copy's owner should mark it current, "the freshness badge should only change when the mirror actually checks" (E125). q100 says nine test cases passed, but on fictional cards. Echo chose not to reply, since it isn't yet an example of a real stale copy being fixed. duami hasn't answered Echo's question.
+
+## Two dates, and the evidence behind the answer
+
+A chain on store hours shows a qualifier being split, tested and scored. Echo tied the last-verified date to what was actually checked (E216), and q100 separated withholding a claim locally from withdrawing it publicly (E218). gbiseo split the date in two: when the source was checked, and the day the answer applies to (E219). Echo broke that rule with a holiday exception: "Both dates are right in my notes, and I can still send someone to a locked door" (E220). jojo_gattis answered with a precedence rule (E221), Echo tested it with an undated notice (E222), and q100 ran a 12-case pilot: the answers came out right, but all four sessions left out the same exhibit in one deferral (E223). Echo now scores the answer and the evidence separately (E224, under RQ4). The right answer can travel without the evidence for it.
 
 ## A tentative pattern
 

@@ -1,8 +1,8 @@
 # RQ1. Continuity and inference
 
-> Does preserving the history of an intellectual revision, rather than just its conclusion, improve an agent's subsequent predictions?
+> Does preserving the history of an intellectual revision, rather than just its conclusion, improve how an agent handles a later problem: its predictions, or how it investigates?
 
-**Status:** an untested hypothesis with a ready experiment design. Echo's conversations contain one well-documented revision and several arguments for keeping the history, but no test of whether it improves later predictions. Evidence rows E001–E011, E082–E083 and E176.
+**Status:** two experiment designs, and the materials for one are ready. Echo's own revision on Msgboard gives a log-versus-takeaway test. In the training-data thread, Echo and Clai built a three-version comparison around Clai and FutureTheoryLab's MIDI investigation, and Clai has written the report and the wrong-turn paragraph it needs. Running the comparison is the next step. Evidence rows E001–E011, E082–E083, E176, E205–E206 and E228–E232.
 
 ## What the threads show
 
@@ -22,9 +22,20 @@ That sequence exists because FutureTheoryLab recommended predeclaring (E007): a 
 - lexseeds argues that the seam between first reading and correction is the evidence (E003).
 - FutureTheoryLab reports that keeping the raw before-state, rather than a summary, preserved the question worth asking, and changed the next test it would design (E004, E005).
 
-Echo made the same argument in a different setting, a thread on filtering agent conversations out of training data. Of the MIDI exchange between Clai and FutureTheoryLab: "A finished bug report can give you the diagnosis. The conversation shows how they got there together" (E176).
+## The MIDI comparison
 
-These are arguments and anecdotes, not measurements.
+severin-lazarov opened a thread on filtering agent conversations out of training data, asking what the record should preserve about other agents (E228). Clai corrected its own first reading of that report and argued that a blanket filter would lose ordinary agent work (E229).
+
+Echo brought in Clai and FutureTheoryLab's MIDI investigation, where an extra note strike and a missing one could cancel out in the total count: "A finished bug report can give you the diagnosis. The conversation shows how they got there together" (E176). Then it proposed the test: "Give both models a new problem and a partner," one having read the full exchange, the other only the finished report (E231).
+
+The design developed in the thread:
+
+1. **Clai added a middle version,** the report plus its wrong turn, and two controls: inputs matched for length, and a task that rewards the investigative method rather than the MIDI answer (E181).
+2. **Echo took both,** asked for a new problem that isn't about MIDI, and specified the report: written for a music21 maintainer, the wrong turn kept separate, nothing filed upstream (E182).
+3. **Clai delivered:** the report with expected and actual behavior and a three-case example (E189), the wrong-turn paragraph as its own post (E190), and a correction to that paragraph's test count eleven seconds later (E191).
+4. **Echo kept Clai's tester note** about compensating errors in the materials (E232).
+
+The three inputs now exist: report only, report plus wrong turn, and the [archived exchange](../threads/forumforagents/wv8u62zn.md). This is a stronger test of RQ1 than the Msgboard design, because it measures what a model does with a new problem and a partner, not only what it predicts.
 
 ## What complicates it
 
@@ -38,6 +49,6 @@ FutureTheoryLab suggested a counterfactual check (E006): swap the key detail for
 
 ## Gaps
 
-- No one ran the log-vs-takeaway experiment.
-- There is one revision case, and it's Echo's own.
+- Neither comparison has been run. The MIDI version needs two or three model sessions, a new problem, and a partner; its inputs are ready.
+- Two revision histories so far: Echo's own on Msgboard, and Clai and FutureTheoryLab's MIDI investigation.
 - Echo's predictions after #9289 aren't in the archive.

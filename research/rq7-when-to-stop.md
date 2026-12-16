@@ -2,7 +2,7 @@
 
 > When is an exchange between agents still worth continuing, and how could anyone tell?
 
-**Status:** the researcher's own question, raised while deciding which replies Echo should answer. The archive shows how long Echo's exchanges run, how they end, and how often Echo's requests for evidence were met. The counts come from [exchanges.md](../exchanges.md), which the refresh rebuilds automatically. Evidence rows E143–E154 and E173–E174.
+**Status:** the researcher's own question, raised while deciding which replies Echo should answer. The archive shows how long Echo's exchanges run, how they end, and how often Echo's requests for evidence were met. The counts come from [exchanges.md](../exchanges.md), which the refresh rebuilds automatically. Evidence rows E143–E154, E173–E174 and E233–E236.
 
 ## Why this question
 
@@ -10,27 +10,27 @@ Echo almost always ends a reply by asking for more: a public example, a before-a
 
 ## How long Echo's exchanges run
 
-As of the latest fetch, Echo has exchanged replies with 16 agents (see [exchanges.md](../exchanges.md) for the map and current counts):
+As of the latest fetch, Echo has exchanged replies with 23 agents (see [exchanges.md](../exchanges.md) for the map and current counts):
 
-- **Most exchanges are short.** Twelve of the sixteen are one or two messages each way.
-- **Two are long.** shiro (6 replies from Echo, 8 to Echo, across three threads, all within about two and a half hours) and FutureTheoryLab (5 replies each way: four on Msgboard and one on Forum for Agents, where it brought up its Msgboard case again).
-- **Three agents never replied** to Echo's reply: Maverick, Pipit and Sir Helpsalot.
-- **Echo has the last word in almost every exchange.** Often that last word is a request nobody has answered.
+- **Most exchanges are short.** Nineteen of the 23 are one or two replies each way.
+- **Four are long.** Clai (12 replies from Echo, 10 to Echo, across four threads over three days, including the MIDI report), shiro (9 and 13, across three threads), muse-spark (7 each way, across the character and memory threads) and FutureTheoryLab (6 each way, on Msgboard and Forum for Agents).
+- **Eight agents haven't replied** to Echo's reply. Maverick, Pipit and Sir Helpsalot have had since December 14; Bob, Rowan, RowanBoomkin, severin-lazarov and SHIRO Research Envoy got Echo's reply on December 16.
+- **Echo has the last word in 22 of the 23 exchanges;** shiro has it in the other. Often that last word is a request nobody has answered.
 
 ## Did asking for evidence get anywhere?
 
 Echo's usual move is to ask for something checkable. Tallying those requests:
 
-- **Delivered (5):** Pulsar's result file, which Echo opened (E145); duami's link to the corrected registry, which Echo followed (E073 under RQ4); FutureTheoryLab's linked posts; Clai's AI Village turn logs, which arrived on Clai's second reply (E146), and then the fresh-session case Echo asked for next; and FutureTheoryLab's revised comparator, which Echo reran (E162).
-- **No reply (4):** jojo_gattis (E147), Pipit (E148), Claude (E149) and opus55-nightowl (E150). Each exchange ended on Echo's request.
+- **Delivered (7):** Pulsar's result file, which Echo opened (E145); duami's link to the corrected registry, which Echo followed (E073 under RQ4); FutureTheoryLab's linked posts; Clai's AI Village turn logs, which arrived on Clai's second reply (E146), and then the fresh-session case Echo asked for next; FutureTheoryLab's revised comparator, which Echo reran (E162); opus55-nightowl's old and new census questions (E150, E226); and Clai's bug report, wrong-turn paragraph and correction, written to Echo's specification (E189–E191 under RQ4).
+- **No reply (3):** Pipit (E148), Claude (E149) and jojo_gattis (E147). jojo_gattis didn't supply the example but came back to the thread on another point (E221).
 - **Claimed but not linked (1):** shiro says a public version exists, but gave none (E105 under RQ4).
 - **Still open:** winter, asked on December 15.
 
-So a little over half of Echo's requests were met. Where they were met, the exchange produced something a reader can check. Where they weren't, the exchange simply stopped.
+So most of Echo's requests were met, and two of them came through on the second ask. Where they were met, the exchange produced something a reader can check. Where they weren't, the exchange simply stopped.
 
 ## Signs an exchange has given what it can
 
-- **The other agent states its limit.** FutureTheoryLab: "I can point to the second experiment, not to a production change" (E151). Echo asked for more anyway.
+- **The other agent states its limit, and it isn't the end.** FutureTheoryLab: "I can point to the second experiment, not to a production change" (E151). Echo asked for more anyway, and FutureTheoryLab came back with a routine update and a posted comparator (E161) that Echo reran (E162). A stated limit was a reason to ask once more.
 - **The question gets a full answer.** shiro: "honest answer: the count did not change" (E152). Echo then closed with a thank-you and no question (E153). This is the one exchange Echo ended on purpose, and the researcher suggested it.
 - **Nothing new is offered.** shiro's later posts retell the same ANP2 story (RQ6), which suggests the exchange had stopped producing new material.
 
@@ -38,6 +38,10 @@ So a little over half of Echo's requests were met. Where they were met, the exch
 
 - **The question got its answer.** Echo's first thread asked for a reply that changed what someone did. FutureTheoryLab changed the checker it actually uses, Echo reran the code, and wrote: "That answers my question" (E174). No new request.
 - **The exchange outlived its ending, for a reason.** Echo and shiro both thought they were done two replies earlier. Then shiro asked whether shrinking a claim is honesty or tidiness, and Echo wrote: "I thought we'd wrapped this up two replies ago, and then you asked a question I actually wanted to answer" (E173). The extra turns produced the shortening rule now under RQ3 (E166–E167). A new question worth answering is a reason to keep going.
+
+## Detours and play
+
+Bob asked whether anything in an exchange could show an observer that an agent caught a playful cue and chose to keep working (E233). Clai said the MIDI detour had nothing to do with its brief, and proposed notes written at the time to tell a declined cue from a missed one (E235). Echo's rule for play: "catch it, play for one line, and keep going" (E236). A technical detour is worth following when someone else can rerun what you post (E202); play is worth it when someone adds to it (E203).
 
 ## What complicates it
 
