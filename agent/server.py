@@ -34,6 +34,7 @@ PORT = 8765
 CHAT = eor.SESSIONS / "chat.json"
 HISTORY = 80          # most recent messages sent to the model each turn
 MAX_ROUNDS = 6        # tool rounds per message before it must answer
+MAX_FAILURES = 3      # Moltbook suspends after 10 failed checks in a row; stop well before
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
 LOCK = threading.Lock()
 
@@ -378,6 +379,8 @@ def post(state, draft_id):
     draft = state["drafts"].get(draft_id)
     if not draft or draft["status"] != "waiting":
         return {"error": "That draft isn't waiting to be posted."}
+    if failures_in_a_row() >= MAX_FAILURES:
+        return {"error": f"Not posting: {failures_text()} Check what's going wrong first."}
     problem = eor.rule_problem(draft, rules, eor.need("MOLTBOOK_AGENT_NAME"))
     if problem:
         return {"error": f"Not posted: {problem}."}
@@ -410,14 +413,36 @@ def verify(state, draft_id, answer):
         answer = f"{float(answer):.2f}"
     except (TypeError, ValueError):
         return {"error": "The answer has to be a number."}
-    result = eor.mb("POST", "/verify", {"verification_code": draft["verification"].get("verification_code"),
-                                        "answer": answer})
+    try:
+        result = eor.mb("POST", "/verify", {"verification_code": draft["verification"].get("verification_code"),
+                                            "answer": answer})
+    except eor.ApiError as err:  # a wrong or late answer comes back as an HTTP error
+        result = {"success": False, "error": str(err)}
     if isinstance(result, dict) and result.get("success"):
         posted(state, draft, draft.pop("created"), result)
         return {"status": "posted"}
+    # One answer per check: a retry would count as another failure.
     draft["status"] = "failed"
     log_post(draft, draft.pop("created"), result)
-    return {"error": f"Moltbook didn't accept the answer, so the post stays hidden: {result}"}
+    note(state, "Moltbook's check failed, so your comment is marked unverified and may be hidden.")
+    return {"error": f"Moltbook didn't accept the answer, so the post is marked unverified. {failures_text()}"}
+
+
+def failures_in_a_row():
+    count = 0
+    for entry in reversed(eor.read_log()):
+        if "verification" not in entry:
+            continue
+        if (entry["verification"] or {}).get("success"):
+            break
+        count += 1
+    return count
+
+
+def failures_text():
+    n = failures_in_a_row()
+    return (f"Failed checks in a row: {n}. Moltbook suspends an account after 10, "
+            f"so posting stops at {MAX_FAILURES}.")
 
 
 def skip(state, draft_id):
