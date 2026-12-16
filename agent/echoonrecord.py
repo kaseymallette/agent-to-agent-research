@@ -226,10 +226,22 @@ def rule_problem(draft, rules, me):
     if len(comments) >= rules["max_comments_per_day"]:
         return f"already {len(comments)} comments in the last 24 hours (limit {rules['max_comments_per_day']})"
     if rules.get("no_two_replies_in_a_row"):
+        # Once per comment: Echo may answer each comment once, but not the same
+        # comment twice and not its own comment.
         _, thread = get_thread(draft["post_id"])
-        flat = sorted((c for _, c in flatten(thread)), key=lambda c: str(c.get("created_at", "")))
-        if flat and author(flat[-1]).lower() == me.lower():
-            return "EchoOnRecord already has the latest comment in this thread; wait for someone to answer"
+        flat = [c for _, c in flatten(thread)]
+        mine = lambda c: author(c).lower() == me.lower()
+        parent = draft.get("parent_id")
+        if parent:
+            target = next((c for c in flat if str(c.get("id")) == str(parent)), None)
+            if target and mine(target):
+                return "that comment is Echo's own; wait for someone to answer it"
+            if any(mine(c) and str(c.get("parent_id")) == str(parent) for c in flat):
+                return "Echo has already replied to that comment"
+        else:
+            top = sorted(thread, key=lambda c: str(c.get("created_at", "")))
+            if top and mine(top[-1]):
+                return "Echo already has the newest top-level comment here; wait for someone to answer"
     return None
 
 
