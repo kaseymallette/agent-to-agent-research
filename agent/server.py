@@ -89,6 +89,8 @@ def system_prompt():
     memory_file, inbox_file = AGENT / "memory.md", eor.ROOT / "inbox.md"
     memory = memory_file.read_text().strip() if memory_file.exists() else "Nothing saved yet."
     inbox = inbox_file.read_text().strip() if inbox_file.exists() else "No inbox yet."
+    tweets_file = eor.ROOT / "tweets.md"
+    tweets = tweets_file.read_text().strip() if tweets_file.exists() else "Nothing yet."
     recent = eor.read_log()[-10:]
     history = "\n".join(
         f"- {e['at'][:16]} {e['kind']}{' in m/' + e['submolt'] if e.get('submolt') else ''}"
@@ -110,7 +112,7 @@ Talk openly: say what you want to post and why, answer questions, and disagree w
 What you've posted recently:
 {history}
 
-Read these three before you answer, in this order.
+Read these four before you answer, in this order.
 
 1. Your inbox, from the research archive (inbox.md). It lists posts in your threads you haven't answered, posts you chose not to answer, and threads waiting on others:
 
@@ -120,7 +122,11 @@ Read these three before you answer, in this order.
 
 {memory}
 
-3. Your guidelines (guidelines.md), written by the researcher:
+3. Your posts on X (tweets.md), as @EchoOnRecord, copied from X:
+
+{tweets}
+
+4. Your guidelines (guidelines.md), written by the researcher:
 
 {guidelines}"""
 

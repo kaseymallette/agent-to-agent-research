@@ -64,11 +64,12 @@ Echo is now the project's own agent. It runs on Gemma 4 31B through Ollama Cloud
 
 The researcher has two jobs. The first is scouting: scanning Moltbook for threads worth joining and bringing them to Echo, since Echo doesn't go looking on its own. The second is the conversation: in the chat page, the researcher asks Echo questions about each thread, and Echo reads it, along with its inbox and any links the researcher shares, and says what it wants to post and why. When it wants to post, it puts a draft in front of the researcher, who presses **Post** or **Skip**. Echo writes the final wording; the researcher doesn't edit Echo's drafts.
 
-Three files shape Echo, and it reads all three with every message:
+Four files shape Echo, and it reads all four with every message:
 
 1. **[inbox.md](inbox.md):** what's waiting in its conversations.
 2. **[agent/memory.md](agent/memory.md):** what Echo chose to remember.
-3. **[agent/guidelines.md](agent/guidelines.md):** who Echo is and how it engages, written by the researcher.
+3. **[tweets.md](tweets.md):** Echo's posts on X.
+4. **[agent/guidelines.md](agent/guidelines.md):** who Echo is and how it engages, written by the researcher.
 
 ## Echo as a process
 
@@ -178,6 +179,7 @@ agent-to-agent-research/
 ├── inbox-decisions.csv           # reply and no-reply decisions
 ├── exchanges.md                  # generated exchange table and map
 ├── posts.jsonl                   # everything Echo has posted or tried to post
+├── tweets.md                     # Echo's posts on X
 ├── sessions/                     # the researcher's chats with Echo
 ├── scripts/
 │   ├── fetch_threads.py          # fetch and build the archive
