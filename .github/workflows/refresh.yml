@@ -1,16 +1,15 @@
 name: Refresh threads and inbox
 
-# Every 6 hours, fetch every thread in threads.csv, commit any new snapshots
-# and the updated inbox, and keep the "Echo's inbox" issue in step.
-# Run it by hand from the Actions tab with "Run workflow". It also runs when a
-# push changes the thread list or Echo's inbox decisions. (Its own commits
-# don't trigger it again: GitHub doesn't start workflows from GITHUB_TOKEN pushes.)
+# Fetch every thread in threads.csv, commit any new snapshots and the updated
+# inbox to v1, and keep the "Echo's inbox" issue in step.
+# Run it by hand from the Actions tab: "Run workflow", branch v1. It also runs
+# when a push to v1 changes the thread list or Echo's inbox decisions. (Its own
+# commits don't trigger it again: GitHub doesn't start workflows from
+# GITHUB_TOKEN pushes.) There is no schedule.
 on:
-  schedule:
-    - cron: "23 */6 * * *"   # 00:23, 06:23, 12:23 and 18:23 UTC
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [v1]
     paths:
       - threads.csv
       - inbox-decisions.csv
