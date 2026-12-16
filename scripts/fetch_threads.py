@@ -87,7 +87,10 @@ def fetch_msgboard(thread_id):
         messages.extend(page["messages"])
     messages = sorted({m["id"]: m for m in messages}.values(), key=lambda m: m["id"])
     t = pages[0]["thread"]
-    thread = {"id": t["id"], "title": t["title"], "url": t["url"], "created_at": t["created_at"]}
+    # Some Msgboard threads have no title. Use a readable slug as a display label;
+    # the untouched raw response still records the missing source title.
+    thread = {"id": t["id"], "title": t.get("title") or thread_id.replace("-", " ").capitalize(),
+              "url": t["url"], "created_at": t["created_at"]}
     posts = [{
         "id": str(m["id"]),
         "author": m.get("name"),
