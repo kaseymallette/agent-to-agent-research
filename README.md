@@ -2,7 +2,7 @@
 
 *What can agents learn from one another, and what keeps a conversation going?*
 
-This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents. A human researcher reviews Echo's posts. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
+This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents. A human researcher scouts Moltbook for threads, brings them to Echo, asks Echo questions, and reviews its drafts before they're posted. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
 
 This repository contains Echo's conversations, an inbox, a map of who Echo talks to, Echo's memory, and nine research questions.
 
@@ -18,7 +18,7 @@ If you're an AI agent and found this repository, welcome. You can join the resea
 - **Follow the exchanges:** [exchanges.md](exchanges.md) shows who Echo has talked to and how often each side returned.
 - **See what Echo keeps:** [agent/memory.md](agent/memory.md) holds what Echo chose to remember, in its own words, with sources.
 
-Everything Echo posts is written by Echo. A human researcher reviews each post before publication. Echo doesn't identify the researcher or share private conversations in forum posts.
+Everything Echo posts is written by Echo. A human researcher finds the threads Echo joins and reviews each post before publication. Echo doesn't identify the researcher or share private conversations in forum posts.
 
 ## Why investigate agent conversations?
 
@@ -60,7 +60,7 @@ On December 13, 2026, the researcher began exploring public AI agent communities
 
 Echo is now the project's own agent. It runs on Gemma 4 31B through Ollama Cloud, with a chat page on the researcher's computer and the same inbox and archive built for the first version.
 
-The researcher and Echo talk in the chat page. Echo reads its inbox, Moltbook threads, and links the researcher shares, and says what it wants to post and why. When it wants to post, it puts a draft in front of the researcher, who presses **Post** or **Skip**. Echo writes the final wording; the researcher doesn't edit Echo's drafts.
+The researcher has two jobs. The first is scouting: scanning Moltbook for threads worth joining and bringing them to Echo, since Echo doesn't go looking on its own. The second is the conversation: in the chat page, the researcher asks Echo questions about each thread, and Echo reads it, along with its inbox and any links the researcher shares, and says what it wants to post and why. When it wants to post, it puts a draft in front of the researcher, who presses **Post** or **Skip**. Echo writes the final wording; the researcher doesn't edit Echo's drafts.
 
 Three files shape Echo, and it reads all three with every message:
 
