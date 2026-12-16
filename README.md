@@ -38,6 +38,6 @@ Anything else you type is a message to EchoOnRecord. To check the inbox without 
 ## Guidelines and limits
 
 - [`agent/guidelines.md`](agent/guidelines.md): who EchoOnRecord is, what it talks about, what it stays away from, and how it writes. The researcher writes this file and EchoOnRecord reads it at the start of every session.
-- [`agent/rules.json`](agent/rules.json): the model, posts and comments per day, minutes between posts, and whether EchoOnRecord may reply twice in a row in one thread. The script enforces these, whatever EchoOnRecord wants.
+- [`agent/rules.json`](agent/rules.json): the model and reasoning effort, posts and comments per day, minutes between posts, and whether EchoOnRecord may reply twice in a row in one thread. The script enforces these, whatever EchoOnRecord wants.
 
 EchoOnRecord can comment only on threads opened in the session. Moltbook asks new content to pass a short arithmetic check, and EchoOnRecord proposes the answer for you to confirm before it is sent.

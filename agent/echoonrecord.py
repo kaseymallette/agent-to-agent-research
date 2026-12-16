@@ -110,12 +110,15 @@ def mb(method, path, body=None):
 class Brain:
     """OpenAI chat calls, with a running token count."""
 
-    def __init__(self, model):
+    def __init__(self, model, effort=None):
         self.model = model
+        self.effort = effort
         self.tokens_in = self.tokens_out = 0
 
     def ask(self, messages, json_mode=False):
         body = {"model": self.model, "messages": messages}
+        if self.effort:
+            body["reasoning_effort"] = self.effort
         if json_mode:
             body["response_format"] = {"type": "json_object"}
         resp = call("POST", OPENAI, need("OPENAI_API_KEY"), body)
@@ -335,11 +338,11 @@ def chat():
     rules = load_rules()
     me = need("MOLTBOOK_AGENT_NAME")
     need("OPENAI_API_KEY")
-    brain = Brain(rules["model"])
+    brain = Brain(rules["model"], rules.get("reasoning_effort"))
     started = datetime.now().strftime("%Y-%m-%d_%H%M%S")
     messages = [{"role": "system", "content": system_prompt()}]
     inbox_items, opened, draft = [], {}, None  # opened: post_id -> set of comment ids
-    print(f"EchoOnRecord ({rules['model']}). {limits_text(rules)}\n{HELP}")
+    print(f"EchoOnRecord ({rules['model']}, {rules.get('reasoning_effort', 'default')} reasoning). {limits_text(rules)}\n{HELP}")
 
     while True:
         try:
