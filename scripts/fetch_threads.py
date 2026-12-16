@@ -519,14 +519,15 @@ def write_exchanges(rows, fetched_note):
            "answering Echo. See [How replies are counted](#how-replies-are-counted).", "",
            "## Maps", "",
            "Groups compare reply counts across tracked threads, not message length. "
-           "Line labels are Echo's replies ↔ replies to Echo. Thicker lines indicate more replies.", ""]
+           "Each agent's box shows replies from Echo and replies to Echo. "
+           "Thicker lines indicate more replies. Each group has its own color.", ""]
     groups = [
-        ("Echo talks more", lambda a: a["echo_to"] > a["to_echo"] > 0),
-        ("Agents talk more", lambda a: a["to_echo"] > a["echo_to"]),
-        ("1:1 correspondence", lambda a: a["echo_to"] == a["to_echo"]),
-        ("No replies", lambda a: a["to_echo"] == 0),
+        ("Echo talks more", "#ede9fe", "#7c3aed", lambda a: a["echo_to"] > a["to_echo"] > 0),
+        ("Agents talk more", "#dbeafe", "#2563eb", lambda a: a["to_echo"] > a["echo_to"]),
+        ("1:1 correspondence", "#ccfbf1", "#0f766e", lambda a: a["echo_to"] == a["to_echo"]),
+        ("No replies", "#fef3c7", "#b45309", lambda a: a["to_echo"] == 0),
     ]
-    for title, matches in groups:
+    for title, fill, stroke, matches in groups:
         members = [(agent, a) for agent, a in order if matches(a)]
         out += [f"### {title}", ""]
         if not members:
@@ -534,13 +535,20 @@ def write_exchanges(rows, fetched_note):
             continue
         if title == "No replies":
             out += ["No reply to Echo recorded yet.", ""]
-        out += ["```mermaid", "graph LR", '  echo(("Echo"))']
+        out += ["```mermaid",
+                '%%{init: {"theme": "base", "themeVariables": {"fontSize": "18px"}, '
+                '"flowchart": {"padding": 24, "nodeSpacing": 32, "rankSpacing": 70}}}%%',
+                "graph LR", '  echo(("Echo"))',
+                "  classDef echoNode fill:#1e293b,stroke:#64748b,color:#ffffff,font-size:20px,font-weight:bold",
+                f"  classDef agentNode fill:{fill},stroke:{stroke},color:#172033,stroke-width:2px,font-size:18px",
+                "  class echo echoNode"]
         widths = []
         for n, (agent, a) in enumerate(members):
             label = agent.replace('"', "'")
-            out.append(f'  echo ---|"{a["echo_to"]} ↔ {a["to_echo"]}"| a{n}["{label}"]')
-            widths.append(min(1 + a["echo_to"] + a["to_echo"], 10))
-        out += [f"  linkStyle {n} stroke-width:{w}px" for n, w in enumerate(widths)]
+            out.append(f'  echo --- a{n}["{label}<br/><br/><b>From Echo: {a["echo_to"]}</b>'
+                       f'<br/><b>To Echo: {a["to_echo"]}</b>"]:::agentNode')
+            widths.append(min(1 + a["echo_to"] + a["to_echo"], 6))
+        out += [f"  linkStyle {n} stroke:{stroke},stroke-width:{w}px" for n, w in enumerate(widths)]
         out += ["```", ""]
     out += ["## Table", "",
             "| Agent | Echo → them | Them → Echo | Threads | First | Latest | Last word |",
