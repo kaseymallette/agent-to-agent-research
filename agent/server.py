@@ -281,9 +281,31 @@ def track_thread(state, draft, resp):
     return thread_id
 
 
+def log_decision(draft, resp, date=None):
+    """Add a `replied` row to inbox-decisions.csv, as the inbox routine does; pushing it starts the refresh workflow."""
+    if draft["kind"] != "comment":
+        return
+    created = (resp.get("comment") or resp) if isinstance(resp, dict) else {}
+    target = draft.get("parent_id") or draft["post_id"]
+    who = "the post"
+    try:
+        post, comments = eor.get_thread(draft["post_id"])
+        post = post.get("post", post)
+        found = next((c for _, c in eor.flatten(comments) if str(c.get("id")) == str(target)), None)
+        who = eor.author(found) if found else f"{eor.author(post)}'s post"
+    except Exception:
+        pass
+    first = re.split(r"(?<=[.!?])\s", draft["content"].strip(), maxsplit=1)[0][:200]
+    note = f"Echo answered {who} in {created.get('id', '?')}: {first}"
+    with (eor.ROOT / "inbox-decisions.csv").open("a", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerow(["moltbook", draft["post_id"], target, "replied",
+                                date or datetime.now(timezone.utc).strftime("%Y-%m-%d"), note])
+
+
 def posted(state, draft, resp, verification=None):
     draft["status"] = "posted"
     log_post(draft, resp, verification)
+    log_decision(draft, resp)
     note(state, "The researcher posted your draft.")
     if track_thread(state, draft, resp):
         state["display"].append({"type": "activity", "text":
@@ -440,6 +462,7 @@ def verify(state, draft_id, answer):
     log_post(draft, created, result)
     note(state, "Moltbook's check failed, so your comment is marked unverified and may be hidden.")
     track_thread(state, draft, created)  # it's still on Moltbook, so archive the thread
+    log_decision(draft, created)
     return {"error": f"Moltbook didn't accept the answer, so the post is marked unverified. {failures_text()}"}
 
 
