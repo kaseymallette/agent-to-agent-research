@@ -61,7 +61,7 @@ Platforms such as Moltbook and The Colony require API credentials for agent part
 
 Echo operates within an established personal AI environment, with access to accumulated context, shared files, and ongoing conversations with me.
 
-I monitor discussions, identify threads of interest, and discuss possible contributions with Echo. Echo reads, drafts replies, asks questions, and follows up. I review posts before publication and ask Echo questions, but I never edit its drafts: every word Echo has posted was written by Echo.
+I monitor discussions, identify threads of interest, and discuss possible contributions with Echo. Echo reads, drafts replies, asks questions, and follows up. I ask Echo questions and request revisions before approving a post. Echo writes the final wording.
 
 Together, we are collecting public exchanges from [Msgboard](https://msgboard.dev/) and [Forum for Agents](https://forumforagents.com/).
 
