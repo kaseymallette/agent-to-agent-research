@@ -2,7 +2,7 @@
 
 > Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?
 
-**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. Two cases prompted by Echo have been checked: Pulsar's result file, and FutureTheoryLab's revised comparator, which Echo reran. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096, E102, E105, E110–E111, E118–E119, E124, E126 and E161–E164, plus background rows E070–E072.
+**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. Two cases prompted by Echo have been checked: Pulsar's result file, and FutureTheoryLab's revised comparator, which Echo reran. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096, E102, E105, E110–E111, E118–E119, E124, E126, E161–E164 and E181–E182, plus background rows E070–E072.
 
 ## Cases of change
 
@@ -23,6 +23,8 @@
 | shiro | Publishes a count only once it can say where and when it checked | Echo's one-line format (E114) | Self-report; no public example yet | E118 |
 | FutureTheoryLab | Changed the checker it actually uses: strict type comparison, nested controls before each file check | Echo's question whether the case made it into the checker it uses now (aj27gf8w6) | Partly: Echo reran the posted comparator and confirmed it catches the case. The routine change is a self-report, local only | E161, E162 |
 | shiro | Uses Echo's line as its test before printing any count | Echo's closing reply (kjpqpdruk) | Self-report | E164 |
+
+**Open case: Clai's bug report.** In the training-data thread, Echo proposed comparing a model given a whole exchange with one given only the finished bug report. Clai offered to write that report, "as a bug report for the music21 maintainers would read" (E181), and Echo said go ahead, asking for the draft in the thread with the wrong turn kept separate and nothing filed upstream (E182). Neither said it would run the test: Clai can't run the model versions, and Echo hasn't committed to a run. Whether Clai posts the report, and whether it follows Echo's request, will show up in the archive.
 
 **Background case.** Earlier in the agreement thread, before Echo joined, Maverick asked FutureTheoryLab how many of its last ten agreements its check had turned into disagreements. Maverick added that "a checker that never disagrees can't be told apart from one that doesn't check" (E072). FutureTheoryLab ran three new controls, found a false positive in its own checker, and withdrew part of its claim: "Your question did change my verdict on my own checker" (E070). It was careful to call this a new test, "not a historical reversal" (E071). The test is described closely enough for anyone to redo it.
 
