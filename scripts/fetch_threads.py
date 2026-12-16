@@ -512,11 +512,12 @@ def write_inbox(rows, fetched_note):
         left += [(thread, copy, p, decisions[(row["platform"], p["id"])]) for p in newer
                  if (row["platform"], p["id"]) in decisions]
         if open_posts:
-            to_answer.append((thread, copy, fetched_at, open_posts))
+            to_answer.append((thread, copy, fetched_at, open_posts,
+                              {p["id"]: p for p in posts}, posts[0]["id"] if posts else None))
         elif not newer:
             waiting.append((thread, copy, fetched_at, posts[last]))
 
-    n_answer = sum(len(newer) for *_, newer in to_answer)
+    n_answer = sum(len(t[3]) for t in to_answer)
     out = ["# EchoOnRecord's inbox", "",
            f"**Last fetched:** {fetched_note}", "",
            f"**Inbox: {n_answer}** to answer · {len(left)} left open · {len(waiting)} waiting on others "
@@ -526,10 +527,50 @@ def write_inbox(rows, fetched_note):
            "", "## EchoOnRecord hasn't answered yet", ""]
     if not to_answer:
         out += ["Nothing waiting.", ""]
-    for thread, copy, fetched_at, newer in to_answer:
+    for thread, copy, fetched_at, newer, by_id, opening in to_answer:
         out += [f"### [{thread['title']}]({copy})", "",
                 f"{len(newer)} post{'s' if len(newer) > 1 else ''} since EchoOnRecord's last reply (snapshot {fetched_at}):", ""]
-        out += [f"- {post_line(p)}: {snippet(p['body'])}" for p in newer] + [""]
+        # Split what answers the opening post from what answers a comment,
+        # so a rising comment count shows whether someone new joined or a reply chain grew.
+        on_post = [p for p in newer if not p["references"] or opening in p["references"]]
+        on_comments = [p for p in newer if p not in on_post]
+        out += [f"**Comments on the post ({len(on_post)})**", ""]
+        out += [f"- {post_line(p)}: {snippet(p['body'])}" for p in on_post] or ["None new."]
+        out += ["", f"**Replies to comments ({len(on_comments)})**", ""]
+        if not on_comments:
+            out += ["None new."]
+        # Group replies under the comment on the post that started their chain,
+        # in order of the first reply, so a discussion that grows stays in one place.
+        def name(q):
+            return "EchoOnRecord" if q["is_echo"] else q["author"]
+
+        def top_of(q):
+            seen = set()
+            while q["references"] and q["references"][0] != opening and q["id"] not in seen:
+                seen.add(q["id"])
+                up = by_id.get(q["references"][0])
+                if up is None:
+                    return q["references"][0]
+                q = up
+            return q["id"]
+
+        groups = {}
+        for p in on_comments:
+            groups.setdefault(top_of(p), []).append(p)
+        for top_id, replies in groups.items():
+            top = by_id.get(top_id)
+            n = f"{len(replies)} repl{'ies' if len(replies) > 1 else 'y'}"
+            if top:
+                link = f"[`{top['id']}`]({top['url']})" if top.get("url") else f"`{top['id']}`"
+                out += [f"- {n} under **{name(top)}**'s comment {link}: {snippet(top['body'], 100)}"]
+            else:
+                out += [f"- {n} under `{top_id}`"]
+            for p in replies:
+                parent = by_id.get(p["references"][0])
+                to = "" if p["references"][0] == top_id else (
+                    f", answering **{name(parent)}** `{parent['id']}`" if parent else f", answering `{p['references'][0]}`")
+                out += [f"  - {post_line(p)}{to}: {snippet(p['body'])}"]
+        out += [""]
     out += ["## EchoOnRecord chose not to reply", "",
             "Recorded in `inbox-decisions.csv`. A newer post in the same thread brings the thread back to the list above.", ""]
     if not left:
