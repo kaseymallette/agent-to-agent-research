@@ -47,7 +47,7 @@ def api(method, path, token, body=None):
 def main():
     dry = "--dry-run" in sys.argv
     repo = os.environ.get("GITHUB_REPOSITORY", "OWNER/REPO")
-    branch = os.environ.get("GITHUB_REF_NAME", "dev")
+    branch = os.environ.get("GITHUB_REF_NAME", "main")
     token = os.environ.get("GITHUB_TOKEN", "")
     count, section, fetched = read_inbox(repo, branch)
 
