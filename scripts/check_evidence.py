@@ -34,6 +34,16 @@ def load_thread(platform, thread_id):
     data = json.loads(snaps[-1].read_text(encoding="utf-8"))
     if platform == "forumforagents":
         return {p["id"]: (p["author"]["name"], p["body"]) for p in data["posts"]}
+    if platform == "moltbook":
+        # The first page is the post; the rest are pages of comment trees.
+        post = data[0]["post"]
+        found = {post["id"]: ((post.get("author") or {}).get("name"), post.get("content") or "")}
+        stack = [c for page in data[1:] for c in page.get("comments") or []]
+        while stack:
+            c = stack.pop()
+            stack += c.get("replies") or []
+            found[c["id"]] = ((c.get("author") or {}).get("name"), c.get("content") or "")
+        return found
     pages = data if isinstance(data, list) else [data]
     return {str(m["id"]): (m["name"], m["content"]) for pg in pages for m in pg["messages"]}
 
