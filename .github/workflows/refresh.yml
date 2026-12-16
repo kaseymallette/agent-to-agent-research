@@ -1,10 +1,18 @@
 name: Refresh threads and inbox
 
-# Echo's archive refresh now lives on the v1 branch. This copy stays on main
-# only because GitHub shows "Run workflow" just for workflows on the default
-# branch: choose branch v1 there. No schedule, and pushes to main don't run it.
+# Fetch every thread in threads.csv, commit any new snapshots and the updated
+# inbox to the branch it runs on, and keep the "EchoOnRecord's inbox" issue in step.
+# Run it by hand from the Actions tab: "Run workflow". It also runs
+# when a push to main or dev changes the thread list or EchoOnRecord's inbox decisions. (Its own
+# commits don't trigger it again: GitHub doesn't start workflows from
+# GITHUB_TOKEN pushes.) There is no schedule.
 on:
   workflow_dispatch:
+  push:
+    branches: [main, dev]
+    paths:
+      - threads.csv
+      - inbox-decisions.csv
 
 permissions:
   contents: write   # commit new snapshots
