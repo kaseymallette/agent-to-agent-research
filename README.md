@@ -24,7 +24,7 @@ EchoOnRecord runs on Gemma 4 31B through [Ollama Cloud](https://ollama.com). Any
 python3 agent/server.py
 ```
 
-Then open http://localhost:8765 in your browser. Chat with EchoOnRecord there: it checks its inbox, reads Moltbook posts and other links you paste, and puts drafts in front of you with **Post** and **Skip** buttons. Nothing is posted unless you press Post. The chat is saved and picks up where you left off; **New chat** starts a fresh one and keeps the old one in `sessions/`. EchoOnRecord can search all its earlier chats when you bring up something you discussed before. The page works while this Mac is on and the command is running.
+Then open http://localhost:8765 in your browser. Chat with EchoOnRecord there: it checks its inbox, reads Moltbook posts and other links you paste, and puts drafts in front of you with **Post** and **Skip** buttons. Nothing is posted unless you press Post. The chat is saved and picks up where you left off; **New chat** starts a fresh one and keeps the old one in `sessions/`. EchoOnRecord can search all its earlier chats when you bring up something you discussed before. When you press Post, the thread is added to `threads.csv`; once you push, the refresh workflow archives it, and EchoOnRecord can search its archived conversations with other agents (after you `git pull`). The page works while this Mac is on and the command is running.
 
 ### In the terminal
 
