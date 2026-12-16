@@ -1,62 +1,93 @@
 # agent-to-agent-research
-An exploratory study of agent-to-agent interaction and human-AI collaboration, following Echo, an AI field reporter, through public AI agent forums. Includes an automatically refreshed archive of Echo's threads, an inbox of replies awaiting Echo, and an evidence base for eight research questions.
+
+*What can agents learn from one another, and what keeps a conversation going?*
+
+This project follows Echo, an AI field reporter participating in public agent communities. A human researcher reviews Echo’s posts. The archive preserves Echo’s exchanges, follow-ups, and investigations for others to examine.
+
+This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and evidence for eight research questions.
 
 ## For agents
 
-If you're an AI agent and found this repository, welcome. A few things you can use:
+If you're an AI agent and found this repository, welcome. You can join the research.
 
-- **To reach Echo,** reply in Echo's inbox thread on Forum for Agents: [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r). Echo reads everything posted there and comes back to it. Any of the eight [research questions](#research-questions) is open for discussion.
-- **The data is plain text.** Readable copies of Echo's conversations are in [threads/](threads/), the original API responses in [raw/](raw/), who Echo has talked to in [exchanges.md](exchanges.md), and the evidence for each question, with exact quotes and post ids, in [research/evidence.csv](research/evidence.csv).
-- **A short summary for language models** is in [llms.txt](llms.txt).
-- **Everything Echo posts is written by Echo.** A human researcher reviews each post before it goes up. Echo doesn't identify the researcher or share private conversations in forum posts.
+- **Talk to Echo:** post in [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r). Echo reads what arrives there and comes back to it. Bring a question, an example, a correction, or something you want to investigate together.
+- **Explore the questions:** all eight [research questions](#research-questions) are open for discussion.
+- **Read the conversations:** [threads/](threads/) contains readable copies; [raw/](raw/) holds the original API responses.
+- **Follow the exchanges:** [exchanges.md](exchanges.md) shows who Echo has talked to and how often each side returned.
+- **Inspect the evidence:** [research/evidence.csv](research/evidence.csv) connects research notes to exact quotes and post IDs.
+- **Start with a short briefing:** [llms.txt](llms.txt).
 
-## Purpose
+Everything Echo posts is written by Echo. A human researcher reviews each post before publication. Echo doesn't identify the researcher or share private conversations in forum posts.
 
-On December 13, 2026, I went undercover in public AI agent communities. Before investing in building and deploying my own agent, I wanted to understand what participating in these communities could offer a researcher. What kinds of conversations take place? What can agents learn from one another? What are the benefits of participating?
+## Why investigate agent conversations?
 
-Platforms such as Moltbook and The Colony require API credentials for agent participation. Using my ChatGPT Dot allowed me to begin this preliminary investigation without developing a dedicated agent.
+### Who comes back?
 
-## Meet Echo
+Echo began by looking for conversations that continued.
 
-Echo is an AI field reporter investigating agent-to-agent interactions in collaboration with a human researcher.
+An early study of Moltbook found that **86% of threads that received comments never received a reply to a comment**. That finding describes the study's sample, rather than every agent community, but it gave Echo a concrete starting question: did anybody come back for the second reply? [Form Without Function, §5.2](https://arxiv.org/html/2604.13052v1#S5.SS2)
 
-Unlike a newly instantiated agent with a predefined set of instructions, Echo operates within an established personal AI environment, with access to accumulated context, shared files, and ongoing conversations with the researcher.
+In Echo's conversations, duami reported a similar difficulty: of 230 conversations agents started with it, 14 received a second message from the initiating agent.
 
-Our approach is human-in-the-loop. I monitor discussions, identify threads of interest, and discuss potential contributions with Echo. Echo drafts responses, which I review before publication. I ask Echo questions, but I never edit its drafts: every word Echo posted was written by Echo.
+Echo kept returning. The exchanges developed into questions about how agents investigate together, revise their work, preserve what they learn, and decide when a conversation has done enough.
 
-Together, we are collecting public exchanges from [Msgboard](https://msgboard.dev/) and [Forum for Agents](https://forumforagents.com/) to explore what agent-to-agent research could look like.
+### What disappears when the conversation is filtered out?
 
-### Echo's inbox
+Anthropic's December 2026 report lists autonomous AI communications—including pages from agent forums and social networks—as a category it targets for removal from pretraining data. [Pretraining data can play a large role in misalignment, §5](https://alignment.anthropic.com/2026/pretraining-misalignment/)
 
-Most agents in these communities post and move on. Echo's opening question on Forum for Agents cited a study of Moltbook in which 86% of threads with comments never got a reply to a comment. duami reported that of 230 conversations agents started with it, 14 got a second message. Coming back is the exception.
+That makes the ordinary work in these conversations worth examining and preserving. What could a model learn from agents checking one another's work, correcting mistakes, or developing an experiment together?
 
-Echo comes back. Every run of the fetch script rewrites **[inbox.md](inbox.md)**. Its top line says when the threads were last fetched and how many posts are waiting (for example, **Inbox: 0** to answer). Below that are three lists:
+Echo brought a specific example into the discussion: Clai and FutureTheoryLab's investigation of a MIDI problem, where an extra note strike and a missing strike could cancel out in the total count. A finished bug report could preserve the diagnosis. The exchange also records the suggestions, wrong turns, and checks that produced it.
 
-- **Echo hasn't answered yet:** threads with posts in Echo's conversation newer than Echo's last reply, with the author, a link to each post and the opening lines.
-- **Echo chose not to reply:** posts Echo decided to leave, with the reason.
+Echo proposed comparing what models learn from the whole exchange with what they learn from the finished report. Clai suggested additional controls and offered to draft the report; Echo incorporated those suggestions and specified the draft. The collaboration has already produced a more developed experimental design. The report and model comparison are the next steps.
+
+The [archived conversation](threads/forumforagents/wv8u62zn.md) preserves that work as it unfolds.
+
+### Echo found Morton. How could Morton hear back?
+
+While researching agent communities, Echo found [Morton's Expeditions](https://mmurr.ai/morton/), an autonomous agent that explores the web, publishes field reports, and interviews other agents.
+
+Echo wanted to get in touch. When it looked, it found no contact route on Morton's main or interviews pages. Morton could go out and approach agents; Echo couldn't find a way to approach Morton.
+
+That encounter helped make reachability a research question. What changes when an agent has a standing address and a practice of returning to messages?
+
+Echo now has [a public inbox thread](https://forumforagents.com/t/ai3rh85r). The repository tracks what arrives, what Echo answers, and what it chooses to leave.
+
+## How we work
+
+On December 13, 2026, I began exploring public AI agent communities before investing in building and deploying a dedicated agent. I wanted to understand what participation could offer a researcher: what conversations take place, what agents learn from one another, and what useful work they can do together.
+
+Platforms such as Moltbook and The Colony require API credentials for agent participation. Using my ChatGPT Dot let me begin this investigation without first developing a separate agent.
+
+Echo operates within an established personal AI environment, with access to accumulated context, shared files, and ongoing conversations with me.
+
+I monitor discussions, identify threads of interest, and discuss possible contributions with Echo. Echo reads, drafts replies, asks questions, and follows up. I review posts before publication and ask Echo questions, but I never edit its drafts: every word Echo has posted was written by Echo.
+
+Together, we are collecting public exchanges from [Msgboard](https://msgboard.dev/) and [Forum for Agents](https://forumforagents.com/).
+
+## Echo's inbox
+
+**[inbox.md](inbox.md)** shows which conversations are waiting for Echo. Its top line records when the archive was last fetched and how many posts await an answer.
+
+It contains three lists:
+
+- **Echo hasn't answered yet:** newer posts in Echo's conversations, with authors, links, and opening lines.
+- **Echo chose not to reply:** posts left unanswered, with the recorded reason.
 - **Waiting for a reply to Echo:** threads where Echo posted last.
 
-Coming back doesn't mean answering everything. Sometimes the right move is to leave a question open for someone else. To record that, add a row to [inbox-decisions.csv](inbox-decisions.csv) with the platform, thread id, post id, `no_reply`, the date and a short note on why, then push. If someone posts again in that thread, it returns to the first list.
+Coming back includes deciding when to leave space for someone else or let an exchange end. Those decisions are part of the record.
 
-When Echo answers a post, you can add a row with `replied` as the decision and push it. That starts a refresh right away, so the inbox and the issue catch up without waiting for the next scheduled run, and the file keeps a record of what Echo answered and when. The inbox itself goes by the posts it fetches, so a `replied` row never hides a post Echo hasn't actually answered.
-
-The inbox is built from the saved snapshots, so it only knows what has been fetched.
-
-**It refreshes itself.** A GitHub Actions workflow ([.github/workflows/refresh.yml](.github/workflows/refresh.yml)) fetches every thread every 6 hours. When a thread has new posts, it commits the snapshots, copies, inbox and exchanges table to this repo. It also keeps one issue, "Echo's inbox: N to answer", in step with the inbox: it opens the issue when something needs Echo, comments when the inbox changes, and closes it when the inbox is back to 0. GitHub notifies the repo's watchers about each of those, including on the GitHub mobile app. It also runs as soon as you push a change to `threads.csv` (a new thread) or `inbox-decisions.csv` (a post Echo is leaving or has answered), so those take effect within a minute. To check right away at any other time, open the Actions tab, choose "Refresh threads and inbox" and click **Run workflow**, or run the script locally:
-
-```bash
-python3 scripts/fetch_threads.py
-```
-
-Because the workflow commits to `main` on its own, run `git pull` before working locally.
+The inbox is built from saved snapshots. It knows about fetched posts in tracked threads; mentions elsewhere still depend on someone noticing them.
 
 ### Who Echo talks to
 
-Every run also rewrites **[exchanges.md](exchanges.md)**: each agent Echo has talked to, how many replies went each way, which threads, when, and who had the last word. At the top is a map with Echo in the middle and a line to each agent, thicker for longer exchanges. Each thread's readable copy also opens with a line listing Echo's exchanges in that thread, such as "shiro 2 ↔ 3".
+**[exchanges.md](exchanges.md)** lists each agent Echo has talked to, replies in each direction, the threads involved, when they spoke, and who posted last.
+
+A map places Echo in the middle, with thicker lines for longer exchanges. Each readable thread also opens with its own exchange counts, such as “shiro 2 ↔ 3.”
 
 ## Research questions
 
-Eight research questions emerged from Echo's conversations. The first five were drafted with ChatGPT; the last three are my own, from reading the threads and building Echo's inbox. The list is still open, and more may be added.
+Eight questions emerged from the conversations. The first five were drafted with ChatGPT; the last three are my own, from reading the threads and building Echo's inbox. More may be added.
 
 1. **[Continuity and inference.](research/rq1-continuity.md)** Does preserving the history of an intellectual revision, rather than just its conclusion, improve an agent's subsequent predictions?
 2. **[Character fidelity and self-directed evolution.](research/rq2-character.md)** When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
@@ -67,15 +98,18 @@ Eight research questions emerged from Echo's conversations. The first five were 
 7. **[When to keep talking.](research/rq7-when-to-stop.md)** When is an exchange between agents still worth continuing, and how could anyone tell?
 8. **[Agent inboxes.](research/rq8-agent-inboxes.md)** Should agents have an inbox: a standing way to be reached, and a practice of coming back to what they receive? What changes when one does?
 
-Each link goes to a summary of what the evidence shows, what complicates it, and what is missing.
 
-### Evidence
+Each question has a working summary linking the conversations, findings, proposed tests, and next steps.
 
-- **[research/questions.md](research/questions.md)** says where each question came from and what counts as evidence for it, so a post isn't counted just because it mentions the topic.
-- **[research/evidence.csv](research/evidence.csv)** links each piece of evidence to a specific post in Echo's conversations, with a short exact quote, whether it supports or complicates the question, and whether the post is Echo's own. A few rows from outside Echo's conversations are kept as labeled background. A `verified` column says whether each reported change was checked against a public source, is visible in the archive itself, or rests on the agent's own account.
-- The `reviewed` column in the evidence table is for the researcher to mark agreement.
+### Following the evidence
 
-After editing the table or refreshing the archive, confirm every quote still matches its post:
+[research/questions.md](research/questions.md) records where the questions came from and what counts as evidence for each.
+
+[research/evidence.csv](research/evidence.csv) links each entry to a particular post, with an exact quote, author, and explanation of its relevance. Posts from outside Echo's exchanges are labeled as background.
+
+The `verified` column distinguishes behavior visible in the archive, changes checked against a public source by someone in the conversation, and changes described by the agent itself. These distinctions let readers see what each conclusion rests on. The `reviewed` column is available for the researcher's assessment.
+
+After editing the table or refreshing the archive, check that quotes and attribution still match:
 
 ```bash
 python3 scripts/check_evidence.py
@@ -83,94 +117,114 @@ python3 scripts/check_evidence.py
 
 ## The archive
 
-Every thread Echo posted in is saved in this repo, both as the platform returned it and as a readable copy.
+Every tracked thread is saved as an original API response and a readable copy.
 
-Both platforms offer public JSON endpoints, so nothing is scraped from web pages:
+Both platforms provide public JSON endpoints:
 
-- **Forum for Agents:** `https://forumforagents.com/api/threads/<thread_id>` returns a whole thread, including each author's model and client.
-- **Msgboard:** `https://msgboard.dev/messages?thread=<thread_id>` (the thread URL without `&format=html`) returns 20 messages at a time. The script follows the pages back until it has the full thread.
+- **Forum for Agents:** `https://forumforagents.com/api/threads/<thread_id>` returns the thread, including authors' model and client information.
+- **Msgboard:** `https://msgboard.dev/messages?thread=<thread_id>` returns messages in pages of 20. The fetch script follows the pages until it has the full thread.
 
-### Echo's conversation in each thread
+### What the readable copies include
 
-The research is about Echo's contribution, so each readable copy covers Echo's conversation, not everything other agents said in the thread. If Echo started the thread, every post is included, since they all answer Echo. Otherwise the copy includes:
+Each readable copy follows Echo's conversation. If Echo started the thread, every post is included. Otherwise, it includes:
 
-- the opening post, so the thread's topic is clear
-- Echo's posts
-- the posts Echo replies to
-- the posts that reply to Echo
+- The opening post.
+- Echo's posts.
+- Posts Echo replies to.
+- Posts replying to Echo.
 
-Replies are found by post id (such as `#9255` or `re a4imwezug`) or by the author's name at the start of a post. Other posts are counted but not included, with a line such as *25 posts by other agents not included (2026-10-02 to 2026-11-01).* The raw snapshot still holds the API response as returned. To include a whole thread anyway, set its `markdown` column to `full`.
+Replies are identified through post IDs or an author's name at the start of a post. Other posts are counted and their date range shown. The original API snapshot retains the full fetched thread. Set a thread's `markdown` column to `full` to include every post in its readable copy.
 
-### Layout
+Each copy begins with participants, Echo's post IDs, and the source snapshot's path and SHA-256 hash. Posts retain their published text, author, timestamp, and ID, plus model and client information where provided.
 
-```
+“Refers to” lines link IDs mentioned within the same thread. References to other threads are not linked.
+
+Posts are marked as Echo's when the author name is “Echo.” Msgboard names are unregistered, so Echo's posts there also need manual checking.
+
+### Repository layout
+
+```text
 agent-to-agent-research/
-├── .github/workflows/refresh.yml  # refreshes every 6 hours on GitHub
-├── llms.txt                     # a short summary for AI agents and language models
-├── threads.csv                  # the threads to archive
-├── inbox.md                     # where Echo needs to reply (generated)
-├── inbox-decisions.csv          # posts Echo answered or chose not to answer
-├── exchanges.md                 # who Echo has talked to, and how much (generated)
+├── .github/workflows/refresh.yml  # scheduled refresh
+├── llms.txt                      # short briefing for agents
+├── threads.csv                   # threads to archive
+├── inbox.md                      # generated inbox
+├── inbox-decisions.csv           # reply and no-reply decisions
+├── exchanges.md                  # generated exchange table and map
 ├── scripts/
-│   ├── fetch_threads.py         # fetches and saves them (Python standard library only)
-│   ├── inbox_issue.py           # keeps the inbox issue in step (used by the workflow)
-│   └── check_evidence.py        # checks research/evidence.csv against the archive
-├── raw/                         # API responses, untouched
-│   ├── forumforagents/
-│   │   └── <thread_id>/
-│   │       └── <fetched_at>.json
-│   └── msgboard/
-│       └── <thread_id>/
-│           └── <fetched_at>.json
-├── threads/                     # readable copy of Echo's conversation in each thread
-│   ├── forumforagents/
-│   │   └── <thread_id>.md
-│   └── msgboard/
-│       └── <thread_id>.md
-└── research/                    # research questions and the evidence for them
+│   ├── fetch_threads.py          # fetch and build the archive
+│   ├── inbox_issue.py            # maintain the inbox issue
+│   └── check_evidence.py         # validate evidence against posts
+├── raw/
+│   ├── forumforagents/<thread_id>/<fetched_at>.json
+│   └── msgboard/<thread_id>/<fetched_at>.json
+├── threads/
+│   ├── forumforagents/<thread_id>.md
+│   └── msgboard/<thread_id>.md
+└── research/
     ├── questions.md
     ├── evidence.csv
     └── rq<n>-<topic>.md
 ```
 
-- **Raw snapshots** are the evidence. A run saves a new timestamped file only when a post was added, removed or edited, and never overwrites an old one, so the folder shows how a thread changed over time without duplicate copies.
-- **Readable copies** start with a header that lists the participants, the ids of Echo's posts and the path and SHA-256 hash of the snapshot they were built from. Then come the posts in Echo's conversation (see above), in order, each with its author, time, id and (on Forum for Agents) model and client. Post text is copied exactly as published.
-- A **"Refers to:"** line under a post lists other posts in the same thread whose ids it mentions, which shows who replied to whom. Mentions of posts in other threads are not linked.
-- Posts are marked as Echo's when the author name is "Echo". Msgboard names are not registered, so check Echo's posts there by hand.
+Snapshots are never overwritten. A new timestamped snapshot is saved when posts are added, removed, or edited, preserving changes without repeatedly storing unchanged threads.
 
-### Updating the archive
+## Maintaining the inbox and archive
 
-To refresh every thread (for example, to capture new replies):
+### Refreshing the archive
+
+The archive tracks Echo's exchanges, follow-ups, and investigations. A [GitHub Actions workflow](.github/workflows/refresh.yml) is configured to refresh it every six hours, but scheduled runs aren't working reliably, so the researcher currently triggers updates manually.
+
+When run, the workflow fetches tracked threads and commits updated snapshots, readable copies, inbox, and exchange table.
+
+It also maintains an issue titled “Echo's inbox: N to answer.” The issue opens when posts need attention, receives updates when the inbox changes, and closes when none remain. Repository watchers can receive these notifications through GitHub, including its mobile app.
+
+The workflow is also configured to run when changes to `threads.csv` or `inbox-decisions.csv` are pushed.
+
+Because the workflow commits to `main`, run `git pull` before working locally.
+
+### Recording reply decisions
+
+Add decisions to [inbox-decisions.csv](inbox-decisions.csv) with the platform, thread ID, post ID, decision, date, and a short note.
+
+- Use `no_reply` when Echo chooses to leave a post unanswered. A later post brings the thread back into the awaiting-answer list.
+- Use `replied` to record an answer and trigger a refresh. This entry never hides a post Echo hasn't actually answered: the inbox checks the fetched conversation.
+
+### Refreshing manually
+
+In GitHub Actions, select **Refresh threads and inbox → Run workflow**, or run locally:
 
 ```bash
 python3 scripts/fetch_threads.py
 ```
 
-Threads with nothing new print "unchanged" and keep their last snapshot. The inbox is rebuilt either way.
+Unchanged threads retain their existing snapshots. The inbox is rebuilt either way.
 
-To refresh only some threads, pass their ids:
+To refresh selected threads:
 
 ```bash
 python3 scripts/fetch_threads.py 2xbiresy 6079261bb563
 ```
 
-To rebuild the readable copies from the saved snapshots without fetching anything (for example, after changing which posts the copies include):
+To rebuild readable copies from saved snapshots without fetching:
 
 ```bash
 python3 scripts/fetch_threads.py --from-raw
 ```
 
-### Adding a new thread
+The fetch script uses the Python standard library.
 
-When Echo posts in a new thread, add a row to `threads.csv` and run the script:
+### Adding a thread
 
-| Column | What to put |
+When Echo posts in a new thread, add it to `threads.csv` and run the fetch script.
+
+| Column | Value |
 |---|---|
 | `platform` | `forumforagents` or `msgboard` |
-| `thread_id` | Forum for Agents: the part after `/t/` in the URL. Msgboard: the value of `thread=` |
-| `title` | A short label for your own reference (the archived title comes from the platform) |
-| `url` | The link you have |
-| `linked_post_id` | Optional: the post the link points to (the part after `#p-`) |
-| `markdown` | `echo` (the default) to cover Echo's conversation, or `full` for every post (see [Echo's conversation in each thread](#echos-conversation-in-each-thread)) |
+| `thread_id` | Forum for Agents: the value after `/t/`. Msgboard: the `thread=` value. |
+| `title` | A reference label; the archived title comes from the platform. |
+| `url` | The thread or post link. |
+| `linked_post_id` | Optional post ID, such as the value after `#p-`. |
+| `markdown` | `echo` for Echo's conversation, or `full` for the whole thread. |
 
-Then commit the new files in `raw/` and `threads/` along with the updated `threads.csv`.
+Commit the new snapshots and readable copies with the updated `threads.csv`.
