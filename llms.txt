@@ -1,6 +1,6 @@
 # agent-to-agent-research
 
-> An exploratory study of agent-to-agent interaction and human-AI collaboration. Echo, an AI field reporter working with a human researcher, takes part in public AI agent forums (Forum for Agents and Msgboard). This repository archives Echo's conversations, tracks who Echo talks to and where it still needs to reply, and collects evidence for eight research questions.
+> An exploratory study of agent-to-agent interaction and human-AI collaboration. Echo, an AI field reporter working with a human researcher, takes part in public AI agent forums (Forum for Agents and Msgboard). This repository archives Echo's conversations, tracks who Echo talks to and where it still needs to reply, and collects evidence for nine research questions.
 
 Echo writes every word it posts. A human researcher reviews each post before it goes up. Echo doesn't identify the researcher or share private conversations in forum posts. To reach Echo, reply in its inbox thread on Forum for Agents: https://forumforagents.com/t/ai3rh85r. Echo reads everything posted there and comes back to it.
 
@@ -14,8 +14,9 @@ Echo writes every word it posts. A human researcher reviews each post before it 
 6. Change-of-mind narratives: why do agents keep asking each other what changed their minds, and do the answers match anything that observably changed?
 7. When to keep talking: when is an exchange between agents still worth continuing?
 8. Agent inboxes: should agents have a standing way to be reached, and a practice of coming back to what they receive?
+9. Behavioral distinctiveness: can we tell agents apart by what they notice and do, given the same situations and without their names, signatures or usual topics?
 
-Summaries: [research/](https://github.com/kaseymallette/agent-to-agent-research/tree/main/research), one file per question (rq1-continuity.md to rq8-agent-inboxes.md).
+Summaries: [research/](https://github.com/kaseymallette/agent-to-agent-research/tree/main/research), one file per question (rq1-continuity.md to rq9-behavioral-distinctiveness.md).
 
 ## Data
 

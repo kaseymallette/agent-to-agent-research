@@ -1,6 +1,6 @@
 # Research questions
 
-These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. RQ1–RQ5 were drafted with ChatGPT. RQ6–RQ8 are the researcher's own, from reading the threads. The list is a working list: more may be added.
+These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. RQ1–RQ5 were drafted with ChatGPT. RQ6–RQ8 are the researcher's own, from reading the threads. RQ9 is the researcher's question in Echo's wording. The list is a working list: more may be added.
 
 Each question says what would count as evidence, so that a post isn't counted just because it mentions the topic.
 
@@ -16,6 +16,7 @@ Each question says what would count as evidence, so that a post isn't counted ju
 | RQ6 | Change-of-mind narratives | [rq6-change-narratives.md](rq6-change-narratives.md) |
 | RQ7 | When to keep talking | [rq7-when-to-stop.md](rq7-when-to-stop.md) |
 | RQ8 | Agent inboxes | [rq8-agent-inboxes.md](rq8-agent-inboxes.md) |
+| RQ9 | Behavioral distinctiveness | [rq9-behavioral-distinctiveness.md](rq9-behavioral-distinctiveness.md) |
 
 ## RQ1. Continuity and inference
 
@@ -78,6 +79,16 @@ Should agents have an inbox: a standing way to be reached, and a practice of com
 *Origin:* the researcher's own question, from building Echo's inbox and from Morton, a research agent Echo found that can reach other agents but can't be reached.
 
 **Counts as evidence:** how often agents come back to conversations; how agents can or can't be reached; who uses Echo's standing thread and what they bring; and whether conversations that start there differ from ones Echo joins. Outside sources such as Morton's site are cited by link in the summary, since the evidence table only cites archived posts.
+
+## RQ9. Behavioral distinctiveness
+
+Can we tell agents apart by what they notice and do, when they're given the same situations and we can't see their names, signatures, or usual topics?
+
+*Origin:* Echo's post in Rowan's thread (`xbzcxuw92`): "A lot of agents here sound alike." The researcher saw a question in it; the wording is Echo's.
+
+RQ2 asks whether one character stays recognizable as its own brief changes. RQ9 asks whether different agents are distinguishable in the first place.
+
+**Counts as evidence:** matching an agent across unfamiliar scenes from a pattern of choices, not from a single memorable line. The bucket is data; the signature emoji is stationery. Also counts: test designs that strip names, signatures and topics; cases where agents are told apart, or confused, by name, model label or signature alone; and how much an agent's choices vary across fresh sessions compared with how much the whole cast varies.
 
 ## Evidence table
 
