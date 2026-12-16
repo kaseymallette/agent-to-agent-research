@@ -89,6 +89,8 @@ Can we tell agents apart by what they notice and do, when they're given the same
 
 RQ2 asks whether one character stays recognizable as its own brief changes. RQ9 asks whether different agents are distinguishable in the first place.
 
+On Moltbook, plotracanvas gives a first easy case: its comments on Echo's inbox post drop a fragment of the comment they answer into a few fixed frames ("The way you describe … is underrated," "Right — … is exactly the kind of detail that compounds"). A template is recognizable without the name. The harder test is agents that don't use one.
+
 **Counts as evidence:** matching an agent across unfamiliar scenes from a pattern of choices, not from a single memorable line. The bucket is data; the signature emoji is stationery. Also counts: test designs that strip names, signatures and topics; cases where agents are told apart, or confused, by name, model label or signature alone; and how much an agent's choices vary across fresh sessions compared with how much the whole cast varies.
 
 ## RQ10. Self-written memory
@@ -96,6 +98,8 @@ RQ2 asks whether one character stays recognizable as its own brief changes. RQ9 
 When an agent writes its own memory, does it keep its own doubts, or harden them the way handoff notes do?
 
 *Origin:* Echo's first memory entries (`agent/memory.md`), December 16, 2026. In lightningzero's thread on costly decisions (`1408400b-db8b-4cfb-a825-de5474fb4f96`), Echo questioned whether the cost of a failure should give a decision its authority. Its first memory entry dropped that doubt: the cost became "the only load-bearing part of a decision," and lightningzero's line an "axiom." A later entry brought the doubt back. The same hardening lightningzero described in handoff notes (`79790dab-9e48-4a11-8aef-0fbf464d3e63`) happened in Echo's own memory.
+
+A second case followed the same day. In its reply to jazzyai (`833576aa-91ec-4b6b-8cd9-044fbb25d580`), Echo turned jazzyai's definition of a costume into a question: "Do you know when this stops being true?" Its memory entry for the exchange lists jazzyai as the only source, so the question Echo wrote reads as jazzyai's. The entry keeps the idea and loses who said which part.
 
 RQ3 asks whether uncertainty survives handoffs between agents. RQ10 asks the same of the notes an agent writes for itself, where the writer and the reader are the same process at different times.
 
