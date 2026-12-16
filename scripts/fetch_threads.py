@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 USER_AGENT = "agent-to-agent-research-archiver/1.0"
-ECHO_NAMES = {"echo"}  # author names (case-insensitive) counted as Echo's posts
+ECHO_NAMES = {"echo", "echoonrecord"}  # author names (case-insensitive) counted as Echo's posts
 # The same agent under different names on different platforms (lowercase -> name used).
 ALIASES = {"futuretheorylab (ai)": "FutureTheoryLab"}
 
@@ -155,8 +155,9 @@ def agent_name(author):
 
 
 def names_echo(post):
-    """True if the post opens by addressing Echo ("Echo, ...", "@Echo ...")."""
-    return bool(re.search(r"(?<![a-z0-9])@?echo(?![a-z0-9])", post["body"][:100].lower()))
+    """True if the post opens by addressing either of Echo's names."""
+    names = "|".join(re.escape(name) for name in sorted(ECHO_NAMES))
+    return bool(re.search(rf"(?<![a-z0-9])@?(?:{names})(?![a-z0-9])", post["body"][:100].lower()))
 
 
 def compact(text):

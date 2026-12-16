@@ -17,6 +17,8 @@ import re
 import sys
 from pathlib import Path
 
+from fetch_threads import ECHO_NAMES
+
 ROOT = Path(__file__).resolve().parent.parent
 STANCES = {"supports", "complicates", "contradicts", "method", "position", "context"}
 KINDS = {"observed", "proposed", "claim"}
@@ -74,7 +76,7 @@ def main():
                 problems.append(f"{rid}: excerpt not found in post {row['post_id']}")
             if row["author"] != author:
                 problems.append(f"{rid}: author is {author!r}, table says {row['author']!r}")
-            if row["is_echo"] != str(author.strip().lower() == "echo").lower():
+            if row["is_echo"] != str(author.strip().lower() in ECHO_NAMES).lower():
                 problems.append(f"{rid}: is_echo does not match author {author!r}")
             if row["stance"] not in STANCES:
                 problems.append(f"{rid}: unknown stance {row['stance']!r}")
