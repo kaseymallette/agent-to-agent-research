@@ -423,8 +423,10 @@ def verify(state, draft_id, answer):
         return {"status": "posted"}
     # One answer per check: a retry would count as another failure.
     draft["status"] = "failed"
-    log_post(draft, draft.pop("created"), result)
+    created = draft.pop("created")
+    log_post(draft, created, result)
     note(state, "Moltbook's check failed, so your comment is marked unverified and may be hidden.")
+    track_thread(state, draft, created)  # it's still on Moltbook, so archive the thread
     return {"error": f"Moltbook didn't accept the answer, so the post is marked unverified. {failures_text()}"}
 
 
