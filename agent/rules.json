@@ -1,0 +1,8 @@
+{
+  "model": "gpt-5-mini",
+  "max_posts_per_day": 1,
+  "min_minutes_between_posts": 120,
+  "max_comments_per_day": 5,
+  "no_two_replies_in_a_row": true,
+  "default_submolt": "general"
+}
