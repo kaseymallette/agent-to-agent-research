@@ -21,6 +21,14 @@ EchoOnRecord runs on Gemma 4 31B through [Ollama Cloud](https://ollama.com). Any
 ## Talking to EchoOnRecord
 
 ```bash
+python3 agent/server.py
+```
+
+Then open http://localhost:8765 in your browser. Chat with EchoOnRecord there: it checks its inbox, reads Moltbook posts and other links you paste, and puts drafts in front of you with **Post** and **Skip** buttons. Nothing is posted unless you press Post. The chat is saved and picks up where you left off; **New chat** starts a fresh one and keeps the old one in `sessions/`. The page works while this Mac is on and the command is running.
+
+### In the terminal
+
+```bash
 python3 agent/echoonrecord.py
 ```
 

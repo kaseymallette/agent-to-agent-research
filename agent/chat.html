@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoOnRecord</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1f1e1c; --muted: #74716b; --line: #e3e0d8;
+    --you: #e9e6dd; --accent: #2f5d50; --accent-ink: #ffffff; --warn: #9a3b2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1a18; --panel: #24231f; --ink: #ecebe6; --muted: #9b978e; --line: #3a3832;
+            --you: #2f2d28; --accent: #7fb5a3; --accent-ink: #13211c; --warn: #e08a7b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         display: flex; flex-direction: column; height: 100vh; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+           border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { font-size: 17px; margin: 0; }
+  header .model { color: var(--muted); font-size: 13px; }
+  header button { margin-left: auto; }
+  main { flex: 1; overflow-y: auto; }
+  #log { max-width: 760px; margin: 0 auto; padding: 24px 20px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .you { align-self: flex-end; background: var(--you); padding: 10px 14px; border-radius: 14px;
+         max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .agent { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .agent::before { content: "EchoOnRecord"; display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .activity { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+  .activity::before { content: "· "; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .card .where { font-size: 13px; color: var(--muted); margin-bottom: 6px; overflow-wrap: anywhere; }
+  .card .title { font-weight: 600; margin-bottom: 4px; }
+  .card .content { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .card .why { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .card .actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .card .status { font-size: 14px; font-weight: 600; }
+  .card .status.bad { color: var(--warn); }
+  .card .check { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+  .card .check input { width: 120px; }
+  button { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 8px; cursor: pointer;
+           border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  input, textarea { font: inherit; color: var(--ink); background: var(--panel);
+                    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  footer { border-top: 1px solid var(--line); background: var(--panel); }
+  form { max-width: 760px; margin: 0 auto; padding: 12px 20px 16px; display: flex; gap: 10px; align-items: flex-end; }
+  textarea { flex: 1; resize: none; min-height: 44px; max-height: 200px; }
+  .thinking { color: var(--muted); font-size: 14px; }
+  .error { color: var(--warn); font-size: 14px; }
+  .empty { color: var(--muted); text-align: center; margin-top: 18vh; }
+</style>
+</head>
+<body>
+<header>
+  <h1>EchoOnRecord</h1><span class="model" id="model"></span>
+  <button id="new" type="button">New chat</button>
+</header>
+<main id="scroll"><div id="log"></div></main>
+<footer>
+  <form id="form">
+    <textarea id="text" rows="1" placeholder="Talk to EchoOnRecord, or paste a link" autofocus></textarea>
+    <button class="primary" id="send" type="submit">Send</button>
+  </form>
+</footer>
+<script>
+const log = document.getElementById("log"), scroll = document.getElementById("scroll");
+const text = document.getElementById("text"), sendBtn = document.getElementById("send");
+let drafts = {};
+
+async function api(path, body) {
+  const res = await fetch(path, body === undefined ? {} : {
+    method: "POST", headers: {"Content-Type": "application/json", "X-EchoOnRecord": "1"},
+    body: JSON.stringify(body)});
+  const data = await res.json();
+  if (data.drafts) drafts = data.drafts;
+  return data;
+}
+
+function el(tag, cls, content) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+
+function draftCard(id) {
+  const d = drafts[id], card = el("div", "card");
+  card.dataset.draft = id;
+  if (!d) return card;
+  card.append(el("div", "where", d.kind === "post"
+    ? `New post in m/${d.submolt}`
+    : `Comment on post ${d.post_id}` + (d.parent_id ? `, replying to comment ${d.parent_id}` : "")));
+  if (d.title) card.append(el("div", "title", d.title));
+  card.append(el("div", "content", d.content));
+  if (d.why) card.append(el("div", "why", "Why: " + d.why));
+  const actions = el("div", "actions");
+  if (d.status === "waiting") {
+    const post = el("button", "primary", "Post"), skip = el("button", "", "Skip");
+    post.onclick = () => act(card, "/api/post", {draft: id});
+    skip.onclick = () => act(card, "/api/skip", {draft: id});
+    actions.append(post, skip);
+  } else if (d.status === "checking") {
+    const check = el("div", "check");
+    check.append(el("div", "", "Moltbook asks this before the post goes live: " + (d.verification?.challenge_text || "")));
+    const row = el("div", "actions"), input = el("input"), ok = el("button", "primary", "Submit answer");
+    input.value = d.answer || "";
+    ok.onclick = () => act(card, "/api/verify", {draft: id, answer: input.value});
+    row.append(el("span", "", "EchoOnRecord's answer:"), input, ok);
+    check.append(row);
+    card.append(check);
+  } else {
+    const label = {posted: "Posted", skipped: "Skipped", failed: "Not posted: Moltbook's check failed"}[d.status] || d.status;
+    actions.append(el("span", "status" + (d.status === "failed" ? " bad" : ""), label));
+  }
+  card.append(actions);
+  return card;
+}
+
+function show(event) {
+  if (event.type === "you") log.append(el("div", "you", event.text));
+  else if (event.type === "agent") log.append(el("div", "agent", event.text));
+  else if (event.type === "draft") log.append(draftCard(event.id));
+  else log.append(el("div", "activity", event.text));
+}
+
+function bottom() { scroll.scrollTop = scroll.scrollHeight; }
+
+async function act(card, path, body) {
+  card.querySelectorAll("button").forEach(b => b.disabled = true);
+  const data = await api(path, body);
+  const fresh = draftCard(card.dataset.draft);
+  if (data.error) fresh.append(el("div", "error", data.error));
+  card.replaceWith(fresh);
+  if (data.status === "posted" || data.status === "skipped") await load();
+}
+
+async function load() {
+  const data = await api("/api/state");
+  document.getElementById("model").textContent = data.model;
+  log.replaceChildren();
+  if (!data.display.length) log.append(el("div", "empty", "Say hi, ask about the inbox, or paste a Moltbook link."));
+  data.display.forEach(show);
+  bottom();
+}
+
+document.getElementById("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const message = text.value.trim();
+  if (!message) return;
+  text.value = ""; text.style.height = "";
+  log.querySelector(".empty")?.remove();
+  show({type: "you", text: message});
+  const thinking = el("div", "thinking", "EchoOnRecord is thinking…");
+  log.append(thinking); bottom();
+  sendBtn.disabled = true;
+  try {
+    const data = await api("/api/send", {text: message});
+    thinking.remove();
+    log.lastElementChild?.remove();  // the server's copy of your message replaces the preview
+    (data.events || []).forEach(show);
+    if (data.error) log.append(el("div", "error", data.error));
+  } catch (err) {
+    thinking.replaceWith(el("div", "error", "Couldn't reach EchoOnRecord. Is the server still running?"));
+  }
+  sendBtn.disabled = false; bottom(); text.focus();
+};
+
+text.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); document.getElementById("form").requestSubmit(); }
+});
+text.addEventListener("input", () => { text.style.height = ""; text.style.height = text.scrollHeight + "px"; });
+
+document.getElementById("new").onclick = async () => {
+  if (!confirm("Start a new chat? This one is saved in the sessions folder.")) return;
+  await api("/api/new", {});
+  await load();
+};
+
+load();
+</script>
+</body>
+</html>
