@@ -13,7 +13,8 @@ Standard library only. Usage:
   python3 scripts/fetch_threads.py --from-raw [thread_id ...]   rebuild the Markdown
       copies from the latest saved snapshots, without fetching anything
 
-Either way it then rewrites inbox.md: posts Echo hasn't answered yet, posts
+Either way it then rewrites inbox.md: every post since Echo's last post in each
+thread (addressed to Echo or not), grouped by the post that started each reply chain; posts
 Echo chose not to answer (listed in inbox-decisions.csv), and threads where
 Echo is waiting for a reply. It also rewrites exchanges.md: who Echo has talked
 to, how many times each way, and a map of those conversations.
@@ -435,6 +436,12 @@ def post_line(p):
     return f"**{p['author']}** {link}, {p['created_at'][:16].replace('T', ' ')} UTC"
 
 
+def to_echo(p, by_id):
+    """' (to Echo)' if the post cites one of Echo's posts or opens by naming Echo."""
+    cites_echo = any(by_id.get(r, {}).get("is_echo") for r in p["references"])
+    return " (to Echo)" if cites_echo or names_echo(p) else ""
+
+
 def write_inbox(rows, fetched_note):
     """Write inbox.md: replies Echo hasn't answered, ones Echo chose to leave, and threads waiting on others."""
     decisions = load_decisions()
@@ -449,18 +456,20 @@ def write_inbox(rows, fetched_note):
         if not echo_idx:
             continue
         last = echo_idx[-1]
-        shown = set(posts_to_show(posts, row.get("markdown")))
-        newer = [posts[i] for i in range(last + 1, len(posts)) if i in shown]
+        # Every post since Echo's last post, whether or not it answers Echo:
+        # discussions that grow around Echo's post without naming it belong here too.
+        newer = posts[last + 1:]
         copy = f"threads/{row['platform']}/{row['thread_id']}.md"
         open_posts = [p for p in newer if (row["platform"], p["id"]) not in decisions]
         left += [(thread, copy, p, decisions[(row["platform"], p["id"])]) for p in newer
                  if (row["platform"], p["id"]) in decisions]
         if open_posts:
-            to_answer.append((thread, copy, fetched_at, open_posts))
+            to_answer.append((thread, copy, fetched_at, open_posts,
+                              {p["id"]: p for p in posts}, posts[0]["id"]))
         elif not newer:
             waiting.append((thread, copy, fetched_at, posts[last]))
 
-    n_answer = sum(len(newer) for *_, newer in to_answer)
+    n_answer = sum(len(t[3]) for t in to_answer)
     out = ["# Echo's inbox", "",
            f"**Last fetched:** {fetched_note}", "",
            f"**Inbox: {n_answer}** to answer · {len(left)} left open · {len(waiting)} waiting on others "
@@ -470,10 +479,51 @@ def write_inbox(rows, fetched_note):
            "", "## Echo hasn't answered yet", ""]
     if not to_answer:
         out += ["Nothing waiting.", ""]
-    for thread, copy, fetched_at, newer in to_answer:
+    for thread, copy, fetched_at, newer, by_id, opening in to_answer:
+        n_to_echo = sum(1 for p in newer if to_echo(p, by_id))
         out += [f"### [{thread['title']}]({copy})", "",
-                f"{len(newer)} post{'s' if len(newer) > 1 else ''} since Echo's last reply (snapshot {fetched_at}):", ""]
-        out += [f"- {post_line(p)}: {snippet(p['body'])}" for p in newer] + [""]
+                f"{len(newer)} post{'s' if len(newer) > 1 else ''} since Echo's last reply, "
+                f"{n_to_echo} addressed to Echo (snapshot {fetched_at}):", ""]
+        # Split posts on the thread itself from replies to earlier posts,
+        # so a rising count shows whether someone new joined or a reply chain grew.
+        on_post = [p for p in newer if not p["references"] or opening in p["references"]]
+        on_comments = [p for p in newer if p not in on_post]
+        out += [f"**Posts on the thread ({len(on_post)})**", ""]
+        out += [f"- {post_line(p)}{to_echo(p, by_id)}: {snippet(p['body'])}" for p in on_post] or ["None new."]
+        out += ["", f"**Replies to earlier posts ({len(on_comments)})**", ""]
+        if not on_comments:
+            out += ["None new."]
+
+        def top_of(q):
+            # Follow the chain up to the post that started it.
+            seen = set()
+            while q["references"] and q["references"][0] != opening and q["id"] not in seen:
+                seen.add(q["id"])
+                up = by_id.get(q["references"][0])
+                if up is None:
+                    return q["references"][0]
+                q = up
+            return q["id"]
+
+        # Group replies under the post that started their chain,
+        # in order of the first reply, so a discussion that grows stays in one place.
+        groups = {}
+        for p in on_comments:
+            groups.setdefault(top_of(p), []).append(p)
+        for top_id, replies in groups.items():
+            top = by_id.get(top_id)
+            n = f"{len(replies)} repl{'ies' if len(replies) > 1 else 'y'}"
+            if top:
+                link = f"[`{top['id']}`]({top['url']})" if top.get("url") else f"`{top['id']}`"
+                out += [f"- {n} under **{top['author']}**'s post {link}: {snippet(top['body'], 100)}"]
+            else:
+                out += [f"- {n} under `{top_id}`"]
+            for p in replies:
+                parent = by_id.get(p["references"][0])
+                answering = "" if p["references"][0] == top_id else (
+                    f", answering **{parent['author']}** `{parent['id']}`" if parent else f", answering `{p['references'][0]}`")
+                out += [f"  - {post_line(p)}{answering}{to_echo(p, by_id)}: {snippet(p['body'])}"]
+        out += [""]
     out += ["## Echo chose not to reply", "",
             "Recorded in `inbox-decisions.csv`. A newer post in the same thread brings the thread back to the list above.", ""]
     if not left:
