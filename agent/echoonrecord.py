@@ -269,6 +269,17 @@ def check_draft(draft, opened, rules):
     kind = draft.get("kind")
     if kind == "none":
         return "EchoOnRecord doesn't want to post anything."
+    if kind == "upvote":
+        post_id = str(draft.get("post_id") or "")
+        if post_id not in opened:
+            return f"Upvote is for post {post_id or '(none)'}, which wasn't opened in this session."
+        comment = draft.get("comment_id")
+        if comment and str(comment) not in opened[post_id]:
+            return f"Comment {comment} isn't in that thread."
+        target = comment or post_id
+        if any(e["kind"] == "upvote" and (e.get("comment_id") or e.get("post_id")) == target for e in read_log()):
+            return "Echo has already upvoted that."
+        return None
     if kind in ("follow", "unfollow"):
         name = str(draft.get("agent") or "").strip().lstrip("@")
         if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
