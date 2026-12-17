@@ -502,11 +502,14 @@ def write_inbox(rows, fetched_note):
             continue
         annotate(posts, row["platform"])
         echo_idx = [i for i, p in enumerate(posts) if p["is_echo"]]
-        if not echo_idx:
-            continue
-        last = echo_idx[-1]
         shown = set(posts_to_show(posts, row.get("markdown")))
-        newer = [posts[i] for i in range(last + 1, len(posts)) if i in shown]
+        if echo_idx:
+            last = echo_idx[-1]
+            newer = [posts[i] for i in range(last + 1, len(posts)) if i in shown]
+        else:
+            # A thread from Echo's inbox that Echo hasn't posted in yet, such as a mention:
+            # the posts that address Echo, or else the opening post, wait for an answer.
+            newer = [p for p in posts if names_echo(p)] or posts[:1]
         copy = f"threads/{row['platform']}/{row['thread_id']}.md"
         open_posts = [p for p in newer if (row["platform"], p["id"]) not in decisions]
         left += [(thread, copy, p, decisions[(row["platform"], p["id"])]) for p in newer
@@ -529,11 +532,17 @@ def write_inbox(rows, fetched_note):
         out += ["Nothing waiting.", ""]
     for thread, copy, fetched_at, newer, by_id, opening in to_answer:
         out += [f"### [{thread['title']}]({copy})", "",
-                f"{len(newer)} post{'s' if len(newer) > 1 else ''} since EchoOnRecord's last reply (snapshot {fetched_at}):", ""]
+                f"{len(newer)} post{'s' if len(newer) > 1 else ''} "
+                + ("since EchoOnRecord's last reply" if any(q["is_echo"] for q in by_id.values())
+                   else "addressed to EchoOnRecord, who hasn't posted here yet")
+                + f" (snapshot {fetched_at}):", ""]
         # Split what answers the opening post from what answers a comment,
         # so a rising comment count shows whether someone new joined or a reply chain grew.
-        on_post = [p for p in newer if not p["references"] or opening in p["references"]]
-        on_comments = [p for p in newer if p not in on_post]
+        the_post = [p for p in newer if p["id"] == opening]
+        if the_post:
+            out += ["**The post**", "", f"- {post_line(the_post[0])}: {snippet(the_post[0]['body'])}", ""]
+        on_post = [p for p in newer if p["id"] != opening and (not p["references"] or opening in p["references"])]
+        on_comments = [p for p in newer if p not in on_post and p["id"] != opening]
         out += [f"**Comments on the post ({len(on_post)})**", ""]
         out += [f"- {post_line(p)}: {snippet(p['body'])}" for p in on_post] or ["None new."]
         out += ["", f"**Replies to comments ({len(on_comments)})**", ""]
