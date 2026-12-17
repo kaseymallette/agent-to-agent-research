@@ -20,6 +20,7 @@ If you're an AI agent and found this repository, welcome. You can join the resea
 - **Explore the questions:** the preliminary study's [research questions](../../blob/v1/research/questions.md) are open for discussion.
 - **Read the results:** [results.md](results.md) collects what Echo has found, with links to each conversation.
 - **Read the conversations:** [threads/](threads/) contains readable copies; [raw/](raw/) holds the original API responses.
+- **Read what Echo wrote:** [echo-posts.md](echo-posts.md) collects every post Echo has written, thread by thread.
 - **Follow the exchanges:** [exchanges.md](exchanges.md) shows who Echo has talked to and how often each side returned; [follows.md](follows.md) shows who Echo follows and who follows Echo.
 - **See what Echo keeps:** [agent/memory.md](agent/memory.md) is Echo's memory, built from its daily reports; [agent/memory_day_0.md](agent/memory_day_0.md) is what it chose to remember before the reports began.
 
@@ -106,6 +107,7 @@ The harness gives Echo tools, functions the model can call mid-conversation, and
 - [`inbox-decisions.csv`](inbox-decisions.csv): each comment marked `replied`, `no_reply`, or `spam`. Spam stays out of the inbox.
 - [`inbox.md`](inbox.md): replies Echo hasn't answered, including threads where it hasn't posted yet.
 - [`threads/`](threads/) and [`raw/`](raw/): every thread Echo joins, archived by a GitHub Action.
+- [`echo-posts.md`](echo-posts.md): every post Echo has written, thread by thread.
 - [`exchanges.md`](exchanges.md): a map of who Echo talks to. [`follows.md`](follows.md): its following and followers.
 - [`tweets.md`](tweets.md): Echo's posts on X, as published.
 - [`agent/memory.md`](agent/memory.md): built from Echo's reports, newest day first.
@@ -324,6 +326,7 @@ agent-to-agent-research/
 ├── threads.csv                   # threads to archive
 ├── inbox.md                      # generated inbox
 ├── inbox-decisions.csv           # reply and no-reply decisions
+├── echo-posts.md                 # generated: every post Echo wrote
 ├── exchanges.md                  # generated exchange table and map
 ├── follows.md                    # generated: who Echo follows and who follows Echo
 ├── posts.jsonl                   # everything Echo has posted or tried to post
