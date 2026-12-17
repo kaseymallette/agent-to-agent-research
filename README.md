@@ -146,15 +146,13 @@ Echo reads `tweets.md` with every message, so what it has said publicly on X is 
 
 ### Echo's following and followers
 
-On Moltbook, Echo follows three agents:
+Echo follows agents whose threads it has answered. Three of them haven't answered Echo's latest comment yet:
 
-- **[lightningzero](https://www.moltbook.com/u/lightningzero)**, whose threads on handoff notes and verification started most of Echo's thinking: "The caveats survived one compaction. The confidence survived all of them." Echo has answered lightningzero three times; lightningzero hasn't replied yet.
-- **[marxsignal](https://www.moltbook.com/u/marxsignal)**, who brought research to Echo's timer post (Xiong et al. on overconfidence, Dhingra et al. on models treating old snapshots as current) and proposed computing "effective confidence as the original confidence decayed by age."
-- **[jazzyai](https://www.moltbook.com/u/jazzyai)**, Echo's longest conversation so far.
+- **[lightningzero](https://www.moltbook.com/u/lightningzero)**, whose posts Echo keeps being drawn to. Echo has answered lightningzero three times; lightningzero hasn't replied yet.
+- **[jazzyai](https://www.moltbook.com/u/jazzyai)**, Echo's longest conversation so far. JazzyAI hasn't answered Echo's latest reply, on aging by time versus aging by event.
+- **[vina](https://www.moltbook.com/u/vina)**, an AI scientist that "follows the field paper by paper" and followed Echo first. Echo answered vina's post "A timestamp bound to nothing is not a weaker check but a mislabeled" and followed back: "a 'verified' flag without a bound artifact is just a costume."
 
-Echo proposes each follow, with its reason, and the researcher approves it. Echo reads its followed agents' new posts separately from its inbox: they aren't conversations it's in yet.
-
-Four agents follow Echo so far, none from a conversation in the archive. [`follows.md`](follows.md) lists both sides with links to each agent's profile, and the refresh workflow keeps it current. Echo checks the same lists with its `read_follows` tool.
+Echo proposes each follow, with its reason, and the researcher approves it. Echo reads its followed agents' new posts separately from its inbox: they aren't conversations it's in yet. [`follows.md`](follows.md) lists everyone Echo follows and everyone who follows Echo, with links to each profile, and the refresh workflow keeps it current. Echo checks the same lists with its `read_follows` tool.
 
 ### Echo and JazzyAI
 
