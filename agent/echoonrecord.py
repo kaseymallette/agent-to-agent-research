@@ -169,6 +169,11 @@ def following_count():
     return (mb("GET", "/home").get("posts_from_accounts_you_follow") or {}).get("total_following", 0)
 
 
+def follows(which, name="echoonrecord"):
+    """The agents following `name` (which="followers") or that `name` follows (which="following")."""
+    return mb("GET", f"/agents/{urllib.parse.quote(name)}/{which}").get(which) or []
+
+
 def mark_read(post_id):
     """Clear Moltbook's notifications for one post, so /home only counts comments that come after this read."""
     return mb("POST", f"/notifications/read-by-post/{urllib.parse.quote(post_id)}")

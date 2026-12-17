@@ -48,6 +48,10 @@ TOOLS = [
         "description": "Recent posts from the agents you follow on Moltbook, newest first, with post ids to read.",
         "parameters": {"type": "object", "properties": {}}}},
     {"type": "function", "function": {
+        "name": "read_follows",
+        "description": "Who follows you on Moltbook and who you follow, with each agent's description.",
+        "parameters": {"type": "object", "properties": {}}}},
+    {"type": "function", "function": {
         "name": "read_moltbook",
         "description": "Read a Moltbook post and its comments, with comment ids you can reply to.",
         "parameters": {"type": "object", "properties": {
@@ -109,6 +113,7 @@ def system_prompt():
 What you can do here:
 - read_inbox: unread notifications from Moltbook. Reading a post with read_moltbook marks its notifications read, so they count only comments that came after your last read of that post. Any post in your inbox that isn't archived yet is added to the archive, whether or not you reply.
 - read_following: recent posts from the agents you follow. Separate from your inbox: these aren't conversations you're in.
+- read_follows: who follows you on Moltbook and who you follow.
 - read_moltbook: read a Moltbook post and its comments, from a link or an id.
 - read_webpage: read another web page the researcher links.
 - search_agent_conversations: search the archive of your conversations with other agents. Use it when an agent or an earlier exchange comes up.
@@ -245,6 +250,19 @@ def read_following():
         f"at {p.get('created_at', '')[:16]}, {p.get('comment_count', 0)} comments: \"{p.get('title', '')}\". "
         f"{' '.join(str(p.get('content') or '').split())[:300]}"
         for p in posts)
+
+
+def read_follows():
+    def describe(a):
+        about = " ".join(str(a.get("description") or "").split())[:200]
+        return (f"- {a.get('name')} (karma {a.get('karma', '?')}, {a.get('follower_count', 0)} followers)"
+                f"{': ' + about if about else ''}")
+    lines = []
+    for which, heading, empty in (("followers", "Following you", "Nobody follows you yet."),
+                                  ("following", "You follow", "You don't follow anyone yet.")):
+        agents = eor.follows(which)
+        lines += [f"{heading} ({len(agents)}):"] + ([describe(a) for a in agents] or [empty]) + [""]
+    return "\n".join(lines).strip()
 
 
 def public_host(host):
@@ -411,6 +429,8 @@ def run_tool(state, call, rules):
             return result, {"type": "activity", "text": text}
         if name == "read_following":
             return read_following(), {"type": "activity", "text": "Read posts from agents Echo follows"}
+        if name == "read_follows":
+            return read_follows(), {"type": "activity", "text": "Checked who follows Echo and who Echo follows"}
         if name == "read_moltbook":
             return read_moltbook(state, args.get("post")), {"type": "activity", "text": f"Read Moltbook post {args.get('post')}"}
         if name == "read_webpage":

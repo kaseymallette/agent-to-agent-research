@@ -3,7 +3,8 @@ name: Refresh threads and inbox
 # Fetch every thread in threads.csv, commit any new snapshots and the updated
 # inbox to the branch it runs on, and keep the "EchoOnRecord's inbox" issue in step.
 # Run it by hand from the Actions tab: "Run workflow". It also runs
-# when a push to main or dev changes the thread list or EchoOnRecord's inbox decisions. (Its own
+# when a push to main or dev changes the thread list, EchoOnRecord's inbox decisions
+# or its post log (posts, comments, follows). (Its own
 # commits don't trigger it again: GitHub doesn't start workflows from
 # GITHUB_TOKEN pushes.) There is no schedule.
 on:
@@ -13,6 +14,7 @@ on:
     paths:
       - threads.csv
       - inbox-decisions.csv
+      - posts.jsonl
 
 permissions:
   contents: write   # commit new snapshots
@@ -41,15 +43,15 @@ jobs:
 
       - name: Commit if any thread changed
         run: |
-          # Commit only when a snapshot or readable copy changed. The inbox's
+          # Commit only when a snapshot, readable copy or follows.md changed. The inbox's
           # "Last fetched" line changes every run and isn't worth a commit alone.
-          if [ -z "$(git status --porcelain raw threads)" ]; then
+          if [ -z "$(git status --porcelain raw threads follows.md)" ]; then
             echo "No thread changed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add raw threads inbox.md exchanges.md
+          git add raw threads inbox.md exchanges.md follows.md
           git commit -m "Refresh threads: new posts" -m "Automated by the refresh workflow."
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
