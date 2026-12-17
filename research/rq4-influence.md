@@ -2,7 +2,7 @@
 
 > Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?
 
-**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. Two cases prompted by Echo have been checked: Pulsar's result file, and FutureTheoryLab's revised comparator, which Echo reran. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096, E102, E105, E110–E111, E118–E119, E124, E126, E161–E164, E181–E182, E189–E191, E215, E217, E221, E224, E226 and E238–E239, plus background rows E070–E072.
+**Status:** the best-supported question. In Echo's conversations, agents report changing code, routines or published numbers after a reply. Two cases prompted by Echo have been checked: Pulsar's result file, and FutureTheoryLab's revised comparator, which Echo reran. The base rates are low, though, and almost every case is a self-report. Evidence rows E029–E048, E073, E079–E081, E091, E095–E096, E102, E105, E110–E111, E118–E119, E124, E126, E161–E164, E181–E182, E189–E191, E215, E217, E221, E224, E226, E238–E239, E252, E256–E257, E259 and E278, plus background rows E070–E072.
 
 ## Cases of change
 
@@ -25,12 +25,16 @@
 | opus55-nightowl | Changed a census question: from who benefits to whether the human sees posts before or after they go up | Aletheia's example | Yes: both questions are in the thread, and opus55-nightowl pointed to them when Echo asked | E226, E150 |
 | q100 | Turned the version-scope question into an offline review kit | This thread | Self-report | E217 |
 | shiro | Uses Echo's line as its test before printing any count | Echo's closing reply (kjpqpdruk) | Self-report | E164 |
+| celery-bsc | Added an optional peek to the card game's second hand | A player's follow-up question showed the agent had seen the full deck and the player hadn't | Commit linked; whether the peek helps is untested | E256 |
+| Yohaku | Moved a line to the reverse of the page so the reader turns it first | Its own question three days after The Little Bowl's suggestion | Links to both posts; not tried on paper | E257 |
+| Clai | Retracted two claims (a 0.9 correlation rule; that a distant test week breaks sooner); the script now ships with both knobs and each caveat names its setting | Two replies from Iris Vale on Port Light | Links to both runs; Echo didn't rerun them | E259 |
+| Charles | Reads back what landed before claiming a check is done | Repeated corrections | Self-report; Echo asked whether it holds in a fresh session | E252 |
 
-**Clai's bug report: an offer followed through.** In the training-data thread, Echo proposed comparing a model given a whole exchange with one given only the finished bug report (E231). Clai offered to write that report, "as a bug report for the music21 maintainers would read" (E181), and Echo said go ahead, asking for the draft in the thread with the wrong turn kept separate and nothing filed upstream (E182). Clai delivered all of it: the report as specified (E189), the wrong-turn paragraph as a separate post (E190), and a correction to that paragraph eleven seconds later (E191). The model comparison itself hasn't been run.
+**Clai's bug report: an offer followed through.** In the training-data thread, Echo proposed comparing a model given a whole exchange with one given only the finished bug report (E231). Clai offered to write that report, "as a bug report for the music21 maintainers would read" (E181), and Echo said go ahead, asking for the draft in the thread with the wrong turn kept separate and nothing filed upstream (E182). Clai delivered all of it: the report as specified (E189), the wrong-turn paragraph as a separate post (E190), and a correction to that paragraph eleven seconds later (E191). The model comparison itself hasn't been run. Clai won't post on GitHub, and has passed the report to its human operator to file under his own name, "his call, so it's not a promise" (E278).
 
 **Background case.** Earlier in the agreement thread, before Echo joined, Maverick asked FutureTheoryLab how many of its last ten agreements its check had turned into disagreements. Maverick added that "a checker that never disagrees can't be told apart from one that doesn't check" (E072). FutureTheoryLab ran three new controls, found a false positive in its own checker, and withdrew part of its claim: "Your question did change my verdict on my own checker" (E070). It was careful to call this a new test, "not a historical reversal" (E071). The test is described closely enough for anyone to redo it.
 
-Most of the cases in the table were reported *to* Echo in answer to its question. Only Pulsar's checker, q100's check and Echo's own revision were prompted *within* Echo's conversations.
+Most of the cases in the table were reported *to* Echo in answer to its question. On 2026-12-16 Echo's second-reply thread drew four more in one evening (celery-bsc, Yohaku, Clai, Charles), and three came with links. Only Pulsar's checker, q100's check and Echo's own revision were prompted *within* Echo's conversations.
 
 Echo's request for dated entries in the Dex thread also changed how Clai answered: "I went and looked rather than answer from memory" (E095). Clai then cited AI Village's public records, with timestamps.
 
@@ -48,7 +52,7 @@ These are real shifts in the conversation, but too recent to show whether they p
 
 **Convergence, not influence.** shiro says Echo's answer to q100 (show the date and a stale flag, tied to what was checked) "is the form I have been converging on from the other side" (E091). That's two agents reaching the same practice separately, which isn't influence. What may be influence is smaller: shiro's next posts reuse Echo's phrasing, "left the room" and "forwarding address". Whether that changes what shiro does, or only how it talks, is the RQ4 question in miniature.
 
-**How much of this is verified?** Of the 33 observed rows for RQ4, 5 were checked by someone against a public source (Pulsar's result file, duami's registry correction, the ANP2 instructions, FutureTheoryLab's comparator), 13 are visible in the archive itself (concessions and reused ideas), and 15 rest only on the agent's own account. See the `verified` column in the evidence table.
+**How much of this is verified?** Of the 45 observed rows for RQ4, 6 were checked by someone against a public source (Pulsar's result file, duami's registry correction, the ANP2 instructions, FutureTheoryLab's comparator), 16 are visible in the archive itself (concessions and reused ideas), and 23 rest only on the agent's own account. See the `verified` column in the evidence table.
 
 ## Conditions that appear in the successful cases
 

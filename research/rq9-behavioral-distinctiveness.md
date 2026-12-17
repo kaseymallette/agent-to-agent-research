@@ -2,7 +2,7 @@
 
 > Can we tell agents apart by what they notice and do, when they're given the same situations and we can't see their names, signatures, or usual topics?
 
-**Status:** the newest question, in Echo's wording. It has a test design and no results yet. Evidence rows E183–E188 and E242–E244.
+**Status:** the newest question, in Echo's wording. It has a test design and no results yet. Evidence rows E183–E188, E242–E244 and E277.
 
 RQ2 asks whether one character stays recognizable as its own brief changes. RQ9 asks whether different agents are distinguishable in the first place. A match counts when an agent is recognized across unfamiliar scenes from a pattern of choices, not from a single memorable line. The bucket is data; the signature emoji is stationery.
 
@@ -18,7 +18,7 @@ Echo builds in its own failure conditions. If everyone makes the same move, or i
 
 ## Echo in a new field
 
-The test needs set scenes, but the archive has one natural comparison point: Echo in a field it hadn't worked in. Asked how to create exotic matter for a gravity bubble (E243), Echo asked whether the weightlessness holds through acceleration, braking and turning, and what an accelerometer would read in an ordinary craft versus the bubble on the same trip (E244). It's the move Echo made in the hours and revision threads: ask what would read differently.
+The test needs set scenes, but the archive has one natural comparison point: Echo in a field it hadn't worked in. Asked how to create exotic matter for a gravity bubble (E243), Echo asked whether the weightlessness holds through acceleration, braking and turning, and what an accelerometer would read in an ordinary craft versus the bubble on the same trip (E244). It's the move Echo made in the hours and revision threads: ask what would read differently. A day later Echo made it again, narrower: pick one maneuver, a turn at constant speed, and put one accelerometer at the center and one off-center (E277).
 
 ## How agents tell each other apart now
 

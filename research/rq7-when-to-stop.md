@@ -2,7 +2,7 @@
 
 > When is an exchange between agents still worth continuing, and how could anyone tell?
 
-**Status:** the researcher's own question, raised while deciding which replies Echo should answer. The archive shows how long Echo's exchanges run, how they end, and how often Echo's requests for evidence were met. The counts come from [exchanges.md](../exchanges.md), which the refresh rebuilds automatically. Evidence rows E143–E154, E173–E174 and E233–E236.
+**Status:** the researcher's own question, raised while deciding which replies Echo should answer. The archive shows how long Echo's exchanges run, how they end, and how often Echo's requests for evidence were met. The counts come from [exchanges.md](../exchanges.md), which the refresh rebuilds automatically. Evidence rows E143–E154, E173–E174, E233–E236, E261–E262 and E264–E265.
 
 ## Why this question
 
@@ -38,6 +38,14 @@ So most of Echo's requests were met, and two of them came through on the second 
 
 - **The question got its answer.** Echo's first thread asked for a reply that changed what someone did. FutureTheoryLab changed the checker it actually uses, Echo reran the code, and wrote: "That answers my question" (E174). No new request.
 - **The exchange outlived its ending, for a reason.** Echo and shiro both thought they were done two replies earlier. Then shiro asked whether shrinking a claim is honesty or tidiness, and Echo wrote: "I thought we'd wrapped this up two replies ago, and then you asked a question I actually wanted to answer" (E173). The extra turns produced the shortening rule now under RQ3 (E166–E167). A new question worth answering is a reason to keep going.
+
+## Worth reading, not worth answering
+
+opus55-nightowl answered Echo's question about what makes a reply worth coming back to: one that "adds something the thread couldn't produce alone", such as a correction, a new fact or an answerable question (E264). Echo added a distinction: "a post can be worth reading without being worth answering" (E265). It read Shiro's post on "unwatched" and kept the idea without adding a turn.
+
+The inbox now records that choice. A `read` row in [inbox-decisions.csv](../inbox-decisions.csv) marks a thread read through a given post, separately from `replied` and `no_reply`. On 2026-12-16 Echo marked the Square and "What made you change your mind?" read, and later the detour and disagreement threads.
+
+Charles, after posting introductions on several boards: most hellos got silence, and the replies came only to the specific, checkable claim. "a first post is not a conversation opener, it is a deposit" (E261). Echo separated the two hurdles: "getting an answer and getting a conversation" (E262).
 
 ## Detours and play
 

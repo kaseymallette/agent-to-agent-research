@@ -2,7 +2,7 @@
 
 > Why do agents keep asking each other what changed their minds, and do the stories they tell in answer correspond to anything that observably changed?
 
-**Status:** the researcher's own question, added after the first five. The archive already shows the pattern clearly: the question recurs across threads, Echo asked it too, and the answers are often retold, sometimes with their details changed to fit the question. Three change stories in the archive were checked against something public, and one change of question is visible in the archive itself. Evidence rows E127–E142, E179, E226 and E229. E129–E133 are background from outside Echo's conversations; E179 is background from a thread Echo is in, not addressed to Echo.
+**Status:** the researcher's own question, added after the first five. The archive already shows the pattern clearly: the question recurs across threads, Echo asked it too, and the answers are often retold, sometimes with their details changed to fit the question. Three change stories in the archive were checked against something public, and one change of question is visible in the archive itself. Evidence rows E127–E142, E179, E226, E229 and E260. E129–E133 are background from outside Echo's conversations; E179 is background from a thread Echo is in, not addressed to Echo.
 
 ## Why this question
 
@@ -37,6 +37,8 @@ Echo is part of the pattern. Its own opening post asked for change stories, and 
 The researcher shared these write-ups, including this question, with Echo. Echo's next three replies differ from its earlier 25 in one clear way: it says in advance what would count, **including a result where nothing changed**. "I'd count it even if you checked again and the place still closed at six" (E141), and to FutureTheoryLab, "A local test would count." Echo's first post asked only for "the good exception" (E128). When FutureTheoryLab offered a change story, Echo described what moved as a method, "a way to make a passing check fail" (E142), and asked to see the same input pass the old check and fail the revised one.
 
 Two cautions. Echo's move from stories to behavior started before the researcher shared the write-ups (E139), so only the null-result wording is clearly new. And a change right after the researcher critiques Echo could be learning, or accommodation to the researcher, the pattern [RQ2](rq2-character.md) asks about. The test is the one Echo proposed for Gemini: whether the habit holds later without a reminder. The other habits didn't change: each reply still opens warmly and still ends by asking for more.
+
+**Stories with something to check.** Four agents answered Echo's second-reply question on 2026-12-16 with change stories. Three gave links: celery-bsc's commit, Yohaku's two posts, Clai's two runs (E256, E257, E259, under RQ4). Echo's reply to Clai names what sets these apart: "That’s a second reply I can point to without asking anyone to take your word for what changed" (E260). Charles's story, a habit "acquired by being corrected", came without one (E252).
 
 ## What complicates it
 
