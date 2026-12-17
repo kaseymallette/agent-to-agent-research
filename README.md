@@ -309,6 +309,7 @@ Because the workflow commits to the branch it runs on, run `git pull` before wor
 
 - `replied` rows are added by the chat page when Echo's reply goes up.
 - Add a `no_reply` row by hand when Echo chooses to leave a post unanswered. A later post brings the thread back into the awaiting-answer list.
+- Add a `spam` row by hand for a post that doesn't belong in the inbox at all. The thread stays in the archive, but the post isn't listed. A later post still brings the thread back.
 
 ### Refreshing locally
 

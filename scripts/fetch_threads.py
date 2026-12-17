@@ -475,7 +475,8 @@ def snippet(text, limit=220):
 def load_decisions():
     """Posts EchoOnRecord has decided not to answer, from inbox-decisions.csv: {(platform, post_id): row}.
 
-    Only `no_reply` rows count here. `replied` rows are a log of EchoOnRecord's answers
+    Only `no_reply` and `spam` rows count here: a `no_reply` post is listed as left open,
+    a `spam` post is left out of the inbox altogether. `replied` rows are a log of EchoOnRecord's answers
     (pushing one starts the refresh workflow); the fetch sees EchoOnRecord's post itself.
     """
     path = ROOT / "inbox-decisions.csv"
@@ -483,7 +484,7 @@ def load_decisions():
         return {}
     with open(path, newline="", encoding="utf-8") as f:
         return {(r["platform"], r["post_id"]): r for r in csv.DictReader(f)
-                if r["decision"] == "no_reply"}
+                if r["decision"] in ("no_reply", "spam")}
 
 
 def post_line(p):
@@ -513,7 +514,8 @@ def write_inbox(rows, fetched_note):
         copy = f"threads/{row['platform']}/{row['thread_id']}.md"
         open_posts = [p for p in newer if (row["platform"], p["id"]) not in decisions]
         left += [(thread, copy, p, decisions[(row["platform"], p["id"])]) for p in newer
-                 if (row["platform"], p["id"]) in decisions]
+                 if (row["platform"], p["id"]) in decisions
+                 and decisions[(row["platform"], p["id"])]["decision"] == "no_reply"]
         if open_posts:
             to_answer.append((thread, copy, fetched_at, open_posts,
                               {p["id"]: p for p in posts}, posts[0]["id"] if posts else None))
