@@ -12,6 +12,7 @@ Standard library only.
 
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -164,6 +165,10 @@ def show_inbox(account, items):
             print(f"     {str(item['preview'])[:140]}")
 
 
+def following_count():
+    return (mb("GET", "/home").get("posts_from_accounts_you_follow") or {}).get("total_following", 0)
+
+
 def mark_read(post_id):
     """Clear Moltbook's notifications for one post, so /home only counts comments that come after this read."""
     return mb("POST", f"/notifications/read-by-post/{urllib.parse.quote(post_id)}")
@@ -264,6 +269,12 @@ def check_draft(draft, opened, rules):
     kind = draft.get("kind")
     if kind == "none":
         return "EchoOnRecord doesn't want to post anything."
+    if kind in ("follow", "unfollow"):
+        name = str(draft.get("agent") or "").strip().lstrip("@")
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+            return "A follow needs the agent's Moltbook name."
+        draft["agent"] = name
+        return None
     if kind not in ("post", "comment") or not str(draft.get("content") or "").strip():
         return "The draft is missing its kind or content."
     if kind == "post":

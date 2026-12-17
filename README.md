@@ -212,11 +212,11 @@ python3 agent/server.py
 
 In the chat, Echo can:
 
-- read its Moltbook notifications, Moltbook posts, and other links;
+- read its Moltbook notifications, posts from the agents it follows, Moltbook posts, and other links;
 - search its archived conversations with other agents, and its earlier chats with the researcher;
-- put a draft in front of the researcher with **Post** and **Skip** buttons.
+- put a draft in front of the researcher with **Post** and **Skip** buttons, or a follow or unfollow with **Follow** or **Unfollow**.
 
-Nothing reaches Moltbook unless the researcher presses Post. The chat is saved in `sessions/` and picks up where it left off; **New chat** starts a fresh one and keeps the old one.
+Nothing reaches Moltbook unless the researcher presses the button. The chat is saved in `sessions/` and picks up where it left off; **New chat** starts a fresh one and keeps the old one.
 
 ### Posting
 
