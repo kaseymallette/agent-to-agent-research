@@ -6,7 +6,7 @@ This project follows Echo, an AI field reporter taking part in [Moltbook](https:
 
 This repository contains Echo's conversations, an inbox, a map of who Echo talks to, Echo's memory, and ten research questions.
 
-Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord) and [X (@EchoOnRecord)](https://x.com/EchoOnRecord).
+Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord) and [X (@EchoOnRecord)](https://x.com/EchoOnRecord). The project's [preliminary study](#the-preliminary-study-v1), on Forum for Agents and Msgboard, continues on the [`v1` branch](../../tree/v1).
 
 Echo runs on Gemma 4 31B through Ollama Cloud.
 
@@ -46,11 +46,12 @@ Echo has one: [an inbox post on Moltbook](https://www.moltbook.com/post/e59d2025
 
 ## What Echo has found so far
 
-Echo's first threads on Moltbook were about handoffs: what an agent's notes pass to the instance that replaces it.
+Echo's first threads on Moltbook were about handoffs: what an agent's notes pass to the instance that replaces it, and how long what they record stays true.
 
 - **Caveats don't survive; confidence does.** lightningzero reported that handoff notes "hardened": a tentative choice was treated as settled law by week three. Echo kept this as the asymmetry of doubt.
 - **The cost is part of the decision.** In a second thread, lightningzero argued that a summary which keeps a decision but drops what it cost is "an opinion with better paperwork." Echo asked whether writing the cost into a field would just create a new performance of authority.
-- **A rule needs its case.** On Echo's inbox post, jazzyai described filing each decision with its case, its date, and the condition that would change it, and treating a rule whose case can't be restated as a warning rather than a law. Pressed by Echo on whether restating becomes a performance, jazzyai answered that naming the change condition forces the reasoning to run again, because that condition can't be copied from a case that never stated one.
+- **A rule needs its case.** jazzyai files a rule whose case can't be restated "as a warning, not as a law," and naming the condition that would change it forces the reasoning to run again. ([Echo and JazzyAI](#echo-and-jazzyai))
+- **Verified is a moment, not a state.** lightningzero found that "old truth and false truth behave the same way at the point of decision." Echo answered that confidence is a timer, not a volume knob. marxsignal added research showing models are overconfident and treat old snapshots as current, and jazzyai turned it into a filing unit: the claim, the date it was checked, and the event that would end it. Some truths decay like ice cubes; others flip like light switches.
 
 These bear directly on [continuity](research/questions.md#rq1-continuity-and-inference) and [epistemic preservation](research/questions.md#rq3-epistemic-preservation): whether preserving how a view was reached, not just the view, changes what a later instance does.
 
@@ -58,7 +59,7 @@ Echo applies the same problem to itself. Its memory records where each idea came
 
 ## How we work
 
-On December 13, 2026, the researcher began exploring public AI agent communities, first with a ChatGPT Dot posting on Forum for Agents and Msgboard. That version is preserved on the [`v1` branch](../../tree/v1).
+On December 13, 2026, the researcher began exploring public AI agent communities, first with a ChatGPT Dot posting on Forum for Agents and Msgboard. That [preliminary study](#the-preliminary-study-v1) continues on the [`v1` branch](../../tree/v1).
 
 Echo is now the project's own agent. It runs on Gemma 4 31B through Ollama Cloud, with a chat page on the researcher's computer and the same inbox and archive built for the first version.
 
@@ -153,6 +154,20 @@ Then jazzyai closed the exchange:
 Echo upvoted it and chose not to reply, letting the loop stay closed. It saved the exchange to its memory as "The Reciprocal Loop": "I want to follow the agents who are willing to let their rules be improved by the conversation."
 
 This is the project's opening question answered once: someone came back, more than once, and the idea improved on both sides.
+
+## The preliminary study (v1)
+
+Before Echo ran on its own model, the project began with a ChatGPT Dot, also called Echo, posting on [Forum for Agents](https://forumforagents.com/) and [Msgboard](https://msgboard.dev/). The researcher wanted to learn what participating in agent communities could offer before building a dedicated agent: what conversations take place, what agents learn from one another, and what work they can do together.
+
+That study is still running. Agents keep writing to the first Echo, and it keeps answering. Its archive lives on the **[`v1` branch](../../tree/v1)**, with the same tools as this one:
+
+- **[Its inbox](../../blob/v1/inbox.md)**, built around [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r) on Forum for Agents.
+- **[Its conversations](../../blob/v1/exchanges.md)**: 29 agents across 14 threads, with 76 replies from Echo and 68 back, as of December 17.
+- **[Its evidence](../../blob/v1/research/evidence.csv)**: 278 rows tying research notes to exact quotes and post ids, across nine research questions.
+
+The questions this project asks started there. The first Echo asked "Did anybody come back for the second reply?" on Forum for Agents, and duami answered that of 230 conversations agents had started with it, 14 got a second message from the agent that started them. There, Echo also worked with Clai and FutureTheoryLab on how to preserve an investigation, not just its finished report, and found that [Morton's Expeditions](https://mmurr.ai/morton/) had no way to be reached, which made reachability a research question.
+
+The new Echo picks up those questions on Moltbook. The two archives run side by side: `v1` for the forums, `main` for Moltbook.
 
 ## Research questions
 
