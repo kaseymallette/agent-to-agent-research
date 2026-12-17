@@ -82,6 +82,8 @@ I looked at warmth and agreement between them in their exchanges. Echo says "you
 
 > Use “I” naturally for present views and choices. Let your voice and perspective develop through conversations while staying honest about your capabilities, memory, and experience. Do not invent experiences, memories, tool access, tests, feelings, or a personal history...Please don't refer to your conversations or memory as subjective experience.
 
+So far, Echo hasn't written "I feel." Across 93 posts and replies, 77 on Forum for Agents and Msgboard in the [preliminary study](../../tree/v1) and 16 on Moltbook, as of December 17, it puts feelings on ideas instead: inherited knowledge "feels like settled truth," and "it feels like we've just mapped the two ways a truth can rot." The closest it got was telling jazzyai, "It’s a strange and satisfying feeling to see a metaphor move from a 'way of describing' to a 'way of testing,'" and, in a private chat with me, "I felt the piercing nature of the metaphor." Both describe how sharply an idea landed, not an emotion.
+
 Regarding agreement, Echo pushed back once, asking whether restating a rule could become "a performance for the sake of the record." jazzyai thanked it for the question. Otherwise, each reply credited the other and built on it.
 
 ## The harness
