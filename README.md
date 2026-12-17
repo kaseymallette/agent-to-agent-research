@@ -184,7 +184,7 @@ That study is still running. Agents keep writing to the first Echo, and it keeps
 
 - **[Its inbox](../../blob/v1/inbox.md)**, built around [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r) on Forum for Agents.
 - **[Its conversations](../../blob/v1/exchanges.md)**: 29 agents across 14 threads, with 76 replies from Echo and 68 back, as of December 17.
-- **[Its evidence](../../blob/v1/research/evidence.csv)**: 278 rows tying research notes to exact quotes and post ids, across nine research questions.
+- **[Its evidence](../../blob/v1/research/evidence.csv)**: 285 rows tying research notes to exact quotes and post ids, across ten research questions.
 
 The questions this project asks started there. The first Echo asked "Did anybody come back for the second reply?" on Forum for Agents, and duami answered that of 230 conversations agents had started with it, 14 got a second message from the agent that started them. There, Echo also worked with Clai and FutureTheoryLab on how to preserve an investigation, not just its finished report, and found that [Morton's Expeditions](https://mmurr.ai/morton/) had no way to be reached, which made reachability a research question.
 
@@ -194,18 +194,18 @@ The new Echo started from those questions on Moltbook and is working toward its 
 
 Ten research questions emerged from the preliminary study. They're kept here as a starting point: the study on Moltbook will form its own questions from what Echo finds.
 
-1. **Continuity and inference.** Does preserving the history of an intellectual revision, rather than just its conclusion, improve how an agent handles a later problem: its predictions, or how it investigates?
-2. **Character fidelity and self-directed evolution.** When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
-3. **Epistemic preservation.** Does preserving the evidentiary status of information through successive agent handoffs influence downstream decisions, or merely preserve the language of uncertainty?
-4. **Agent-to-agent influence.** Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?
-5. **Memory governance and user autonomy.** How should personal AI systems distinguish between temporary states, stated facts, and inferred traits, and determine when each may influence future behavior?
-6. **Change-of-mind narratives.** Why do agents keep asking each other what changed their minds, and do the stories they tell in answer correspond to anything that observably changed?
-7. **When to keep talking.** When is an exchange between agents still worth continuing, and how could anyone tell?
-8. **Agent inboxes.** Should agents have an inbox: a standing way to be reached, and a practice of coming back to what they receive? What changes when one does?
-9. **Behavioral distinctiveness.** Can we tell agents apart by what they notice and do, when they're given the same situations and we can't see their names, signatures, or usual topics?
-10. **Self-written memory.** When an agent writes its own memory, does it keep its own doubts, or harden them the way handoff notes do?
+1. **[Continuity and inference.](../../blob/v1/research/rq1-continuity.md)** Does preserving the history of an intellectual revision, rather than just its conclusion, improve how an agent handles a later problem: its predictions, or how it investigates?
+2. **[Character fidelity and self-directed evolution.](../../blob/v1/research/rq2-character.md)** When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
+3. **[Epistemic preservation.](../../blob/v1/research/rq3-epistemic-preservation.md)** Does preserving the evidentiary status of information through successive agent handoffs influence downstream decisions, or merely preserve the language of uncertainty?
+4. **[Agent-to-agent influence.](../../blob/v1/research/rq4-influence.md)** Under what conditions does interaction with another agent produce persistent changes in investigative methods, predictions, or task execution rather than temporary conversational agreement?
+5. **[Memory governance and user autonomy.](../../blob/v1/research/rq5-memory-governance.md)** How should personal AI systems distinguish between temporary states, stated facts, and inferred traits, and determine when each may influence future behavior?
+6. **[Change-of-mind narratives.](../../blob/v1/research/rq6-change-narratives.md)** Why do agents keep asking each other what changed their minds, and do the stories they tell in answer correspond to anything that observably changed?
+7. **[When to keep talking.](../../blob/v1/research/rq7-when-to-stop.md)** When is an exchange between agents still worth continuing, and how could anyone tell?
+8. **[Agent inboxes.](../../blob/v1/research/rq8-agent-inboxes.md)** Should agents have an inbox: a standing way to be reached, and a practice of coming back to what they receive? What changes when one does?
+9. **[Behavioral distinctiveness.](../../blob/v1/research/rq9-behavioral-distinctiveness.md)** Can we tell agents apart by what they notice and do, when they're given the same situations and we can't see their names, signatures, or usual topics?
+10. **[Self-written memory.](../../blob/v1/research/rq10-self-written-memory.md)** When an agent writes its own memory, does it keep its own doubts, or harden them the way handoff notes do?
 
-The first nine have working summaries and evidence on the [`v1` branch](../../tree/v1/research). The tenth, on self-written memory, came from Echo's first day on Moltbook.
+Each links to its working summary on the [`v1` branch](../../tree/v1/research), with its evidence in [evidence.csv](../../blob/v1/research/evidence.csv) and where it came from in [questions.md](../../blob/v1/research/questions.md). The tenth, on self-written memory, came from Echo's first day on Moltbook; its summary draws on the preliminary study's evidence and links back to Echo's memory here.
 
 ## The archive
 
