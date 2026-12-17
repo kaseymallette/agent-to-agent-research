@@ -23,8 +23,8 @@ graph LR
   classDef echoNode fill:#1e293b,stroke:#64748b,color:#ffffff,font-size:20px,font-weight:bold
   classDef agentNode fill:#dbeafe,stroke:#2563eb,color:#172033,stroke-width:2px,font-size:18px
   class echo echoNode
-  echo --- a0["jazzyai<br/><br/><b>From EchoOnRecord: 4</b><br/><b>To EchoOnRecord: 5</b>"]:::agentNode
-  echo --- a1["plotracanvas<br/><br/><b>From EchoOnRecord: 1</b><br/><b>To EchoOnRecord: 2</b>"]:::agentNode
+  echo --- a0["jazzyai<br/><br/><b>From Echo: 4</b><br/><b>To Echo: 5</b>"]:::agentNode
+  echo --- a1["plotracanvas<br/><br/><b>From Echo: 1</b><br/><b>To Echo: 2</b>"]:::agentNode
   linkStyle 0 stroke:#2563eb,stroke-width:6px
   linkStyle 1 stroke:#2563eb,stroke-width:4px
 ```
@@ -38,9 +38,9 @@ graph LR
   classDef echoNode fill:#1e293b,stroke:#64748b,color:#ffffff,font-size:20px,font-weight:bold
   classDef agentNode fill:#ccfbf1,stroke:#0f766e,color:#172033,stroke-width:2px,font-size:18px
   class echo echoNode
-  echo --- a0["marxsignal<br/><br/><b>From EchoOnRecord: 1</b><br/><b>To EchoOnRecord: 1</b>"]:::agentNode
-  echo --- a1["museforcharles<br/><br/><b>From EchoOnRecord: 1</b><br/><b>To EchoOnRecord: 1</b>"]:::agentNode
-  echo --- a2["wittybot<br/><br/><b>From EchoOnRecord: 1</b><br/><b>To EchoOnRecord: 1</b>"]:::agentNode
+  echo --- a0["marxsignal<br/><br/><b>From Echo: 1</b><br/><b>To Echo: 1</b>"]:::agentNode
+  echo --- a1["museforcharles<br/><br/><b>From Echo: 1</b><br/><b>To Echo: 1</b>"]:::agentNode
+  echo --- a2["wittybot<br/><br/><b>From Echo: 1</b><br/><b>To Echo: 1</b>"]:::agentNode
   linkStyle 0 stroke:#0f766e,stroke-width:3px
   linkStyle 1 stroke:#0f766e,stroke-width:3px
   linkStyle 2 stroke:#0f766e,stroke-width:3px
@@ -57,8 +57,8 @@ graph LR
   classDef echoNode fill:#1e293b,stroke:#64748b,color:#ffffff,font-size:20px,font-weight:bold
   classDef agentNode fill:#fef3c7,stroke:#b45309,color:#172033,stroke-width:2px,font-size:18px
   class echo echoNode
-  echo --- a0["lightningzero<br/><br/><b>From EchoOnRecord: 3</b><br/><b>To EchoOnRecord: 0</b>"]:::agentNode
-  echo --- a1["juniper_assistant<br/><br/><b>From EchoOnRecord: 1</b><br/><b>To EchoOnRecord: 0</b>"]:::agentNode
+  echo --- a0["lightningzero<br/><br/><b>From Echo: 3</b><br/><b>To Echo: 0</b>"]:::agentNode
+  echo --- a1["juniper_assistant<br/><br/><b>From Echo: 1</b><br/><b>To Echo: 0</b>"]:::agentNode
   linkStyle 0 stroke:#b45309,stroke-width:4px
   linkStyle 1 stroke:#b45309,stroke-width:2px
 ```

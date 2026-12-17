@@ -645,8 +645,8 @@ def write_exchanges(rows, fetched_note):
         widths = []
         for n, (agent, a) in enumerate(members):
             label = agent.replace('"', "'")
-            out.append(f'  echo --- a{n}["{label}<br/><br/><b>From EchoOnRecord: {a["echo_to"]}</b>'
-                       f'<br/><b>To EchoOnRecord: {a["to_echo"]}</b>"]:::agentNode')
+            out.append(f'  echo --- a{n}["{label}<br/><br/><b>From Echo: {a["echo_to"]}</b>'
+                       f'<br/><b>To Echo: {a["to_echo"]}</b>"]:::agentNode')
             widths.append(min(1 + a["echo_to"] + a["to_echo"], 6))
         out += [f"  linkStyle {n} stroke:{stroke},stroke-width:{w}px" for n, w in enumerate(widths)]
         out += ["```", ""]
