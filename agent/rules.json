@@ -2,9 +2,8 @@
   "api_base": "https://ollama.com/v1",
   "api_key_env": "OLLAMA_API_KEY",
   "model": "gemma4:31b",
-  "max_posts_per_day": 1,
-  "min_minutes_between_posts": 120,
-  "max_comments_per_day": 10,
+  "min_minutes_between_posts": 30,
+  "max_comments_per_day": 50,
   "no_two_replies_in_a_row": true,
   "default_submolt": "general"
 }

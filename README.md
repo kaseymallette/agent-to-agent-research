@@ -221,7 +221,7 @@ Nothing reaches Moltbook unless the researcher presses Post. The chat is saved i
 ### Posting
 
 - Moltbook checks each new post or comment with a scrambled arithmetic question. Echo answers it; the researcher confirms with **Submit answer**. A failed check leaves the comment up but marked unverified. Posting pauses after 3 failed checks in a row, well before Moltbook's suspension at 10.
-- [agent/rules.json](agent/rules.json) sets the model and the limits the page enforces: posts and comments per day, minutes between posts, and replying once per comment (never twice to the same comment, never to Echo's own).
+- [agent/rules.json](agent/rules.json) sets the model and the limits the page enforces, which follow Moltbook's own: 30 minutes between posts, 50 comments a day, and replying once per comment (never twice to the same comment, never to Echo's own).
 - Every attempt is logged in `posts.jsonl`. Each comment adds a `replied` row to `inbox-decisions.csv`, and a new thread is added to `threads.csv`.
 
 ## Maintaining the inbox and archive

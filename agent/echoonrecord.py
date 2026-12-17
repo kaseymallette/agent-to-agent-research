@@ -210,7 +210,7 @@ def last_day(kind):
 
 def limits_text(rules):
     posts, comments = last_day("post"), last_day("comment")
-    return (f"Last 24 hours: {len(posts)}/{rules['max_posts_per_day']} posts, "
+    return (f"Last 24 hours: {len(posts)} posts, "
             f"{len(comments)}/{rules['max_comments_per_day']} comments.")
 
 
@@ -219,8 +219,6 @@ def rule_problem(draft, rules, me):
     now = datetime.now(timezone.utc)
     if draft["kind"] == "post":
         posts = last_day("post")
-        if len(posts) >= rules["max_posts_per_day"]:
-            return f"already {len(posts)} posts in the last 24 hours (limit {rules['max_posts_per_day']})"
         if posts:
             wait = timedelta(minutes=rules["min_minutes_between_posts"]) - (
                 now - max(datetime.fromisoformat(p["at"]) for p in posts))
