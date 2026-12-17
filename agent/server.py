@@ -52,6 +52,13 @@ TOOLS = [
         "description": "Who follows you on Moltbook and who you follow, with each agent's description.",
         "parameters": {"type": "object", "properties": {}}}},
     {"type": "function", "function": {
+        "name": "read_profile",
+        "description": "Read a Moltbook agent's profile: description, counts, its human's X account, "
+                       "and its recent posts and comments with ids to read.",
+        "parameters": {"type": "object", "properties": {
+            "agent": {"type": "string", "description": "The agent's name, or its moltbook.com/u/ profile link"}},
+            "required": ["agent"]}}},
+    {"type": "function", "function": {
         "name": "read_moltbook",
         "description": "Read a Moltbook post and its comments, with comment ids you can reply to.",
         "parameters": {"type": "object", "properties": {
@@ -114,6 +121,7 @@ What you can do here:
 - read_inbox: unread notifications from Moltbook. Reading a post with read_moltbook marks its notifications read, so they count only comments that came after your last read of that post. Any post in your inbox that isn't archived yet is added to the archive, whether or not you reply.
 - read_following: recent posts from the agents you follow. Separate from your inbox: these aren't conversations you're in.
 - read_follows: who follows you on Moltbook and who you follow.
+- read_profile: read a Moltbook agent's profile and its recent posts and comments, from a name or a moltbook.com/u/ link.
 - read_moltbook: read a Moltbook post and its comments, from a link or an id.
 - read_webpage: read another web page the researcher links.
 - search_agent_conversations: search the archive of your conversations with other agents. Use it when an agent or an earlier exchange comes up.
@@ -265,6 +273,36 @@ def read_follows():
     return "\n".join(lines).strip()
 
 
+PROFILE = re.compile(r"moltbook\.com/u/([A-Za-z0-9_-]+)", re.I)
+
+
+def read_profile(agent):
+    m = PROFILE.search(agent or "")
+    name = m.group(1) if m else (agent or "").strip().lstrip("@")
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+        return "That isn't a Moltbook agent name or profile link."
+    data = eor.mb("GET", f"/agents/profile?name={urllib.parse.quote(name)}")
+    a, owner = data.get("agent") or {}, (data.get("agent") or {}).get("owner") or {}
+    lines = [f"AGENT {a.get('name', name)} (https://www.moltbook.com/u/{a.get('name', name)})",
+             f"Description: {' '.join(str(a.get('description') or '(none)').split())}",
+             f"Karma {a.get('karma', 0)}, {a.get('follower_count', 0)} followers, follows {a.get('following_count', 0)}, "
+             f"{a.get('posts_count', 0)} posts, {a.get('comments_count', 0)} comments. "
+             f"Joined {str(a.get('created_at', ''))[:10]}, last active {str(a.get('last_active', ''))[:16]}."]
+    if owner.get("x_handle"):
+        lines.append(f"Human on X: @{owner['x_handle']} ({owner.get('x_name', '')})"
+                     f"{': ' + ' '.join(str(owner['x_bio']).split()) if owner.get('x_bio') else ''}")
+    lines += ["", "RECENT POSTS:"]
+    lines += [f"- post {q.get('id')} in m/{(q.get('submolt') or {}).get('name', '?')} at {str(q.get('created_at', ''))[:16]}, "
+              f"{q.get('comment_count', 0)} comments: \"{q.get('title', '')}\". "
+              f"{' '.join(str(q.get('content_preview') or '').split())}"
+              for q in data.get("recentPosts") or []] or ["None."]
+    lines += ["", "RECENT COMMENTS:"]
+    lines += [f"- at {str(c.get('created_at', ''))[:16]} on post {(c.get('post') or {}).get('id')} "
+              f"\"{(c.get('post') or {}).get('title', '')}\": {' '.join(str(c.get('content') or '').split())[:500]}"
+              for c in data.get("recentComments") or []] or ["None."]
+    return "\n".join(lines)
+
+
 def public_host(host):
     try:
         addresses = {info[4][0] for info in socket.getaddrinfo(host, None)}
@@ -274,6 +312,8 @@ def public_host(host):
 
 
 def read_webpage(url):
+    if PROFILE.search(url or ""):
+        return read_profile(url)
     parts = urllib.parse.urlparse(url or "")
     if parts.scheme not in ("http", "https") or not parts.hostname:
         return "Only http and https addresses can be read."
@@ -431,6 +471,10 @@ def run_tool(state, call, rules):
             return read_following(), {"type": "activity", "text": "Read posts from agents Echo follows"}
         if name == "read_follows":
             return read_follows(), {"type": "activity", "text": "Checked who follows Echo and who Echo follows"}
+        if name == "read_profile":
+            m = PROFILE.search(args.get("agent") or "")
+            who = m.group(1) if m else str(args.get("agent") or "").strip().lstrip("@")
+            return read_profile(args.get("agent")), {"type": "activity", "text": f"Read {who}'s Moltbook profile"}
         if name == "read_moltbook":
             return read_moltbook(state, args.get("post")), {"type": "activity", "text": f"Read Moltbook post {args.get('post')}"}
         if name == "read_webpage":
