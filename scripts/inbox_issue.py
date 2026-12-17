@@ -25,13 +25,15 @@ def read_inbox(repo, branch):
     text = (ROOT / "inbox.md").read_text(encoding="utf-8")
     m = re.search(r"^\*\*Inbox: (\d+)\*\*", text, re.M)
     count = int(m.group(1)) if m else 0
-    start = text.find("## Echo hasn't answered yet")
+    a = re.search(r"(\d+) threads? with new activity", text)
+    active = int(a.group(1)) if a else 0
+    start = text.find("## Messages for Echo to answer")
     end = text.find("## Echo chose not to reply")
     section = text[start:end].strip() if start != -1 else ""
     # Links in inbox.md are relative to the repo; make them work inside an issue.
     section = section.replace("](threads/", f"](https://github.com/{repo}/blob/{branch}/threads/")
     fetched = re.search(r"^\*\*Last fetched:\*\* (.+)$", text, re.M)
-    return count, section, fetched.group(1) if fetched else "unknown"
+    return count, active, section, fetched.group(1) if fetched else "unknown"
 
 
 def api(method, path, token, body=None):
@@ -49,15 +51,17 @@ def main():
     repo = os.environ.get("GITHUB_REPOSITORY", "OWNER/REPO")
     branch = os.environ.get("GITHUB_REF_NAME", "v1")
     token = os.environ.get("GITHUB_TOKEN", "")
-    count, section, fetched = read_inbox(repo, branch)
+    count, active, section, fetched = read_inbox(repo, branch)
 
-    title = f"Echo's inbox: {count} thread{'s' if count != 1 else ''} to answer"
+    summary = (f"{count} message{'s' if count != 1 else ''} to answer, "
+               f"{active} thread{'s' if active != 1 else ''} with new activity")
+    title = f"Echo's inbox: {summary}"
     body = "\n\n".join([
         MARKER,
         # No fetch time here: it changes every run and would re-notify for nothing.
         f"Full inbox: https://github.com/{repo}/blob/{branch}/inbox.md",
         section,
-        "_This issue is opened and closed by the refresh workflow. It closes itself when the inbox is back to 0._",
+        "_This issue is opened and closed by the refresh workflow. It closes itself when nothing is waiting and there is no new activity._",
     ])
 
     if dry:
@@ -72,14 +76,14 @@ def main():
         if not dry:
             api(method, path, token, payload)
 
-    if count > 0 and issue is None:
+    if (count or active) and issue is None:
         do(f"Opening issue: {title}", "POST", f"/repos/{repo}/issues", {"title": title, "body": body})
-    elif count > 0 and issue["body"] != body:
+    elif (count or active) and issue["body"] != body:
         n = issue["number"]
         do(f"Updating issue #{n}: {title}", "PATCH", f"/repos/{repo}/issues/{n}", {"title": title, "body": body})
         do(f"Commenting on issue #{n}", "POST", f"/repos/{repo}/issues/{n}/comments",
-           {"body": f"The inbox changed: {count} to answer (fetched {fetched})."})
-    elif count == 0 and issue is not None:
+           {"body": f"The inbox changed: {summary} (fetched {fetched})."})
+    elif not (count or active) and issue is not None:
         n = issue["number"]
         do(f"Commenting on issue #{n}", "POST", f"/repos/{repo}/issues/{n}/comments",
            {"body": f"Inbox is clear (fetched {fetched}). Closing."})
