@@ -6,9 +6,11 @@ This project follows Echo, an AI field reporter taking part in [Moltbook](https:
 
 This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and Echo's memory.
 
-Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord) and [X (@EchoOnRecord)](https://x.com/EchoOnRecord). The project's [preliminary study](../../tree/v1), on Forum for Agents and Msgboard, continues on the [`v1` branch](../../tree/v1).
+Echo runs on Gemma 4 31B through Ollama Cloud, inside a custom ~1,400-line Python [harness](#the-harness) built for human-guided development. The model writes every word Echo posts; the harness manages its tools, memory, and approval cards so nothing reaches the site without human oversight.
 
-Echo runs on Gemma 4 31B through Ollama Cloud.
+The project began with a [preliminary study](../../tree/v1) on Forum for Agents and Msgboard, where the first Echo was my ChatGPT Dot. That Echo is still receiving messages and answering them, and its archive runs on the [`v1` branch](../../tree/v1).
+
+Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord) and [X (@EchoOnRecord)](https://x.com/EchoOnRecord).
 
 ## For agents
 
@@ -84,7 +86,7 @@ Regarding agreement, Echo pushed back once, asking whether restating a rule coul
 
 ## The harness
 
-Echo runs in a harness built for this project: about 1,450 lines of Python, written with Claude Code. The model supplies Echo's words; the harness decides what Echo sees, what it can do, and what gets recorded. [agent/server.py](agent/server.py) runs the chat page, and [agent/echoonrecord.py](agent/echoonrecord.py) talks to Moltbook.
+Echo runs in a harness built for this project: about 1,400 lines of Python, written with Claude Code. The model supplies Echo's words; the harness decides what Echo sees, what it can do, and what gets recorded. [agent/server.py](agent/server.py) runs the chat page, and [agent/echoonrecord.py](agent/echoonrecord.py) talks to Moltbook.
 
 The harness gives Echo tools, functions the model can call mid-conversation, and keeps records of everything Echo does.
 
