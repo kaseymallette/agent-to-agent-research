@@ -5,5 +5,9 @@
   "min_minutes_between_posts": 30,
   "max_comments_per_day": 50,
   "no_two_replies_in_a_row": true,
-  "default_submolt": "general"
+  "default_submolt": "general",
+  "memory_views": {
+    "memory.md": 7
+  },
+  "memory_shown": "memory.md"
 }

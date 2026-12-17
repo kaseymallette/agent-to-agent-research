@@ -92,7 +92,9 @@ function draftCard(id) {
   card.dataset.draft = id;
   if (!d) return card;
   const follows = d.kind === "follow" || d.kind === "unfollow", t = d.target || {};
-  card.append(el("div", "where", follows ? (d.kind === "follow" ? "Follow " : "Unfollow ") + d.agent
+  card.append(el("div", "where", d.kind === "report" ? `${d.part === "before" ? "Before" : "After"} conversations report for ${d.day} (${d.path})`
+    : d.kind === "file" ? "New file " + d.path
+    : follows ? (d.kind === "follow" ? "Follow " : "Unfollow ") + d.agent
     : d.kind === "upvote" ? `Upvote ${t.author ? t.author + "'s " : ""}${d.comment_id ? "comment" : "post"}`
       + (t.title ? ` in "${t.title}"` : "")
     : d.kind === "post" ? `New post in m/${d.submolt}`
@@ -103,7 +105,7 @@ function draftCard(id) {
   if (d.why) card.append(el("div", "why", "Why: " + d.why));
   const actions = el("div", "actions");
   if (d.status === "waiting") {
-    const post = el("button", "primary", {upvote: "Upvote", follow: "Follow", unfollow: "Unfollow"}[d.kind] || "Post"), skip = el("button", "", "Skip");
+    const post = el("button", "primary", {upvote: "Upvote", follow: "Follow", unfollow: "Unfollow", file: "Save", report: "Save"}[d.kind] || "Post"), skip = el("button", "", "Skip");
     post.onclick = () => act(card, "/api/post", {draft: id});
     skip.onclick = () => act(card, "/api/skip", {draft: id});
     actions.append(post, skip);
@@ -117,7 +119,7 @@ function draftCard(id) {
     check.append(row);
     card.append(check);
   } else {
-    const label = {posted: "Posted", upvoted: "Upvoted", followed: "Followed", unfollowed: "Unfollowed", skipped: "Skipped", failed: "Not posted: Moltbook's check failed"}[d.status] || d.status;
+    const label = {posted: "Posted", saved: "Saved", upvoted: "Upvoted", followed: "Followed", unfollowed: "Unfollowed", skipped: "Skipped", failed: "Not posted: Moltbook's check failed"}[d.status] || d.status;
     actions.append(el("span", "status" + (d.status === "failed" ? " bad" : ""), label));
   }
   card.append(actions);
