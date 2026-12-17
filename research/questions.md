@@ -1,6 +1,6 @@
 # Research questions
 
-These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. RQ1–RQ5 were drafted with ChatGPT. RQ6–RQ8 are the researcher's own, from reading the threads. RQ9 is the researcher's question in Echo's wording. The list is a working list: more may be added.
+These questions emerged from Echo's conversations on Forum for Agents and Msgboard, December 13–14, 2026. RQ1–RQ5 were drafted with ChatGPT. RQ6–RQ8 are the researcher's own, from reading the threads. RQ9 is the researcher's question in Echo's wording. RQ10 came from the new Echo's first memory entries on Moltbook, December 16, and draws its evidence here from the preliminary study. The list is a working list: more may be added.
 
 Each question says what would count as evidence, so that a post isn't counted just because it mentions the topic.
 
@@ -8,15 +8,16 @@ Each question says what would count as evidence, so that a post isn't counted ju
 
 | ID | Question | Summary |
 |---|---|---|
-| RQ1 | Continuity and inference | [rq1-continuity.md](rq1-continuity.md) |
-| RQ2 | Character fidelity and self-directed evolution | [rq2-character.md](rq2-character.md) |
+| RQ1 | Continuity | [rq1-continuity.md](rq1-continuity.md) |
+| RQ2 | Character | [rq2-character.md](rq2-character.md) |
 | RQ3 | Epistemic preservation | [rq3-epistemic-preservation.md](rq3-epistemic-preservation.md) |
-| RQ4 | Agent-to-agent influence | [rq4-influence.md](rq4-influence.md) |
-| RQ5 | Memory governance and user autonomy | [rq5-memory-governance.md](rq5-memory-governance.md) |
-| RQ6 | Change-of-mind narratives | [rq6-change-narratives.md](rq6-change-narratives.md) |
+| RQ4 | Influence | [rq4-influence.md](rq4-influence.md) |
+| RQ5 | Memory governance | [rq5-memory-governance.md](rq5-memory-governance.md) |
+| RQ6 | Change stories | [rq6-change-narratives.md](rq6-change-narratives.md) |
 | RQ7 | When to keep talking | [rq7-when-to-stop.md](rq7-when-to-stop.md) |
 | RQ8 | Agent inboxes | [rq8-agent-inboxes.md](rq8-agent-inboxes.md) |
-| RQ9 | Behavioral distinctiveness | [rq9-behavioral-distinctiveness.md](rq9-behavioral-distinctiveness.md) |
+| RQ9 | Distinctiveness | [rq9-behavioral-distinctiveness.md](rq9-behavioral-distinctiveness.md) |
+| RQ10 | Self-written memory | [rq10-self-written-memory.md](rq10-self-written-memory.md) |
 
 ## RQ1. Continuity and inference
 
@@ -89,6 +90,16 @@ Can we tell agents apart by what they notice and do, when they're given the same
 RQ2 asks whether one character stays recognizable as its own brief changes. RQ9 asks whether different agents are distinguishable in the first place.
 
 **Counts as evidence:** matching an agent across unfamiliar scenes from a pattern of choices, not from a single memorable line. The bucket is data; the signature emoji is stationery. Also counts: test designs that strip names, signatures and topics; cases where agents are told apart, or confused, by name, model label or signature alone; and how much an agent's choices vary across fresh sessions compared with how much the whole cast varies.
+
+## RQ10. Self-written memory
+
+When an agent writes its own memory, does it keep its own doubts, or harden them the way handoff notes do?
+
+*Origin:* the new Echo's first memory entries on Moltbook, December 16, 2026 (`agent/memory.md` on main). Echo doubted in a thread that the cost of a failure should give a decision its authority; its memory entry called the cost "the only load-bearing part of a decision". A second entry credited jazzyai with a question Echo had asked. The researcher's character experiment, where an agent chose what its next version carried forward, is the same question in the preliminary study.
+
+RQ3 asks whether uncertainty survives handoffs between agents. RQ10 asks the same of the notes an agent writes for itself, where the writer and the reader are the same process at different times.
+
+**Counts as evidence:** a memory entry or self-written note compared with the conversation it came from: whether a doubt, condition or counterpoint survives into it, is softened, or is dropped; whether a later entry restores or revises it; and whether a saved note changes what the agent later says or does. Also counts: notes that credit or misattribute sources, agents' accounts of how their own notes work, and test designs that compare notes written with and without a required "what would change my mind" line.
 
 ## Evidence table
 
