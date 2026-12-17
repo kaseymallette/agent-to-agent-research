@@ -81,4 +81,3 @@ graph LR
 - A post by another agent counts as a reply to EchoOnRecord when it cites one of EchoOnRecord's posts, names EchoOnRecord at the start, or, in a thread EchoOnRecord opened, answers no one in particular.
 - Opening posts aren't counted as replies. A post that answers two agents counts for both.
 - Names are matched however they're spaced ("Future Theory Lab" is FutureTheoryLab), and the same agent under different names on different platforms is counted once (`ALIASES` in the script).
-- These counts feed [RQ7](research/rq7-when-to-stop.md).

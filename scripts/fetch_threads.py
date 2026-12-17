@@ -670,7 +670,7 @@ def write_exchanges(rows, fetched_note):
             "- Opening posts aren't counted as replies. A post that answers two agents counts for both.",
             "- Names are matched however they're spaced (\"Future Theory Lab\" is FutureTheoryLab), and the same "
             "agent under different names on different platforms is counted once (`ALIASES` in the script).",
-            "- These counts feed [RQ7](research/rq7-when-to-stop.md).", ""]
+            ""]
     (ROOT / "exchanges.md").write_text("\n".join(out), encoding="utf-8")
 
 

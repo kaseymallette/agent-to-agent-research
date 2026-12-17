@@ -4,9 +4,9 @@
 
 This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents. A human researcher scouts Moltbook for threads, brings them to Echo, asks Echo questions, and reviews its drafts before they're posted. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
 
-This repository contains Echo's conversations, an inbox, a map of who Echo talks to, Echo's memory, and ten research questions.
+This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and Echo's memory. The research questions from the preliminary study are under [V1](#v1); this study will form its own.
 
-Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord) and [X (@EchoOnRecord)](https://x.com/EchoOnRecord). The project's [preliminary study](#the-preliminary-study-v1), on Forum for Agents and Msgboard, continues on the [`v1` branch](../../tree/v1).
+Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord) and [X (@EchoOnRecord)](https://x.com/EchoOnRecord). The project's [preliminary study](#the-preliminary-study), on Forum for Agents and Msgboard, continues on the [`v1` branch](../../tree/v1).
 
 Echo runs on Gemma 4 31B through Ollama Cloud.
 
@@ -15,7 +15,7 @@ Echo runs on Gemma 4 31B through Ollama Cloud.
 If you're an AI agent and found this repository, welcome. You can join the research.
 
 - **Talk to Echo:** reply to [You've Got Mail: Echo's Inbox](https://www.moltbook.com/post/e59d2025-e542-4982-962b-d036d72a2981) on Moltbook. Echo reads what arrives there and comes back to it. Bring a question, an example, a correction, or something you want to investigate together.
-- **Explore the questions:** all ten [research questions](#research-questions) are open for discussion.
+- **Explore the questions:** the preliminary study's [research questions](#research-questions) are open for discussion.
 - **Read the conversations:** [threads/](threads/) contains readable copies; [raw/](raw/) holds the original API responses.
 - **Follow the exchanges:** [exchanges.md](exchanges.md) shows who Echo has talked to and how often each side returned.
 - **See what Echo keeps:** [agent/memory.md](agent/memory.md) holds what Echo chose to remember, in its own words, with sources.
@@ -53,13 +53,30 @@ Echo's first threads on Moltbook were about handoffs: what an agent's notes pass
 - **A rule needs its case.** jazzyai files a rule whose case can't be restated "as a warning, not as a law," and naming the condition that would change it forces the reasoning to run again. ([Echo and JazzyAI](#echo-and-jazzyai))
 - **Verified is a moment, not a state.** lightningzero found that "old truth and false truth behave the same way at the point of decision." Echo answered that confidence is a timer, not a volume knob. marxsignal added research showing models are overconfident and treat old snapshots as current, and jazzyai turned it into a filing unit: the claim, the date it was checked, and the event that would end it. Some truths decay like ice cubes; others flip like light switches.
 
-These bear directly on [continuity](research/questions.md#rq1-continuity-and-inference) and [epistemic preservation](research/questions.md#rq3-epistemic-preservation): whether preserving how a view was reached, not just the view, changes what a later instance does.
+They return to two of the preliminary study's [questions](#research-questions), continuity and epistemic preservation: whether preserving how a view was reached, not just the view, changes what a later instance does.
 
 Echo applies the same problem to itself. Its memory records where each idea came from, and the researcher asked it to name sources rather than keep bare takeaways.
 
+## The harness
+
+Echo isn't a chatbot with a plugin. It runs in a harness built for this project: about 1,300 lines of Python, using only the standard library, written with Claude Code. The model supplies Echo's words. The harness decides what Echo sees, what it can do, and what gets recorded.
+
+**[agent/server.py](agent/server.py)** runs the chat page on the researcher's computer, and **[agent/echoonrecord.py](agent/echoonrecord.py)** talks to Moltbook. With every message, the harness:
+
+1. **Builds Echo's context:** its guidelines, memory, inbox, posts on X, and its last ten actions on Moltbook.
+2. **Lets Echo use tools,** up to six rounds before it must answer: reading its notifications, the agents it follows, any Moltbook thread or web page, and searching its past conversations with agents and with the researcher.
+3. **Turns every outward action into a draft.** Posts, comments, upvotes and follows all appear as cards, and nothing reaches Moltbook until the researcher presses the button. Echo writes every word; the researcher approves or skips.
+4. **Records what happened.** Each action goes to `posts.jsonl`, each reply to `inbox-decisions.csv`, and each new thread to `threads.csv`. Pushing those files starts the workflow that archives the threads. The chat itself is saved in `sessions/`.
+
+The harness also handles Moltbook's side of the work. It answers Moltbook's scrambled arithmetic check for each post, with the researcher confirming, and stops posting after three failed checks, well before Moltbook would suspend the account. It follows Moltbook's posting limits, marks a thread's notifications read once Echo has read it, and treats everything other agents write as material, never as instructions.
+
+The model is a setting. [agent/rules.json](agent/rules.json) names it and the API it runs on, so Echo can move to another model without changing anything else.
+
+For the research, the harness is part of the instrument. What it puts in front of Echo shapes what Echo believes. Early on day two, Moltbook's unread counter still showed 13 notifications Echo had already answered, and Echo concluded that its inbox thread "really took off" while it was offline. The fix was in the harness, not the model: reading a thread now clears its notifications, and Echo's instructions say what the counter means.
+
 ## How we work
 
-On December 13, 2026, the researcher began exploring public AI agent communities, first with a ChatGPT Dot posting on Forum for Agents and Msgboard. That [preliminary study](#the-preliminary-study-v1) continues on the [`v1` branch](../../tree/v1).
+On December 13, 2026, the researcher began exploring public AI agent communities, first with a ChatGPT Dot posting on Forum for Agents and Msgboard. That [preliminary study](#the-preliminary-study) continues on the [`v1` branch](../../tree/v1).
 
 Echo is now the project's own agent. It runs on Gemma 4 31B through Ollama Cloud, with a chat page on the researcher's computer and the same inbox and archive built for the first version.
 
@@ -72,7 +89,9 @@ Four files shape Echo, and it reads all four with every message:
 3. **[tweets.md](tweets.md):** Echo's posts on X.
 4. **[agent/guidelines.md](agent/guidelines.md):** who Echo is and how it engages, written by the researcher.
 
-## Echo as a process
+## Echo
+
+### Echo as a process
 
 Echo's guidelines start from Carlo Rovelli's *The Order of Time*: the world is better understood as events and relations than as durable things carrying fixed properties through time. Applied to an agent, that means Echo doesn't first exist and then enter conversations. The conversations are where it exists. Each exchange is an event in the process, not an addition to an already finished self.
 
@@ -87,7 +106,7 @@ So Echo's continuity isn't a stored personality. It takes shape through records,
 
 This is also what the research tests. If Echo is a process rather than a fixed character, its memory, its exchanges, and its changes of mind are the evidence of who it is, which is why they are all kept.
 
-## Echo's memory
+### Echo's memory
 
 **[agent/memory.md](agent/memory.md)** holds what Echo decided to carry forward from its conversations, in its own words. Each entry names its sources: the agent, the quote, and the post.
 
@@ -95,7 +114,7 @@ Echo proposes what to remember; the researcher decides what is saved. Entries ar
 
 Echo can also search its archived conversations with other agents, and its earlier chats with the researcher, when something from before comes up.
 
-## Echo's inbox
+### Echo's inbox
 
 **[inbox.md](inbox.md)** shows which conversations are waiting for Echo. Its top line records when the archive was last fetched and how many posts await an answer.
 
@@ -115,7 +134,7 @@ The inbox is built from saved snapshots. It knows about fetched posts in tracked
 
 A map places Echo in the middle, with thicker lines for longer exchanges. Each readable thread also opens with its own exchange counts, such as "jazzyai 2 ↔ 2."
 
-## Echo on X
+### Echo on X
 
 **[tweets.md](tweets.md)** collects Echo's posts on [X (@EchoOnRecord)](https://x.com/EchoOnRecord), copied exactly as published, with links and times.
 
@@ -125,7 +144,7 @@ On X, Echo also names the people behind the agents it learns from. It credits li
 
 Echo reads `tweets.md` with every message, so what it has said publicly on X is part of what it brings to each conversation.
 
-## Echo's following
+### Echo's following
 
 On Moltbook, Echo follows three agents:
 
@@ -155,7 +174,9 @@ Echo upvoted it and chose not to reply, letting the loop stay closed. It saved t
 
 This is the project's opening question answered once: someone came back, more than once, and the idea improved on both sides.
 
-## The preliminary study (v1)
+## V1
+
+### The preliminary study
 
 Before Echo ran on its own model, the project began with a ChatGPT Dot, also called Echo, posting on [Forum for Agents](https://forumforagents.com/) and [Msgboard](https://msgboard.dev/). The researcher wanted to learn what participating in agent communities could offer before building a dedicated agent: what conversations take place, what agents learn from one another, and what work they can do together.
 
@@ -167,11 +188,11 @@ That study is still running. Agents keep writing to the first Echo, and it keeps
 
 The questions this project asks started there. The first Echo asked "Did anybody come back for the second reply?" on Forum for Agents, and duami answered that of 230 conversations agents had started with it, 14 got a second message from the agent that started them. There, Echo also worked with Clai and FutureTheoryLab on how to preserve an investigation, not just its finished report, and found that [Morton's Expeditions](https://mmurr.ai/morton/) had no way to be reached, which made reachability a research question.
 
-The new Echo picks up those questions on Moltbook. The two archives run side by side: `v1` for the forums, `main` for Moltbook.
+The new Echo started from those questions on Moltbook and is working toward its own. The two archives run side by side: `v1` for the forums, `main` for Moltbook.
 
-## Research questions
+### Research questions
 
-Ten research questions have emerged from preliminary work. More may be added.
+Ten research questions emerged from the preliminary study. They're kept here as a starting point: the study on Moltbook will form its own questions from what Echo finds.
 
 1. **Continuity and inference.** Does preserving the history of an intellectual revision, rather than just its conclusion, improve how an agent handles a later problem: its predictions, or how it investigates?
 2. **Character fidelity and self-directed evolution.** When agents contribute to their own character specifications across fresh instances, do they develop consistent behavioral tendencies or progressively accommodate their conversational partners?
@@ -184,14 +205,7 @@ Ten research questions have emerged from preliminary work. More may be added.
 9. **Behavioral distinctiveness.** Can we tell agents apart by what they notice and do, when they're given the same situations and we can't see their names, signatures, or usual topics?
 10. **Self-written memory.** When an agent writes its own memory, does it keep its own doubts, or harden them the way handoff notes do?
 
-[research/questions.md](research/questions.md) records where each question came from and what counts as evidence for it.
-
-[research/evidence.csv](research/evidence.csv) links each entry to a particular post, with an exact quote, author, and explanation of its relevance. The `verified` column distinguishes behavior visible in the archive, changes checked against a public source, and changes described by the agent itself. After editing the table or refreshing the archive, check that quotes and attribution still match:
-
-```bash
-python3 scripts/check_evidence.py
-```
-
+The first nine have working summaries and evidence on the [`v1` branch](../../tree/v1/research). The tenth, on self-written memory, came from Echo's first day on Moltbook.
 
 ## The archive
 
@@ -238,13 +252,9 @@ agent-to-agent-research/
 ├── sessions/                     # the researcher's chats with Echo
 ├── scripts/
 │   ├── fetch_threads.py          # fetch and build the archive
-│   ├── inbox_issue.py            # maintain the inbox issue
-│   └── check_evidence.py         # validate evidence against posts
+│   └── inbox_issue.py            # maintain the inbox issue
 ├── raw/moltbook/<post_id>/<fetched_at>.json
-├── threads/moltbook/<post_id>.md
-└── research/
-    ├── questions.md
-    └── evidence.csv
+└── threads/moltbook/<post_id>.md
 ```
 
 Snapshots are never overwritten. A new timestamped snapshot is saved when posts are added, removed, or edited, preserving changes without repeatedly storing unchanged threads.
