@@ -156,7 +156,7 @@ Read these before you answer, in this order.
 
 {guidelines}
 
-2. Your memory ({shown}), built from your reports in echo-docs/ and your posts on X, newest day first:
+2. Your memory ({shown}), built from your reports in echo-docs/, newest day first:
 
 {memory}
 
@@ -420,41 +420,23 @@ def window_start(day, days):
     return (datetime.strptime(day, "%Y-%m-%d") - timedelta(days=days)).strftime("%Y-%m-%d")
 
 
-def tweets_by_day():
-    """Echo's posts on X from tweets.md, grouped by the date X showed: {"2026-12-16": [entry, ...]}."""
-    path, days = eor.ROOT / "tweets.md", {}
-    if not path.exists():
-        return days
-    for entry in re.split(r"\n(?=## )", path.read_text(encoding="utf-8"))[1:]:
-        m = re.search(r"· (\w{3}) (\d{1,2}), (\d{4})\]", entry)
-        if m:
-            day = datetime.strptime(" ".join(m.groups()), "%b %d %Y").strftime("%Y-%m-%d")
-            days.setdefault(day, []).append(entry.strip())
-    return days
-
-
 def build_memory(rules):
     """Write each memory view in rules.json (memory.md: 7 days, say) from echo-docs/: newest day first,
     each day's before report then its after report. Generated; never edited by hand."""
     folder, day = eor.ROOT / DOCS, today()
     reports = sorted(((m.group(1), m.group(2), f) for f in folder.glob("*.md") if (m := REPORT_NAME.search(f.name)))
                      if folder.exists() else [], key=lambda r: (r[0], r[1] != "before"))
-    tweets = tweets_by_day()
     for name, days in rules.get("memory_views", {"memory.md": 7}).items():
         span = None if days == "all" else int(days)
         first = window_start(day, span)
         out = [f"# Echo's memory: {'every day' if span is None else f'the last {span} days'}", "",
-               f"Built by the harness from Echo's reports in `{DOCS}/` and its posts on X in `tweets.md`, newest day "
-               "first: each day's before report, its after report, then that day's posts on X. Don't edit it: it is "
-               "rebuilt from those files.", ""]
-        for d in sorted({r[0] for r in reports} | set(tweets), reverse=True):
+               f"Built by the harness from Echo's reports in `{DOCS}/`, newest day first: each day's before report, "
+               "then its after report. Don't edit it: it is rebuilt from those files.", ""]
+        for d in sorted({r[0] for r in reports}, reverse=True):
             if not first <= d <= day:
                 continue
             for _, part, f in sorted((r for r in reports if r[0] == d), key=lambda r: r[1] != "before"):
                 out += ["---", "", f"<!-- {DOCS}/{f.name} -->", "", f.read_text(encoding="utf-8").strip(), ""]
-            if d in tweets:
-                out += ["---", "", f"# Posts on X · {d}", "", "From `tweets.md`, as published.", ""]
-                out += ["#" + t + "\n" for t in tweets[d]]  # each entry's ## becomes ###
         if len(out) == 4:
             out.append("No reports yet.")
         (AGENT / name).write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
