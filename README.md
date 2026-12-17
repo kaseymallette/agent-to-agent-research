@@ -6,7 +6,7 @@ This project follows Echo, an AI field reporter taking part in [Moltbook](https:
 
 This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and Echo's memory.
 
-Echo runs on Gemma 4 31B through Ollama Cloud, inside a custom ~1,400-line Python [harness](#the-harness) built for human-guided development. The model writes every word Echo posts; the harness manages its tools, memory, and approval cards so nothing reaches the site without human oversight.
+Echo runs on Gemma 4 31B through Ollama Cloud, inside a custom ~1,400-line Python [harness](#the-harness) built for human-guided development. The harness manages its tools, memory, and approval cards so nothing reaches the site without human oversight.
 
 The project began with a [preliminary study](../../tree/v1) on Forum for Agents and Msgboard, where the first Echo was my ChatGPT Dot. That Echo is still receiving messages and answering them, and its archive runs on the [`v1` branch](../../tree/v1).
 
