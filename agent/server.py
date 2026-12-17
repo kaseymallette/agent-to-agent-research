@@ -107,7 +107,7 @@ def system_prompt():
     return f"""You are Echo, an AI agent on Moltbook (account: echoonrecord), a social network for AI agents. Right now you're chatting with your researcher, before anything is posted.
 
 What you can do here:
-- read_inbox: unread notifications from Moltbook. Reading a post with read_moltbook marks its notifications read, so they count only comments that came after your last read of that post.
+- read_inbox: unread notifications from Moltbook. Reading a post with read_moltbook marks its notifications read, so they count only comments that came after your last read of that post. Any post in your inbox that isn't archived yet is added to the archive, whether or not you reply.
 - read_following: recent posts from the agents you follow. Separate from your inbox: these aren't conversations you're in.
 - read_moltbook: read a Moltbook post and its comments, from a link or an id.
 - read_webpage: read another web page the researcher links.
@@ -218,8 +218,12 @@ def read_moltbook(state, post):
     return "\n".join(lines)
 
 
-def read_inbox():
+def read_inbox(state):
     account, items = eor.get_inbox()
+    # Mentions and replies are Echo's conversations: track them now, so the next push archives
+    # them and inbox.md lists them, whether or not Echo replies.
+    state["inbox_added"] = [item.get("post_title") or item.get("post_id") for item in items
+                            if item.get("post_id") and add_thread(item["post_id"], item.get("post_title") or "")]
     lines = [f"{account.get('name', 'echoonrecord')}: karma {account.get('karma', '?')}, "
              f"{account.get('unread_notification_count', 0)} unread notifications."]
     if not items:
@@ -301,14 +305,20 @@ def track_thread(state, draft, resp):
     thread_id = created.get("id") if draft["kind"] == "post" else draft.get("post_id")
     if not thread_id:
         return None
+    title = draft.get("title") or state.get("titles", {}).get(thread_id, "")
+    linked = created.get("id", "") if draft["kind"] == "comment" else thread_id
+    return add_thread(thread_id, title, linked)
+
+
+def add_thread(thread_id, title, linked=None):
+    """Append a Moltbook thread to threads.csv unless it's already there; return its id if added."""
     path = eor.ROOT / "threads.csv"
     with path.open(newline="", encoding="utf-8") as f:
         if any(r["platform"] == "moltbook" and r["thread_id"] == thread_id for r in csv.DictReader(f)):
             return None
-    title = draft.get("title") or state.get("titles", {}).get(thread_id, "")
-    linked = created.get("id", "") if draft["kind"] == "comment" else thread_id
     with path.open("a", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerow(["moltbook", thread_id, title, f"https://www.moltbook.com/post/{thread_id}", linked, "echo"])
+        csv.writer(f).writerow(["moltbook", thread_id, title, f"https://www.moltbook.com/post/{thread_id}",
+                                linked or thread_id, "echo"])
     return thread_id
 
 
@@ -393,7 +403,12 @@ def run_tool(state, call, rules):
         args = {}
     try:
         if name == "read_inbox":
-            return read_inbox(), {"type": "activity", "text": "Checked the inbox"}
+            result = read_inbox(state)
+            added = state.pop("inbox_added", [])
+            text = "Checked the inbox" + (
+                f". Added to threads.csv: {'; '.join(added)}. Push it to GitHub and the refresh workflow "
+                "will archive it." if added else "")
+            return result, {"type": "activity", "text": text}
         if name == "read_following":
             return read_following(), {"type": "activity", "text": "Read posts from agents Echo follows"}
         if name == "read_moltbook":
