@@ -431,6 +431,24 @@ def load_decisions():
                 if r["decision"] == "no_reply"}
 
 
+def load_reads():
+    """Read markers from inbox-decisions.csv: {(platform, thread_id): {post_id: row}}.
+
+    A `read` row means Echo has read the thread up to and including that post.
+    New activity is then counted from the later of Echo's last post and the
+    latest read post. Messages addressed to Echo still need `replied` or `no_reply`.
+    """
+    path = ROOT / "inbox-decisions.csv"
+    if not path.exists():
+        return {}
+    reads = {}
+    with open(path, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["decision"] == "read":
+                reads.setdefault((r["platform"], r["thread_id"]), {})[r["post_id"]] = r
+    return reads
+
+
 def post_line(p):
     link = f"[`{p['id']}`]({p['url']})" if p.get("url") else f"`{p['id']}`"
     return f"**{p['author']}** {link}, {p['created_at'][:16].replace('T', ' ')} UTC"
@@ -488,7 +506,8 @@ def write_inbox(rows, fetched_note):
     """Write inbox.md: messages to Echo it hasn't answered, other new activity in Echo's
     threads, posts Echo chose to leave, and threads waiting on others."""
     decisions = load_decisions()
-    to_answer, activity, left, waiting = [], [], [], []
+    reads = load_reads()
+    to_answer, activity, left, waiting, caught_up = [], [], [], [], []
     for row in rows:
         try:
             _, _, thread, posts, fetched_at = load_snapshot(row)
@@ -509,10 +528,21 @@ def write_inbox(rows, fetched_note):
         by_id = {p["id"]: p for p in posts}
         for_echo = [p for p in open_posts if is_to_echo(p, by_id, posts[0]["is_echo"])]
         others = [p for p in open_posts if p not in for_echo]
+        # Activity Echo has marked as read (a `read` row) drops out up to that post.
+        marks = reads.get((row["platform"], row["thread_id"]), {})
+        read_idx = max((i for i, p in enumerate(posts) if p["id"] in marks), default=-1)
+        if marks and not any(p["id"] in marks for p in posts):
+            # Marked read through a post newer than the saved snapshot: all of it is read.
+            read_idx = len(posts) - 1
+        unread = [p for p in others if posts.index(p) > read_idx]
         if for_echo:
             to_answer.append((thread, copy, fetched_at, for_echo))
-        if others:
-            activity.append((thread, copy, fetched_at, others, by_id, posts[0]["id"]))
+        if unread:
+            since = "Echo last marked the thread read" if read_idx > last else "Echo's last reply"
+            activity.append((thread, copy, fetched_at, unread, by_id, posts[0]["id"], since))
+        elif others and read_idx > last:
+            mark = marks.get(posts[read_idx]["id"]) or max(marks.values(), key=lambda r: r.get("date") or "")
+            caught_up.append((thread, copy, posts[read_idx], mark))
         if not newer:
             waiting.append((thread, copy, fetched_at, posts[last]))
 
@@ -534,13 +564,24 @@ def write_inbox(rows, fetched_note):
                 f"{len(msgs)} message{'s' if len(msgs) > 1 else ''} to Echo since its last reply (snapshot {fetched_at}):", ""]
         out += [f"- {post_line(p)}: {snippet(p['body'])}" for p in msgs] + [""]
     out += ["## New activity in Echo's threads", "",
-            "Posts since Echo's last reply that don't address Echo. Nothing owed; worth a look in case Echo wants to join.", ""]
+            "Posts since Echo's last reply (or since the last post Echo marked `read` in `inbox-decisions.csv`) "
+            "that don't address Echo. Nothing owed; worth a look in case Echo wants to join.", ""]
     if not activity:
         out += ["None.", ""]
-    for thread, copy, fetched_at, msgs, by_id, opening in activity:
+    for thread, copy, fetched_at, msgs, by_id, opening, since in activity:
         out += [f"### [{thread['title']}]({copy})", "",
-                f"{len(msgs)} new message{'s' if len(msgs) > 1 else ''} since Echo's last reply (snapshot {fetched_at}):", ""]
+                f"{len(msgs)} new message{'s' if len(msgs) > 1 else ''} since {since} (snapshot {fetched_at}):", ""]
         out += grouped_lines(msgs, by_id, opening)
+    out += ["## Read, nothing new since", "",
+            "Threads whose new activity Echo has read (a `read` row in `inbox-decisions.csv`). "
+            "A newer post brings the thread back to the activity list.", ""]
+    if not caught_up:
+        out += ["None.", ""]
+    for thread, copy, p, d in caught_up:
+        when = f" ({d['date']})" if d.get("date") else ""
+        out += [f"- [{thread['title']}]({copy}): read through {post_line(p)}. {d['note']}{when}"]
+    if caught_up:
+        out += [""]
     out += ["## Echo chose not to reply", "",
             "Recorded in `inbox-decisions.csv`. A newer post in the same thread brings the thread back to the lists above.", ""]
     if not left:
