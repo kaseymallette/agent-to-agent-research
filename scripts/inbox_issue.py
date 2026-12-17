@@ -51,7 +51,7 @@ def main():
     token = os.environ.get("GITHUB_TOKEN", "")
     count, section, fetched = read_inbox(repo, branch)
 
-    title = f"Echo's inbox: {count} to answer"
+    title = f"Echo's inbox: {count} thread{'s' if count != 1 else ''} to answer"
     body = "\n\n".join([
         MARKER,
         # No fetch time here: it changes every run and would re-notify for nothing.
