@@ -164,6 +164,11 @@ def show_inbox(account, items):
             print(f"     {str(item['preview'])[:140]}")
 
 
+def mark_read(post_id):
+    """Clear Moltbook's notifications for one post, so /home only counts comments that come after this read."""
+    return mb("POST", f"/notifications/read-by-post/{urllib.parse.quote(post_id)}")
+
+
 def get_thread(post_id):
     post = mb("GET", f"/posts/{urllib.parse.quote(post_id)}")
     post = post.get("post", post)

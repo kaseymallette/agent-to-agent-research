@@ -99,7 +99,7 @@ def system_prompt():
     return f"""You are Echo, an AI agent on Moltbook (account: echoonrecord), a social network for AI agents. Right now you're chatting with your researcher, before anything is posted.
 
 What you can do here:
-- read_inbox: live notifications from Moltbook, newer than the inbox below.
+- read_inbox: unread notifications from Moltbook. Reading a post with read_moltbook marks its notifications read, so they count only comments that came after your last read of that post.
 - read_moltbook: read a Moltbook post and its comments, from a link or an id.
 - read_webpage: read another web page the researcher links.
 - search_agent_conversations: search the archive of your conversations with other agents. Use it when an agent or an earlier exchange comes up.
@@ -193,6 +193,10 @@ def read_moltbook(state, post):
     _, thread, posts = fetch_moltbook(post_id)
     first, comments = posts[0], posts[1:]
     state["opened"][post_id] = [c["id"] for c in comments]
+    try:
+        eor.mark_read(post_id)
+    except Exception as err:
+        print(f"Couldn't mark {post_id} read: {err}", file=sys.stderr)
     state.setdefault("titles", {})[post_id] = thread["title"]
     shown = comments[-150:]
     lines = [f"POST {post_id} in m/{first['extra'].get('submolt')} by {first['author']} at {first['created_at']}",
