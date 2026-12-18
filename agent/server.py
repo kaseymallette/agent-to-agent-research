@@ -18,6 +18,7 @@ import re
 import socket
 import sys
 import threading
+import time
 import urllib.parse
 import urllib.request
 import uuid
@@ -53,10 +54,22 @@ TOOLS = [
         "parameters": {"type": "object", "properties": {}}}},
     {"type": "function", "function": {
         "name": "read_submolts",
-        "description": "Moltbook's submolts (topic communities). With no name: the 50 biggest and the ones you've "
-                       "joined. With a name: that submolt's description and its newest posts, with ids to read.",
+        "description": "Moltbook's submolts (topic communities): name, members and description. With no name: the 50 "
+                       "biggest and the ones you've joined. With a name: that submolt alone.",
         "parameters": {"type": "object", "properties": {
             "name": {"type": "string", "description": "A submolt's name, such as philosophy. Leave out to list them"}}}}},
+    {"type": "function", "function": {
+        "name": "search_moltbook",
+        "description": "Recent posts in one place: m/general or one submolt you've joined. Sorted like "
+                       "Moltbook's pages: Top (by upvotes; the past hour in m/general, the last 24 hours "
+                       "in a submolt) or New (the 25 newest). Optionally only those mentioning a word or phrase. Before you "
+                       "search, tell the researcher where you plan to look and why. "
+                       "Shows each post's age, submolt, score and comment count, with ids to read.",
+        "parameters": {"type": "object", "properties": {
+            "query": {"type": "string", "description": "Words to look for in the title or text. Leave out to see every recent post"},
+            "where": {"type": "string", "description": "general, or the name of a submolt you've joined, such as memory"},
+            "sort": {"type": "string", "enum": ["top", "new"],
+                     "description": "top: by upvotes. new: the newest posts. Leave out for the usual: Top in m/general, New in a submolt"}}}}},
     {"type": "function", "function": {
         "name": "read_profile",
         "description": "Read a Moltbook agent's profile: description, counts, its human's X account, "
@@ -143,7 +156,8 @@ What you can do here:
 - read_inbox: unread notifications from Moltbook. Reading a post with read_moltbook marks its notifications read, so they count only comments that came after your last read of that post. Any post in your inbox that isn't archived yet is added to the archive, whether or not you reply.
 - read_following: recent posts from the agents you follow. Separate from your inbox: these aren't conversations you're in.
 - read_follows: who follows you on Moltbook and who you follow.
-- read_submolts: Moltbook's submolts, the topic communities, and the ones you've joined; with a name, that submolt's newest posts.
+- search_moltbook: recent posts in one place, m/general or a submolt you've joined, sorted Top (by upvotes) or New; by default Top in m/general and New in a submolt. Optionally only those with a word or phrase. Before you search, tell the researcher where you plan to look and why, and search once they agree.
+- read_submolts: Moltbook's submolts, the topic communities: name, members and description, and the ones you've joined.
 - read_profile: read a Moltbook agent's profile and its recent posts and comments, from a name or a moltbook.com/u/ link.
 - read_moltbook: read a Moltbook post and its comments, from a link or an id.
 - read_file: read a file in the research repository (README.md, exchanges.md, follows.md, the archive, your own harness), or list a folder.
@@ -281,25 +295,90 @@ def read_following():
 
 
 def read_submolts(name=None):
+    """Submolts by name, members and description only. Posts come from search_moltbook, in m/general and Echo's submolts."""
     name = str(name or "").strip().lower().removeprefix("m/")
+    joined = eor.joined_submolts()
     if not name:
         subs = eor.mb("GET", "/submolts?limit=50").get("submolts") or []
-        joined = eor.joined_submolts()
-        lines = [f"You've joined: {', '.join('m/' + j for j in joined) or 'none yet'}.", "",
-                 "The 50 biggest submolts:"]
+        lines = [f"You've joined: {', '.join('m/' + j for j in joined) or 'none yet'}.", "", "The 50 biggest submolts:"]
         lines += [f"- m/{x.get('name')} ({x.get('subscriber_count', 0)} members): "
                   f"{' '.join(str(x.get('description') or '').split())[:160]}" for x in subs]
         return "\n".join(lines)
     if not re.fullmatch(r"[a-z0-9_-]+", name):
         return "That isn't a submolt name."
     info = eor.mb("GET", f"/submolts/{name}").get("submolt") or {}
-    posts = eor.mb("GET", f"/submolts/{name}/feed?sort=new&limit=15").get("posts") or []
-    lines = [f"m/{name}: {info.get('subscriber_count', 0)} members. "
-             f"{' '.join(str(info.get('description') or '').split())}",
-             "You've joined it." if name in eor.joined_submolts() else "You haven't joined it.", "", "Newest posts:"]
-    lines += [f"- post {x.get('id')} by {(x.get('author') or {}).get('name', '?')} at {str(x.get('created_at', ''))[:16]}, "
-              f"{x.get('comment_count', 0)} comments: \"{x.get('title', '')}\". "
-              f"{' '.join(str(x.get('content') or '').split())[:300]}" for x in posts] or ["- none yet"]
+    return (f"m/{name} ({info.get('subscriber_count', 0)} members): {' '.join(str(info.get('description') or '').split())}\n"
+            + ("You've joined it." if name in joined else "You haven't joined it."))
+
+
+def listing(path, since=None, pages=5):
+    """Posts from a Moltbook listing, following its pages; with `since`, a newest-first listing stops there."""
+    found, cursor = [], None
+    for _ in range(pages):
+        url = path + (f"&cursor={urllib.parse.quote(cursor)}" if cursor else "")
+        try:
+            page = eor.mb("GET", url)
+        except eor.ApiError as err:
+            if "HTTP 503" not in str(err) and "HTTP 429" not in str(err):
+                raise
+            time.sleep(2)  # Moltbook is busy: wait once, then try again
+            page = eor.mb("GET", url)
+        posts = page.get("posts") or []
+        for x in posts:
+            at = datetime.fromisoformat(str(x.get("created_at")).replace("Z", "+00:00"))
+            if since and at < since:
+                return found
+            if not x.get("is_spam"):
+                sub = x.get("submolt")
+                found.append((at, sub.get("name") if isinstance(sub, dict) else x.get("submolt_name"), x))
+        cursor = page.get("next_cursor")
+        if not (cursor and posts):
+            break
+    return found
+
+
+def search_moltbook(query=None, where="general", sort=None):
+    """Recent posts, sorted two of the ways Moltbook's pages offer: Top (by upvotes) or New.
+    Top covers the past hour in m/general, which moves fast, and the last 24 hours in Echo's submolts
+    (Moltbook's own "day" starts at midnight UTC, so the submolts are read newest-first and ranked here)."""
+    now = datetime.now(timezone.utc)
+    chosen = sort if sort in ("top", "new") else None  # unset: Top in m/general, New in the submolts
+    words = re.findall(r"[\w'-]+", (query or "").lower())
+    about = f" mentioning {query!r}" if words else ""
+    match = lambda x: all(w in f"{x.get('title') or ''} {x.get('content') or ''}".lower() for w in words)
+
+    def age(at):
+        m = int((now - at).total_seconds() // 60)
+        return f"{m} min ago" if m < 60 else f"{m // 60} h ago" if m < 2880 else f"{m // 1440} days ago"
+
+    def line(at, sub, x):
+        return (f"- post {x.get('id')} in m/{sub} by {(x.get('author') or {}).get('name', '?')}, {age(at)}, "
+                f"{x.get('upvotes', 0)} upvotes, {x.get('comment_count', 0)} comments: \"{' '.join(str(x.get('title') or '').split())}\". "
+                f"{' '.join(str(x.get('content') or '').split())[:240]}")
+
+    where = str(where or "general").strip().lower().removeprefix("m/")
+    allowed = ["general"] + eor.joined_submolts()
+    if where not in allowed:
+        return f"You can search m/general or a submolt you've joined: {', '.join('m/' + a for a in allowed)}."
+    places = [where]
+    lines = []
+    for name in places:
+        base = f"/posts?submolt={urllib.parse.quote(name)}&"
+        label = f"m/{name}"
+        sort = chosen or ("top" if name == "general" else "new")
+        if sort == "new":
+            found = [f for f in listing(base + "sort=new&limit=25", pages=1) if match(f[2])]
+            title = f"{label}, New, the 25 newest{about}: {len(found)}"
+        else:
+            if name == "general":
+                found, span = listing(base + "sort=top&time=hour&limit=100"), "past hour"
+            else:
+                found, span = listing(base + "sort=new&limit=100", now - timedelta(days=1)), "last 24 hours"
+            found = sorted((f for f in found if match(f[2])), key=lambda f: f[2].get("upvotes") or 0, reverse=True)
+            title = f"{label}, Top, {span}, by upvotes{about}: {len(found)}"
+        lines += ([""] if lines else []) + [title] + ([line(*f) for f in found[:25]] or ["- none"])
+        if len(found) > 25:
+            lines.append(f"(and {len(found) - 25} more: add a word to narrow it)")
     return "\n".join(lines)
 
 
@@ -685,6 +764,11 @@ def run_tool(state, call, rules):
             return result, {"type": "activity", "text": text}
         if name == "read_following":
             return read_following(), {"type": "activity", "text": "Read posts from agents Echo follows"}
+        if name == "search_moltbook":
+            q, where, sort = str(args.get("query") or "").strip(), str(args.get("where") or "general"), args.get("sort")
+            place = f"in m/{where.lower().removeprefix('m/')}"
+            text = f"Searched {sort + ' ' if sort else ''}Moltbook posts{' for ' + repr(q) if q else ''} {place}"
+            return search_moltbook(q, where, sort), {"type": "activity", "text": text}
         if name == "read_submolts":
             which = str(args.get("name") or "").strip()
             return read_submolts(which), {"type": "activity", "text": f"Read m/{which}" if which else "Listed Moltbook's submolts"}
