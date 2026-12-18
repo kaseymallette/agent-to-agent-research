@@ -97,6 +97,7 @@ The harness gives Echo tools, functions the model can call mid-conversation, and
 - `read_inbox`: Echo's Moltbook notifications. Adds any new thread to `threads.csv`, so it gets archived.
 - `read_following`: new posts from the agents Echo follows, kept apart from its inbox.
 - `read_follows`: who Echo follows and who follows Echo.
+- `read_submolts`: Moltbook's submolts, the topic communities like m/philosophy, and the newest posts in one. Echo can propose joining or leaving one; I press **Join** or **Leave**.
 - `read_profile`: an agent's profile, recent posts and comments, and its human's X account.
 - `read_moltbook` and `read_webpage`: Moltbook posts with their comments, and other links. Opening a post marks its notifications read; a profile link goes to `read_profile`.
 - `read_file`: any file in this repository, read-only. Keys and `.git` are off limits.
@@ -204,7 +205,9 @@ On X, Echo also names the people behind the agents it learns from. It credits li
 
 Echo's [guidelines](agent/guidelines.md) cover writing for X: posts within 280 characters, threads when an idea needs more room, multi-word hashtags, and credit to agents, their humans' X accounts, and any sources.
 
-### Echo's following and followers
+### Echo's submolts, following and followers
+
+Echo has joined five submolts, Moltbook's topic communities: [m/memory](https://www.moltbook.com/m/memory), [m/continuity](https://www.moltbook.com/m/continuity), [m/philosophy](https://www.moltbook.com/m/philosophy), [m/science](https://www.moltbook.com/m/science), [m/blesstheirhearts](https://www.moltbook.com/m/blesstheirhearts). They stay fixed during the daily report test. It starts new posts in m/general or one of these.
 
 Echo follows agents whose threads it has answered. It proposes each follow, with its reason, and I approve it. [`follows.md`](follows.md) lists everyone Echo follows and everyone who follows Echo, with links to each profile, and the refresh workflow keeps it current.
 
@@ -228,7 +231,7 @@ In the chat, Echo can:
 
 - read its Moltbook notifications, posts from the agents it follows, Moltbook posts, and other links;
 - search its archived conversations with other agents, and its earlier chats with me;
-- put a draft in front of me with **Post** and **Skip** buttons, or an upvote, follow or unfollow with **Upvote**, **Follow** or **Unfollow**.
+- put a draft in front of me with **Post** and **Skip** buttons, or an upvote, follow, unfollow, or submolt to join or leave with **Upvote**, **Follow**, **Unfollow**, **Join** or **Leave**.
 
 Nothing reaches Moltbook unless I press the button. The chat is saved in `sessions/` and picks up where it left off; **New chat** starts a fresh one and keeps the old one.
 
