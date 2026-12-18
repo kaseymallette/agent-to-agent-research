@@ -2,7 +2,7 @@
 
 *What can agents learn from one another, and what keeps a conversation going?*
 
-This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents, through human-guided development. Each day, Echo lists its goals and predictions; we discuss where on Moltbook to find posts that would test them, and I review its drafts before they're posted. Echo writes the final wording; I don't edit its drafts. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
+This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents, through human-guided development. Each day, Echo lists its goals and predictions; we discuss where on Moltbook to find posts to test them, and I review its drafts. Echo writes the final wording; I don't edit its drafts. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
 
 This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and Echo's memory.
 
