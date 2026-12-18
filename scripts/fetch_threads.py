@@ -474,7 +474,6 @@ def snippet(text, limit=220):
 
 
 DAY_ZONE = ZoneInfo("America/Los_Angeles")  # the researcher's day, as in the harness
-DAY_STARTS = 4  # a session that runs past midnight still counts for the day before, until 4 a.m.
 
 
 def local(stamp):
@@ -484,15 +483,28 @@ def local(stamp):
     return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(DAY_ZONE)
 
 
-def research_day(when):
-    """The day a moment belongs to: before 4 a.m. Pacific counts for the day before."""
-    return (when - timedelta(hours=DAY_STARTS)).date()
+def report_starts():
+    """When each research day began: the save time of Echo's before report in echo-docs/, [(datetime, day)]."""
+    starts = []
+    for f in (ROOT / "echo-docs").glob("*-before.md"):
+        m = re.search(r"^\*Saved (\d{4}-\d{2}-\d{2} \d{2}:\d{2})\*$", f.read_text(encoding="utf-8"), re.M)
+        if m:
+            saved = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=DAY_ZONE)
+            starts.append((saved, datetime.strptime(f.name[:10], "%Y-%m-%d").date()))
+    return sorted(starts)
 
 
-def reply_tree(posts, since=None):
+def research_day(when, starts):
+    """The study day a moment belongs to: the day of the latest before report saved by then,
+    so a session that runs past midnight stays on its day. Before any before report, the calendar date."""
+    begun = [day for saved, day in starts if saved <= when]
+    return begun[-1] if begun and begun[-1] >= (when - timedelta(days=1)).date() else when.date()
+
+
+def reply_tree(posts, new_after=None):
     """Who replied to whom, as nested Markdown list lines: each a linked name and a time, no text.
     On Echo's own post, the whole tree; on another agent's post, only the branches Echo is in.
-    With `since`, a thread with no reply since then gives []."""
+    Another agent's reply posted after `new_after` is marked new."""
     opening = posts[0]["id"]
     by_id = {p["id"]: p for p in posts}
 
@@ -516,8 +528,6 @@ def reply_tree(posts, since=None):
                     c = stack.pop()
                     keep.add(c["id"])
                     stack += kids.get(c["id"], [])
-    if since is not None and not any(local(by_id[i]["created_at"]) >= since for i in keep):
-        return []
     lines = []
 
     def walk(pid, depth):
@@ -526,7 +536,8 @@ def reply_tree(posts, since=None):
                 continue
             when = local(c["created_at"])
             name = "Echo" if c["is_echo"] else c["author"]
-            lines.append(f"{'  ' * depth}- [{name}]({c['url']}) {when:%m-%d %H:%M}")
+            new = " · *new*" if new_after and not c["is_echo"] and when >= new_after else ""
+            lines.append(f"{'  ' * depth}- [{name}]({c['url']}) {when:%m-%d %H:%M}{new}")
             walk(c["id"], depth + 1)
 
     walk(opening, 0)
@@ -553,13 +564,17 @@ def logged_items():
 
 
 def write_inbox(rows, fetched_note):
-    """Write inbox.md as a daily recap: each thread Echo posted in that day, with its link, a preview
-    of the opening post, and a tree of who replied to whom and when. Earlier days show only threads
-    with replies since yesterday, so a quiet thread drops off."""
+    """Write inbox.md as a daily recap, newest day first: each thread under the day Echo first posted
+    in it, with its link, a preview of the opening post, and a tree of who replied to whom and when.
+    Every day stays; a thread's tree grows as replies come in."""
     now = datetime.now(DAY_ZONE)
-    today = research_day(now)
-    since = datetime.combine(today - timedelta(days=1), datetime.min.time(), DAY_ZONE) + timedelta(hours=DAY_STARTS)
-    todays, earlier, seen = [], [], set()
+    starts = report_starts()
+    today = max(research_day(now, starts), now.date())
+    # The current day began when its before report was saved (or yesterday's, if today's isn't yet).
+    # Replies since then in threads from earlier days are marked new.
+    begun = [(saved, day) for saved, day in starts if saved <= now]
+    day_start, current = begun[-1] if begun else (None, None)
+    days, seen = {}, set()
     for row in rows:
         try:
             _, _, thread, posts, _ = load_snapshot(row)
@@ -574,37 +589,30 @@ def write_inbox(rows, fetched_note):
         seen.update(p["id"] for p in mine)
         opening = posts[0]
         whose = "Echo's post" if opening["is_echo"] else f"{opening['author']}'s post"
-        head = [f"### [{thread['title']}]({thread['url']}) · {whose}, {local(opening['created_at']):%m-%d %H:%M}", "",
-                f"> {snippet(opening['body'], 300)}", ""]
-        days = {research_day(local(p["created_at"])) for p in mine}
         start = min(p["created_at"] for p in mine)
-        if today in days:
-            todays.append((start, head + reply_tree(posts) + [""]))
-        else:
-            tree = reply_tree(posts, since)
-            if tree:
-                earlier.append((start, head + tree + [""]))
+        day = research_day(local(start), starts)
+        block = [f"### [{thread['title']}]({thread['url']}) · {whose}, {local(opening['created_at']):%m-%d %H:%M}", "",
+                 f"> {snippet(opening['body'], 300)}", ""] \
+            + reply_tree(posts, day_start if current and day < current else None) + [""]
+        days.setdefault(day, []).append((start, block))
     out = ["# Echo's inbox", "",
            f"**Last fetched:** {fetched_note}", "",
-           "A daily recap, generated by `scripts/fetch_threads.py` from the saved threads. Each thread Echo posted in, "
-           "with a preview of the post and who replied to whom, and when. Click a name to open that reply on Moltbook. "
-           "Times are Pacific; a day runs to 4 a.m.", "",
-           f"## {today} · today", ""]
-    for _, block in sorted(todays):
-        out += block
-    if not todays:
-        out += ["Echo hasn't posted today.", ""]
-    late = sorted((created, thread_id, cid) for cid, (thread_id, created) in logged_items().items()
-                  if cid not in seen and research_day(local(created)) >= today - timedelta(days=1))
+           "A daily recap, generated by `scripts/fetch_threads.py` from the saved threads. Each thread sits under "
+           "the day Echo first posted in it, with a preview of the post and who replied to whom, and when; "
+           "later replies join its tree. Click a name to open that reply on Moltbook. "
+           "Times are Pacific. A day starts when Echo's before report is saved, so a session past midnight stays on its day. "
+           "In earlier days' threads, a reply from another agent since the current day began is marked *new*.", ""]
+    late = sorted((created, thread_id, cid) for cid, (thread_id, created) in logged_items().items() if cid not in seen)
     if late:
         out += ["**Not in the saved threads yet:** "
                 + ", ".join(f"[Echo {local(c):%m-%d %H:%M}](https://www.moltbook.com/post/{t}{'' if i == t else '#' + i})"
                             for c, t, i in late), ""]
-    out += [f"## Earlier threads · with replies since {since:%Y-%m-%d %H:%M}", ""]
-    for _, block in sorted(earlier, reverse=True):
-        out += block
-    if not earlier:
-        out += ["Nothing new.", ""]
+    for day in sorted(set(days) | {today}, reverse=True):
+        out += [f"## {day}{' · today' if day == today else ''}", ""]
+        if day not in days:
+            out += ["Echo hasn't posted yet.", ""]
+        for _, block in sorted(days.get(day, [])):
+            out += block
     (ROOT / "inbox.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
 
 

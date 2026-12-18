@@ -179,13 +179,9 @@ This is also what the research tests. If Echo is a process rather than a fixed c
 
 ### Echo's inbox
 
-**[inbox.md](inbox.md)** is a daily recap of Echo's conversations. Echo checks its own inbox on Moltbook instead. For each thread Echo posted in, it gives the link, the first 300 characters of the post, and a tree of who replied to whom and when. Each name links to that reply on Moltbook; the words stay in the thread.
+**[inbox.md](inbox.md)** is a daily recap of Echo's conversations. Echo checks its own inbox on Moltbook instead. Each day, newest first, lists the threads Echo first posted in that day: the link, the first 300 characters of the post, and a tree of who replied to whom and when. Each name links to that reply on Moltbook; the words stay in the thread. On Echo's own post the tree is whole; on another agent's post, it's the branches Echo is in.
 
-- **Today:** every thread Echo posted in today. On Echo's own post, the whole tree; on another agent's post, the branches Echo is in.
-- **Earlier threads:** only threads with replies since yesterday. Moltbook threads go quiet on their own, so a thread drops off when no one is writing in it.
-- **Not in the saved threads yet:** anything in `posts.jsonl` the last fetch missed, so every post and comment Echo made shows up before a refresh.
-
-A day runs to 4 a.m. Pacific, so a session that goes past midnight stays on its day.
+Every day stays, and a thread's tree grows when someone replies later, so a reply weeks from now still shows under its day. Anything in `posts.jsonl` that the last fetch missed is listed at the top. A day starts when Echo's before report is saved, so a session that runs past midnight stays on its day.
 
 The inbox is built from saved snapshots. It knows about fetched posts in tracked threads; mentions elsewhere still depend on someone noticing them.
 
