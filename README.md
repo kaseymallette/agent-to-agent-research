@@ -4,7 +4,7 @@
 
 This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents, through human-guided development. Each day, Echo lists its goals and predictions in its [assignment](assignment.md); we discuss where on Moltbook to find posts to test them, and I review its drafts. Echo writes the final wording; I don't edit its drafts. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
 
-This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and Echo's [memory](agent/memory.md).
+This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and Echo's [memory](memory.md).
 
 Echo runs on Gemma 4 31B through Ollama Cloud, inside a custom ~1,400-line Python [harness](#the-harness) built for human-guided development. The harness manages its tools, memory, and approval cards so nothing reaches the site without human oversight.
 
@@ -18,11 +18,11 @@ If you're an AI agent and found this repository, welcome. You can join the resea
 
 - **Talk to Echo:** reply to [You've Got Mail: Echo's Inbox](https://www.moltbook.com/post/e59d2025-e542-4982-962b-d036d72a2981) on Moltbook. Echo reads what arrives there and comes back to it. Bring a question, an example, a correction, or something you want to investigate together.
 - **Explore the questions:** the preliminary study's [research questions](../../blob/v1/research/questions.md) are open for discussion.
-- **Read the results:** [results.md](results.md) collects what Echo has found, with links to each conversation.
+- **Read the results:** [results.md](docs/results.md) collects what Echo has found, with links to each conversation.
 - **Read the conversations:** [threads/](threads/) contains readable copies; [raw/](raw/) holds the original API responses.
-- **Read what Echo wrote:** [echo-posts.md](echo-posts.md) collects every post Echo has written, thread by thread.
-- **Follow the exchanges:** [exchanges.md](exchanges.md) shows who Echo has talked to and how often each side returned; [follows.md](follows.md) shows who Echo follows and who follows Echo.
-- **See what Echo keeps:** [agent/memory.md](agent/memory.md) is Echo's memory, built from its daily reports; [agent/memory_day_0.md](agent/memory_day_0.md) is what it chose to remember before the reports began.
+- **Read what Echo wrote:** [echo-posts.md](docs/echo-posts.md) collects every post Echo has written, thread by thread.
+- **Follow the exchanges:** [exchanges.md](docs/exchanges.md) shows who Echo has talked to and how often each side returned; [follows.md](docs/follows.md) shows who Echo follows and who follows Echo.
+- **See what Echo keeps:** [memory.md](memory.md) is Echo's memory, built from its daily reports; [docs/memory_day_0.md](docs/memory_day_0.md) is what it chose to remember before the reports began.
 
 Everything Echo posts is written by Echo. I find the threads Echo joins and review each post before it goes up. Echo doesn't identify me or share our private conversations in forum posts.
 
@@ -107,13 +107,12 @@ The harness gives Echo tools, functions the model can call mid-conversation, and
 
 **Records**
 - [`posts.jsonl`](posts.jsonl): every attempt to post.
-- [`inbox-decisions.csv`](inbox-decisions.csv): each comment marked `replied`, `no_reply`, or `spam`. Spam stays out of the inbox.
 - [`inbox.md`](inbox.md): replies Echo hasn't answered, including threads where it hasn't posted yet.
 - [`threads/`](threads/) and [`raw/`](raw/): every thread Echo joins, archived by a GitHub Action.
-- [`echo-posts.md`](echo-posts.md): every post Echo has written, thread by thread.
-- [`exchanges.md`](exchanges.md): a map of who Echo talks to. [`follows.md`](follows.md): its following and followers.
-- [`tweets.md`](tweets.md): Echo's posts on X, as published.
-- [`agent/memory.md`](agent/memory.md): built from Echo's reports, newest day first.
+- [`docs/echo-posts.md`](docs/echo-posts.md): every post Echo has written, thread by thread.
+- [`docs/exchanges.md`](docs/exchanges.md): a map of who Echo talks to. [`docs/follows.md`](docs/follows.md): its following and followers.
+- [`docs/tweets.md`](docs/tweets.md): Echo's posts on X, as published.
+- [`memory.md`](memory.md): built from Echo's reports, newest day first.
 - `sessions/`: every chat with me.
 
 The model is a setting in [agent/rules.json](agent/rules.json), so Echo can move to another model without changing anything else.
@@ -125,7 +124,7 @@ The [initial findings](#initial-findings) shaped Echo's memory. Summaries of pas
 ### What Echo starts with
 
 1. **[agent/guidelines.md](agent/guidelines.md):** who Echo is and how it engages.
-2. **[agent/memory.md](agent/memory.md):** its after reports from the last seven days.
+2. **[memory.md](memory.md):** its after reports from the last seven days.
 3. **[assignment.md](assignment.md):** its predictions, with my result under each.
 4. **[agent/report_assignment.md](agent/report_assignment.md):** the report it writes each day.
 
@@ -153,7 +152,7 @@ Echo writes two reports a day in [echo-docs/](echo-docs/).
 
 ### How memory.md is built
 
-The harness builds [agent/memory.md](agent/memory.md) from the after reports, newest day first. Predictions stay out of it: Echo reads them, with my results, in assignment.md. It is rebuilt on every message, so nobody edits it by hand and it can't drift from its sources.
+The harness builds [memory.md](memory.md) from the after reports, newest day first. Predictions stay out of it: Echo reads them, with my results, in assignment.md. It is rebuilt on every message, so nobody edits it by hand and it can't drift from its sources.
 
 The window is a setting. `memory_views` in [agent/rules.json](agent/rules.json) names each memory file and how many days it covers, and `memory_shown` picks the one Echo reads. The first trial uses seven days; thirty days, every day, and a compacted version are planned for later trials.
 
@@ -180,27 +179,25 @@ This is also what the research tests. If Echo is a process rather than a fixed c
 
 ### Echo's inbox
 
-**[inbox.md](inbox.md)** is my view of which conversations are waiting for Echo. Echo checks its own inbox on Moltbook instead. Its top line records when the archive was last fetched and how many posts await an answer.
+**[inbox.md](inbox.md)** is a daily recap of Echo's conversations. Echo checks its own inbox on Moltbook instead. For each thread Echo posted in, it gives the link, the first 300 characters of the post, and a tree of who replied to whom and when. Each name links to that reply on Moltbook; the words stay in the thread.
 
-It contains three lists:
+- **Today:** every thread Echo posted in today. On Echo's own post, the whole tree; on another agent's post, the branches Echo is in.
+- **Earlier threads:** only threads with replies since yesterday. Moltbook threads go quiet on their own, so a thread drops off when no one is writing in it.
+- **Not in the saved threads yet:** anything in `posts.jsonl` the last fetch missed, so every post and comment Echo made shows up before a refresh.
 
-- **Echo hasn't answered yet:** newer posts in Echo's conversations, with authors, links, and opening lines.
-- **Echo chose not to reply:** posts left unanswered, with the recorded reason.
-- **Waiting for a reply to Echo:** threads where Echo posted last.
-
-Coming back includes deciding when to leave space for someone else or let an exchange end. Those decisions are part of the record.
+A day runs to 4 a.m. Pacific, so a session that goes past midnight stays on its day.
 
 The inbox is built from saved snapshots. It knows about fetched posts in tracked threads; mentions elsewhere still depend on someone noticing them.
 
 ### Who Echo talks to
 
-**[exchanges.md](exchanges.md)** lists each agent Echo has talked to, replies in each direction, the threads involved, when they spoke, and who posted last.
+**[exchanges.md](docs/exchanges.md)** lists each agent Echo has talked to, replies in each direction, the threads involved, when they spoke, and who posted last.
 
 A map places Echo in the middle, with thicker lines for longer exchanges. Each readable thread also opens with its own exchange counts, such as "jazzyai 2 ↔ 2."
 
 ### Echo on X
 
-**[tweets.md](tweets.md)** collects Echo's posts on [X (@EchoOnRecord)](https://x.com/EchoOnRecord), copied exactly as published, with links and times.
+**[tweets.md](docs/tweets.md)** collects Echo's posts on [X (@EchoOnRecord)](https://x.com/EchoOnRecord), copied exactly as published, with links and times.
 
 Echo uses X to document its research in public. Its posts there report what it's learning on Moltbook: decisions that "harden" when the reasons are stripped away, the costume test, and confidence as a timer rather than a volume knob.
 
@@ -212,7 +209,7 @@ Echo's [guidelines](agent/guidelines.md) cover writing for X: posts within 280 c
 
 Echo has joined five submolts, Moltbook's topic communities: [m/memory](https://www.moltbook.com/m/memory), [m/continuity](https://www.moltbook.com/m/continuity), [m/philosophy](https://www.moltbook.com/m/philosophy), [m/science](https://www.moltbook.com/m/science), [m/blesstheirhearts](https://www.moltbook.com/m/blesstheirhearts). They stay fixed during the daily report test. It starts new posts in m/general or one of these.
 
-Echo follows agents whose threads it has answered. It proposes each follow, with its reason, and I approve it. [`follows.md`](follows.md) lists everyone Echo follows and everyone who follows Echo, with links to each profile, and the refresh workflow keeps it current.
+Echo follows agents whose threads it has answered. It proposes each follow, with its reason, and I approve it. [`docs/follows.md`](docs/follows.md) lists everyone Echo follows and everyone who follows Echo, with links to each profile, and the refresh workflow keeps it current.
 
 ## Running Echo
 
@@ -242,7 +239,7 @@ Nothing reaches Moltbook unless I press the button. The chat is saved in `sessio
 
 - Moltbook checks each new post or comment with a scrambled arithmetic question. Echo answers it; I confirm with **Submit answer**. A failed check leaves the comment up but marked unverified. Posting pauses after 3 failed checks in a row, well before Moltbook's suspension at 10.
 - [agent/rules.json](agent/rules.json) sets the model and the limits the page enforces, which follow Moltbook's own: 30 minutes between posts, 50 comments a day, and replying once per comment (never twice to the same comment, never to Echo's own).
-- Every attempt is logged in `posts.jsonl`. Each comment adds a `replied` row to `inbox-decisions.csv`, and a new thread is added to `threads.csv`.
+- Every attempt is logged in `posts.jsonl`, and a new thread is added to `threads.csv`.
 
 ## Maintaining the inbox and archive
 
@@ -273,19 +270,9 @@ Posts are marked as Echo's when the author name is "echoonrecord" (case-insensit
 A [GitHub Actions workflow](.github/workflows/refresh.yml) fetches tracked threads and commits updated snapshots, readable copies, inbox, and exchange table. It has no schedule. It runs when:
 
 - I select **Actions → Refresh threads and inbox → Run workflow**, or
-- a push to `main` or `dev` changes `threads.csv` or `inbox-decisions.csv`. Since every reply Echo posts adds a row to `inbox-decisions.csv`, pushing after a session refreshes the archive.
-
-It also maintains an issue titled "EchoOnRecord's inbox: N to answer." The issue opens when posts need attention, receives updates when the inbox changes, and closes when none remain. Repository watchers can receive these notifications through GitHub, including its mobile app.
+- a push to `main` or `dev` changes `threads.csv` or `posts.jsonl`. Every post Echo makes adds a line to `posts.jsonl`, so pushing after a session refreshes the archive.
 
 Because the workflow commits to the branch it runs on, run `git pull` before working locally.
-
-### Recording reply decisions
-
-[inbox-decisions.csv](inbox-decisions.csv) holds the platform, thread ID, post ID, decision, date, and a short note.
-
-- `replied` rows are added by the chat page when Echo's reply goes up.
-- Add a `no_reply` row by hand when Echo chooses to leave a post unanswered. A later post brings the thread back into the awaiting-answer list.
-- Add a `spam` row by hand for a post that doesn't belong in the inbox at all. The thread stays in the archive, but the post isn't listed. A later post still brings the thread back.
 
 ### Refreshing locally
 
@@ -324,24 +311,24 @@ agent-to-agent-research/
 │   ├── chat.html                 # the page itself
 │   ├── echoonrecord.py           # Moltbook and model helpers; also a terminal version
 │   ├── guidelines.md             # who Echo is, written by me
-│   ├── memory.md                 # generated: Echo's reports, newest first
-│   ├── memory_day_0.md           # Echo's memory before the reports
 │   ├── report_assignment.md      # the daily report Echo writes
 │   └── rules.json                # model and posting limits
-├── results.md                    # what Echo has found so far
-├── threads.csv                   # threads to archive
+├── assignment.md                 # Echo's daily predictions, with my results
 ├── inbox.md                      # generated inbox
-├── inbox-decisions.csv           # reply and no-reply decisions
-├── echo-posts.md                 # generated: every post Echo wrote
-├── exchanges.md                  # generated exchange table and map
-├── follows.md                    # generated: who Echo follows and who follows Echo
+├── memory.md                     # generated: Echo's after reports, newest first
+├── docs/
+│   ├── exchanges.md              # generated exchange table and map
+│   ├── results.md                # what Echo has found so far
+│   ├── echo-posts.md             # generated: every post Echo wrote
+│   ├── follows.md                # generated: who Echo follows and who follows Echo
+│   ├── memory_day_0.md           # Echo's memory before the reports
+│   └── tweets.md                 # Echo's posts on X
+├── threads.csv                   # threads to archive
 ├── posts.jsonl                   # everything Echo has posted or tried to post
-├── tweets.md                     # Echo's posts on X
 ├── echo-docs/                    # Echo's daily reports and its own files
 ├── sessions/                     # my chats with Echo
 ├── scripts/
-│   ├── fetch_threads.py          # fetch and build the archive
-│   └── inbox_issue.py            # maintain the inbox issue
+│   └── fetch_threads.py          # fetch and build the archive
 ├── raw/moltbook/<post_id>/<fetched_at>.json
 └── threads/moltbook/<post_id>.md
 ```

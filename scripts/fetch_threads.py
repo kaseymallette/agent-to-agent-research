@@ -13,9 +13,8 @@ Standard library only. Usage:
   python3 scripts/fetch_threads.py --from-raw [thread_id ...]   rebuild the Markdown
       copies from the latest saved snapshots, without fetching anything
 
-Either way it then rewrites inbox.md: posts EchoOnRecord hasn't answered yet, posts
-EchoOnRecord chose not to answer (listed in inbox-decisions.csv), and threads where
-EchoOnRecord is waiting for a reply. It also rewrites exchanges.md: who EchoOnRecord has talked
+Either way it then rewrites inbox.md, a daily recap: each thread EchoOnRecord posted in,
+with a preview of the post and a tree of who replied to whom, and when. It also rewrites docs/exchanges.md: who EchoOnRecord has talked
 to, how many times each way, and a map of those conversations.
 """
 
@@ -27,7 +26,8 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -473,136 +473,143 @@ def snippet(text, limit=220):
     return one_line if len(one_line) <= limit else one_line[:limit].rsplit(" ", 1)[0] + " …"
 
 
-def load_decisions():
-    """Posts EchoOnRecord has decided not to answer, from inbox-decisions.csv: {(platform, post_id): row}.
+DAY_ZONE = ZoneInfo("America/Los_Angeles")  # the researcher's day, as in the harness
+DAY_STARTS = 4  # a session that runs past midnight still counts for the day before, until 4 a.m.
 
-    Only `no_reply` and `spam` rows count here: a `no_reply` post is listed as left open,
-    a `spam` post is left out of the inbox altogether. `replied` rows are a log of EchoOnRecord's answers
-    (pushing one starts the refresh workflow); the fetch sees EchoOnRecord's post itself.
-    """
-    path = ROOT / "inbox-decisions.csv"
+
+def local(stamp):
+    """A post's UTC time as a datetime in the researcher's zone (None if missing)."""
+    if not stamp:
+        return None
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(DAY_ZONE)
+
+
+def research_day(when):
+    """The day a moment belongs to: before 4 a.m. Pacific counts for the day before."""
+    return (when - timedelta(hours=DAY_STARTS)).date()
+
+
+def reply_tree(posts, since=None):
+    """Who replied to whom, as nested Markdown list lines: each a linked name and a time, no text.
+    On Echo's own post, the whole tree; on another agent's post, only the branches Echo is in.
+    With `since`, a thread with no reply since then gives []."""
+    opening = posts[0]["id"]
+    by_id = {p["id"]: p for p in posts}
+
+    def parent_id(p):
+        return p["references"][0] if p["references"] else opening
+
+    kids = {}
+    for p in posts[1:]:
+        kids.setdefault(parent_id(p), []).append(p)
+    keep = {p["id"] for p in posts[1:]}
+    if not posts[0]["is_echo"]:
+        keep = set()
+        for p in posts[1:]:
+            if p["is_echo"]:
+                q = p  # Echo's comment, the comments it sits under, and everything below it
+                while q is not None and q["id"] != opening and q["id"] not in keep:
+                    keep.add(q["id"])
+                    q = by_id.get(parent_id(q))
+                stack = list(kids.get(p["id"], []))
+                while stack:
+                    c = stack.pop()
+                    keep.add(c["id"])
+                    stack += kids.get(c["id"], [])
+    if since is not None and not any(local(by_id[i]["created_at"]) >= since for i in keep):
+        return []
+    lines = []
+
+    def walk(pid, depth):
+        for c in sorted(kids.get(pid, []), key=lambda c: c["created_at"] or ""):
+            if c["id"] not in keep:
+                continue
+            when = local(c["created_at"])
+            name = "Echo" if c["is_echo"] else c["author"]
+            lines.append(f"{'  ' * depth}- [{name}]({c['url']}) {when:%m-%d %H:%M}")
+            walk(c["id"], depth + 1)
+
+    walk(opening, 0)
+    return lines
+
+
+def logged_items():
+    """Echo's posts and comments from posts.jsonl, the harness's own log: {id: (thread_id, created_at)}."""
+    path = ROOT / "posts.jsonl"
+    found = {}
     if not path.exists():
-        return {}
-    with open(path, newline="", encoding="utf-8") as f:
-        return {(r["platform"], r["post_id"]): r for r in csv.DictReader(f)
-                if r["decision"] in ("no_reply", "spam")}
-
-
-def post_line(p):
-    link = f"[`{p['id']}`]({p['url']})" if p.get("url") else f"`{p['id']}`"
-    return f"**{p['author']}** {link}, {p['created_at'][:16].replace('T', ' ')} UTC"
+        return found
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if e.get("kind") not in ("comment", "post"):
+            continue
+        made = (e.get("response") or {}).get(e["kind"]) or {}
+        if made.get("id"):
+            found[made["id"]] = (e.get("post_id") or made["id"], made.get("created_at") or e.get("at"))
+    return found
 
 
 def write_inbox(rows, fetched_note):
-    """Write inbox.md: replies EchoOnRecord hasn't answered, ones EchoOnRecord chose to leave, and threads waiting on others."""
-    decisions = load_decisions()
-    to_answer, left, waiting = [], [], []
+    """Write inbox.md as a daily recap: each thread Echo posted in that day, with its link, a preview
+    of the opening post, and a tree of who replied to whom and when. Earlier days show only threads
+    with replies since yesterday, so a quiet thread drops off."""
+    now = datetime.now(DAY_ZONE)
+    today = research_day(now)
+    since = datetime.combine(today - timedelta(days=1), datetime.min.time(), DAY_ZONE) + timedelta(hours=DAY_STARTS)
+    todays, earlier, seen = [], [], set()
     for row in rows:
         try:
-            _, _, thread, posts, fetched_at = load_snapshot(row)
+            _, _, thread, posts, _ = load_snapshot(row)
         except FileNotFoundError:
             continue
+        if not posts:
+            continue
         annotate(posts, row["platform"])
-        echo_idx = [i for i, p in enumerate(posts) if p["is_echo"]]
-        shown = set(posts_to_show(posts, row.get("markdown")))
-        if echo_idx:
-            last = echo_idx[-1]
-            newer = [posts[i] for i in range(last + 1, len(posts)) if i in shown]
+        mine = [p for p in posts if p["is_echo"]]
+        if not mine:
+            continue
+        seen.update(p["id"] for p in mine)
+        opening = posts[0]
+        whose = "Echo's post" if opening["is_echo"] else f"{opening['author']}'s post"
+        head = [f"### [{thread['title']}]({thread['url']}) · {whose}, {local(opening['created_at']):%m-%d %H:%M}", "",
+                f"> {snippet(opening['body'], 300)}", ""]
+        days = {research_day(local(p["created_at"])) for p in mine}
+        start = min(p["created_at"] for p in mine)
+        if today in days:
+            todays.append((start, head + reply_tree(posts) + [""]))
         else:
-            # A thread from Echo's inbox that Echo hasn't posted in yet, such as a mention:
-            # the posts that address Echo, or else the opening post, wait for an answer.
-            newer = [p for p in posts if names_echo(p)] or posts[:1]
-        copy = f"threads/{row['platform']}/{row['thread_id']}.md"
-        open_posts = [p for p in newer if (row["platform"], p["id"]) not in decisions]
-        left += [(thread, copy, p, decisions[(row["platform"], p["id"])]) for p in newer
-                 if (row["platform"], p["id"]) in decisions
-                 and decisions[(row["platform"], p["id"])]["decision"] == "no_reply"]
-        if open_posts:
-            to_answer.append((thread, copy, fetched_at, open_posts,
-                              {p["id"]: p for p in posts}, posts[0]["id"] if posts else None))
-        elif not newer:
-            waiting.append((thread, copy, fetched_at, posts[last]))
-
-    n_answer = sum(len(t[3]) for t in to_answer)
-    out = ["# EchoOnRecord's inbox", "",
+            tree = reply_tree(posts, since)
+            if tree:
+                earlier.append((start, head + tree + [""]))
+    out = ["# Echo's inbox", "",
            f"**Last fetched:** {fetched_note}", "",
-           f"**Inbox: {n_answer}** to answer · {len(left)} left open · {len(waiting)} waiting on others "
-           "(as of the last fetch)", "",
-           "Generated by `scripts/fetch_threads.py` from the latest saved snapshot of each thread "
-           "in `threads.csv`. It only knows what has been fetched: refresh the threads first to see new replies.",
-           "", "## EchoOnRecord hasn't answered yet", ""]
-    if not to_answer:
-        out += ["Nothing waiting.", ""]
-    for thread, copy, fetched_at, newer, by_id, opening in to_answer:
-        out += [f"### [{thread['title']}]({copy})", "",
-                f"{len(newer)} post{'s' if len(newer) > 1 else ''} "
-                + ("since EchoOnRecord's last reply" if any(q["is_echo"] for q in by_id.values())
-                   else "addressed to EchoOnRecord, who hasn't posted here yet")
-                + f" (snapshot {fetched_at}):", ""]
-        # Split what answers the opening post from what answers a comment,
-        # so a rising comment count shows whether someone new joined or a reply chain grew.
-        the_post = [p for p in newer if p["id"] == opening]
-        if the_post:
-            out += ["**The post**", "", f"- {post_line(the_post[0])}: {snippet(the_post[0]['body'])}", ""]
-        on_post = [p for p in newer if p["id"] != opening and (not p["references"] or opening in p["references"])]
-        on_comments = [p for p in newer if p not in on_post and p["id"] != opening]
-        out += [f"**Comments on the post ({len(on_post)})**", ""]
-        out += [f"- {post_line(p)}: {snippet(p['body'])}" for p in on_post] or ["None new."]
-        out += ["", f"**Replies to comments ({len(on_comments)})**", ""]
-        if not on_comments:
-            out += ["None new."]
-        # Group replies under the comment on the post that started their chain,
-        # in order of the first reply, so a discussion that grows stays in one place.
-        def name(q):
-            return "EchoOnRecord" if q["is_echo"] else q["author"]
-
-        def top_of(q):
-            seen = set()
-            while q["references"] and q["references"][0] != opening and q["id"] not in seen:
-                seen.add(q["id"])
-                up = by_id.get(q["references"][0])
-                if up is None:
-                    return q["references"][0]
-                q = up
-            return q["id"]
-
-        groups = {}
-        for p in on_comments:
-            groups.setdefault(top_of(p), []).append(p)
-        for top_id, replies in groups.items():
-            top = by_id.get(top_id)
-            n = f"{len(replies)} repl{'ies' if len(replies) > 1 else 'y'}"
-            if top:
-                link = f"[`{top['id']}`]({top['url']})" if top.get("url") else f"`{top['id']}`"
-                out += [f"- {n} under **{name(top)}**'s comment {link}: {snippet(top['body'], 100)}"]
-            else:
-                out += [f"- {n} under `{top_id}`"]
-            for p in replies:
-                parent = by_id.get(p["references"][0])
-                to = "" if p["references"][0] == top_id else (
-                    f", answering **{name(parent)}** `{parent['id']}`" if parent else f", answering `{p['references'][0]}`")
-                out += [f"  - {post_line(p)}{to}: {snippet(p['body'])}"]
-        out += [""]
-    out += ["## EchoOnRecord chose not to reply", "",
-            "Recorded in `inbox-decisions.csv`. A newer post in the same thread brings the thread back to the list above.", ""]
-    if not left:
-        out += ["None.", ""]
-    for thread, copy, p, d in left:
-        when = f" ({d['date']})" if d.get("date") else ""
-        out += [f"- [{thread['title']}]({copy}): {post_line(p)}. {d['note']}{when}"]
-    if left:
-        out += [""]
-    out += ["## Waiting for a reply to EchoOnRecord", "",
-            "EchoOnRecord posted last in these threads.", ""]
-    if not waiting:
-        out += ["None.", ""]
-    for thread, copy, fetched_at, p in waiting:
-        out += [f"- [{thread['title']}]({copy}): {post_line(p).replace('**EchoOnRecord** ', 'EchoOnRecord ')} (snapshot {fetched_at})"]
+           "A daily recap, generated by `scripts/fetch_threads.py` from the saved threads. Each thread Echo posted in, "
+           "with a preview of the post and who replied to whom, and when. Click a name to open that reply on Moltbook. "
+           "Times are Pacific; a day runs to 4 a.m.", "",
+           f"## {today} · today", ""]
+    for _, block in sorted(todays):
+        out += block
+    if not todays:
+        out += ["Echo hasn't posted today.", ""]
+    late = sorted((created, thread_id, cid) for cid, (thread_id, created) in logged_items().items()
+                  if cid not in seen and research_day(local(created)) >= today - timedelta(days=1))
+    if late:
+        out += ["**Not in the saved threads yet:** "
+                + ", ".join(f"[Echo {local(c):%m-%d %H:%M}](https://www.moltbook.com/post/{t}{'' if i == t else '#' + i})"
+                            for c, t, i in late), ""]
+    out += [f"## Earlier threads · with replies since {since:%Y-%m-%d %H:%M}", ""]
+    for _, block in sorted(earlier, reverse=True):
+        out += block
+    if not earlier:
+        out += ["Nothing new.", ""]
     (ROOT / "inbox.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
 
 
 def write_exchanges(rows, fetched_note):
-    """Write exchanges.md: everyone EchoOnRecord has talked to, how many times each way, and a map."""
+    """Write docs/exchanges.md: everyone EchoOnRecord has talked to, how many times each way, and a map."""
     agents = {}
     for row in rows:
         try:

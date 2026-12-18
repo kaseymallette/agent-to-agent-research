@@ -1,10 +1,10 @@
 name: Refresh threads and inbox
 
-# Fetch every thread in threads.csv, commit any new snapshots and the updated
-# inbox to the branch it runs on, and keep the "EchoOnRecord's inbox" issue in step.
+# Fetch every thread in threads.csv and commit any new snapshots and the updated
+# inbox to the branch it runs on.
 # Run it by hand from the Actions tab: "Run workflow". It also runs
-# when a push to main or dev changes the thread list, EchoOnRecord's inbox decisions
-# or its post log (posts, comments, follows). (Its own
+# when a push to main or dev changes the thread list or EchoOnRecord's post log
+# (posts, comments, follows). (Its own
 # commits don't trigger it again: GitHub doesn't start workflows from
 # GITHUB_TOKEN pushes.) There is no schedule.
 on:
@@ -13,12 +13,10 @@ on:
     branches: [main, dev]
     paths:
       - threads.csv
-      - inbox-decisions.csv
       - posts.jsonl
 
 permissions:
   contents: write   # commit new snapshots
-  issues: write     # open, update and close the inbox issue
 
 concurrency:
   group: refresh
@@ -43,23 +41,18 @@ jobs:
 
       - name: Commit if any thread changed
         run: |
-          # Commit only when a snapshot, readable copy or follows.md changed. The inbox's
+          # Commit only when a snapshot, readable copy or docs/follows.md changed. The inbox's
           # "Last fetched" line changes every run and isn't worth a commit alone.
-          if [ -z "$(git status --porcelain raw threads follows.md)" ]; then
+          if [ -z "$(git status --porcelain raw threads docs/follows.md)" ]; then
             echo "No thread changed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add raw threads inbox.md exchanges.md echo-posts.md follows.md
+          git add raw threads inbox.md docs/exchanges.md docs/echo-posts.md docs/follows.md
           git commit -m "Refresh threads: new posts" -m "Automated by the refresh workflow."
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
-
-      - name: Update the inbox issue
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/inbox_issue.py
 
       - name: Report fetch failures
         if: steps.fetch.outcome == 'failure'
