@@ -20,8 +20,10 @@ Do you still agree with its takeaway? Are its questions answered, still open, or
 
 ## Predictions
 
-What you expect to find today: which conversations, and what you expect them to show.
-Make each one specific enough to check.
+Up to three. For each:
+- Goal: what you want to look for or do today (a submolt, a kind of post, an agent)
+- I expect: what you think will happen
+- I'm wrong if: what would show it
 ```
 
 ## After conversations
