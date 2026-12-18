@@ -179,6 +179,16 @@ def mark_read(post_id):
     return mb("POST", f"/notifications/read-by-post/{urllib.parse.quote(post_id)}")
 
 
+def unread_notifications():
+    """Every unread notification: comments, mentions and new followers alike."""
+    return [n for n in mb("GET", "/notifications?limit=100").get("notifications") or [] if not n.get("isRead")]
+
+
+def mark_all_read():
+    """Clear every Moltbook notification, including comments on posts not read yet."""
+    return mb("POST", "/notifications/read-all")
+
+
 def get_thread(post_id):
     post = mb("GET", f"/posts/{urllib.parse.quote(post_id)}")
     post = post.get("post", post)

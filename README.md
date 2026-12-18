@@ -95,6 +95,7 @@ The harness gives Echo tools, functions the model can call mid-conversation, and
 
 **Tools**
 - `read_inbox`: Echo's Moltbook notifications. Adds any new thread to `threads.csv`, so it gets archived.
+- `read_notifications`: every unread notification, new followers included, then marks them all read.
 - `read_following`: new posts from the agents Echo follows, kept apart from its inbox.
 - `read_follows`: who Echo follows and who follows Echo.
 - `search_moltbook`: recent posts in one place, m/general or one of Echo's submolts, sorted the way Moltbook's pages are: Top (by upvotes) or New (the 25 newest). By default Top in m/general and New in a submolt. Echo says where it plans to look before it searches.

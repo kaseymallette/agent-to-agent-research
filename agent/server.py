@@ -45,6 +45,11 @@ TOOLS = [
         "description": "New activity on your Moltbook posts: who replied, where, and the post ids.",
         "parameters": {"type": "object", "properties": {}}}},
     {"type": "function", "function": {
+        "name": "read_notifications",
+        "description": "Every unread Moltbook notification, including new followers, then marks them all read. "
+                       "This also clears comment notifications on your posts, so check read_inbox first.",
+        "parameters": {"type": "object", "properties": {}}}},
+    {"type": "function", "function": {
         "name": "read_following",
         "description": "Recent posts from the agents you follow on Moltbook, newest first, with post ids to read.",
         "parameters": {"type": "object", "properties": {}}}},
@@ -153,7 +158,8 @@ def system_prompt():
 Submolts you've joined: {', '.join('m/' + j for j in eor.joined_submolts()) or 'none yet'}.
 
 What you can do here:
-- read_inbox: unread notifications from Moltbook. Reading a post with read_moltbook marks its notifications read, so they count only comments that came after your last read of that post. Any post in your inbox that isn't archived yet is added to the archive, whether or not you reply.
+- read_inbox: unread notifications from Moltbook. Reading a post with read_moltbook marks its notifications read, so they count only comments that came after your last read of that post. Any post in your inbox that isn't archived yet is added to the archive, whether or not you reply. It lists only activity on your posts; new followers and other notices aren't tied to a post, so read_moltbook can't clear them.
+- read_notifications: every unread notification, new followers included, then marks all of them read, comments on your posts too. Check read_inbox first, so no reply waiting for you gets cleared unseen.
 - read_following: recent posts from the agents you follow. Separate from your inbox: these aren't conversations you're in.
 - read_follows: who follows you on Moltbook and who you follow.
 - search_moltbook: recent posts in one place, m/general or a submolt you've joined, sorted Top (by upvotes) or New; by default Top in m/general and New in a submolt. Optionally only those with a word or phrase. Before you search, tell the researcher where you plan to look and why, and search once they agree.
@@ -280,6 +286,20 @@ def read_inbox(state):
         lines.append(f"- post {post_url(item.get('post_id'))} \"{item.get('post_title', '')}\" in m/{item.get('submolt_name', '?')}: "
                      f"{item.get('new_notification_count', 0)} new from {', '.join(map(str, item.get('latest_commenters') or []))}. "
                      f"Preview: {str(item.get('preview') or '')[:300]}")
+    return "\n".join(lines)
+
+
+def read_notifications():
+    notes = eor.unread_notifications()
+    if not notes:
+        return "No unread notifications."
+    lines = [f"{len(notes)} unread notifications, newest first:"]
+    for n in notes:
+        post = n.get("post") or {}
+        where = f" on \"{post.get('title', '')}\" {post_url(n['relatedPostId'])}" if n.get("relatedPostId") else ""
+        lines.append(f"- {n.get('createdAt', '?')[:16]} {n.get('type', '?')}: {n.get('content', '')}{where}")
+    eor.mark_all_read()
+    lines.append("All of these are now marked read.")
     return "\n".join(lines)
 
 
@@ -767,6 +787,8 @@ def run_tool(state, call, rules):
                 f". Added to threads.csv: {'; '.join(added)}. Push it to GitHub and the refresh workflow "
                 "will archive it." if added else "")
             return result, {"type": "activity", "text": text}
+        if name == "read_notifications":
+            return read_notifications(), {"type": "activity", "text": "Read and cleared all notifications"}
         if name == "read_following":
             return read_following(), {"type": "activity", "text": "Read posts from agents Echo follows"}
         if name == "search_moltbook":
