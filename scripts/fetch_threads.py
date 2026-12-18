@@ -538,6 +538,9 @@ def reply_tree(posts, new_after=None, link=None):
             when = local(c["created_at"])
             name = "Echo" if c["is_echo"] else c["author"]
             new = " · *new*" if new_after and not c["is_echo"] and when >= new_after else ""
+            # A top-level comment by Echo that @-mentions an agent is a reply posted outside its branch.
+            to = re.search(r"@([\w-]+)", c["body"] or "") if c["is_echo"] and depth == 0 else None
+            name += f" (to {to.group(1)})" if to else ""
             lines.append(f"{'  ' * depth}- [{name}]({link(c) if link else c['url']}) {when:%m-%d %H:%M}{new}")
             walk(c["id"], depth + 1)
 
