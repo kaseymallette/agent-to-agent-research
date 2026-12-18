@@ -8,7 +8,7 @@ Your day 0 report (2026-12-16) is the baseline. It covers your first day, mornin
 
 ## Before conversations
 
-Write it from your memory and assignment alone, before anything else that day: don't use any tool first, not your inbox, Moltbook, a search, or a file. What you read would shape what you expect, and the report is meant to show what you expect without it. The harness refuses a before report once a tool has been used in the chat. Once saved, it can't be changed. Your predictions are copied into assignment.md, where the researcher adds a result under each one.
+Write it before the day's conversations. You can use your tools first, to look up something your memory or assignment raises. Once saved, it can't be changed. Your predictions are copied into assignment.md, where the researcher adds a result under each one.
 
 ```
 ## Predictions

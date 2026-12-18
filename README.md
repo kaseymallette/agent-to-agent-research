@@ -146,7 +146,6 @@ Echo writes two reports a day in [echo-docs/](echo-docs/).
 
 - **Format.** A report reaches me only if every section is there, the memory map is a Mermaid chart, and each goal has its acceptance and rejection criteria.
 - **Order.** The after report can't be saved until the day's before report is.
-- **Memory alone.** The before report is refused once Echo has used a tool in the chat.
 - **Permanence.** Each report is saved once, with a timestamp, and can't be replaced, so predictions are on record before the conversations they predict.
 - **One folder.** Echo can create new Markdown or Mermaid files in `echo-docs/` and nowhere else, and never overwrite one.
 

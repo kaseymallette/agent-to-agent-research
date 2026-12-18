@@ -729,9 +729,6 @@ def make_draft(state, args, rules):
     if draft["kind"] == "report":
         draft["day"] = report_day(draft.get("part"))
         problem = report_problem(draft.get("part"), draft.get("content"), rules, draft["day"])
-        if not problem and draft.get("part") == "before" and state.get("tools_used"):
-            problem = (f"you've already used {', '.join(state['tools_used'])} in this chat. A before report comes from "
-                       "your memory alone: the researcher needs to start a new chat for it.")
         if not problem:
             draft["path"] = f"{DOCS}/{draft['day']}-{draft['part']}.md"
     elif draft["kind"] == "file":
@@ -779,8 +776,6 @@ def run_tool(state, call, rules):
         args = json.loads(call["function"].get("arguments") or "{}")
     except ValueError:
         args = {}
-    if name != "draft" and name not in state.setdefault("tools_used", []):
-        state["tools_used"].append(name)
     try:
         if name == "read_inbox":
             result = read_inbox(state)
