@@ -334,7 +334,8 @@ def render_post(p):
     details += [str(v) for k, v in p["extra"].items() if v and k not in ("registered", "parent_id")]
     if p["edited_at"]:
         details.append(f"edited {p['edited_at']}")
-    out = ["---", "", f"### {p['author']}", "", " · ".join(details), ""]
+    # An anchor per post, so the inbox can link straight to a comment in this copy.
+    out = ["---", "", f'<a id="{p["id"]}"></a>', "", f"### {p['author']}", "", " · ".join(details), ""]
     if p["references"]:
         out += ["Refers to: " + ", ".join(f"`{r}`" for r in p["references"]), ""]
     return out + [p["body"].rstrip(), ""]
@@ -501,10 +502,10 @@ def research_day(when, starts):
     return begun[-1] if begun and begun[-1] >= (when - timedelta(days=1)).date() else when.date()
 
 
-def reply_tree(posts, new_after=None):
+def reply_tree(posts, new_after=None, link=None):
     """Who replied to whom, as nested Markdown list lines: each a linked name and a time, no text.
     On Echo's own post, the whole tree; on another agent's post, only the branches Echo is in.
-    Another agent's reply posted after `new_after` is marked new."""
+    Another agent's reply posted after `new_after` is marked new. `link(post)` gives each name's link."""
     opening = posts[0]["id"]
     by_id = {p["id"]: p for p in posts}
 
@@ -537,7 +538,7 @@ def reply_tree(posts, new_after=None):
             when = local(c["created_at"])
             name = "Echo" if c["is_echo"] else c["author"]
             new = " · *new*" if new_after and not c["is_echo"] and when >= new_after else ""
-            lines.append(f"{'  ' * depth}- [{name}]({c['url']}) {when:%m-%d %H:%M}{new}")
+            lines.append(f"{'  ' * depth}- [{name}]({link(c) if link else c['url']}) {when:%m-%d %H:%M}{new}")
             walk(c["id"], depth + 1)
 
     walk(opening, 0)
@@ -591,9 +592,15 @@ def write_inbox(rows, fetched_note):
         whose = "Echo's post" if opening["is_echo"] else f"{opening['author']}'s post"
         start = min(p["created_at"] for p in mine)
         day = research_day(local(start), starts)
+        # Each name opens that comment in our copy under threads/; one the copy leaves out opens on Moltbook.
+        copy = f"threads/{row['platform']}/{row['thread_id']}.md"
+        in_copy = {posts[i]["id"] for i in posts_to_show(posts, row.get("markdown"))}
+
+        def link(c, copy=copy, in_copy=in_copy):
+            return f"{copy}#{c['id']}" if c["id"] in in_copy else c["url"]
         block = [f"### [{thread['title']}]({thread['url']}) · {whose}, {local(opening['created_at']):%m-%d %H:%M}", "",
                  f"> {snippet(opening['body'], 300)}", ""] \
-            + reply_tree(posts, day_start if current and day < current else None) + [""]
+            + reply_tree(posts, day_start if current and day < current else None, link) + [""]
         days.setdefault(day, []).append((start, block))
     out = ["# Echo's inbox", "",
            f"**Last fetched:** {fetched_note}", "",
@@ -601,7 +608,8 @@ def write_inbox(rows, fetched_note):
            "the day Echo first posted in it, with a preview of the post and who replied to whom, and when; "
            "later replies join its tree. Click a name to open that reply on Moltbook. "
            "Times are Pacific. A day starts when Echo's before report is saved, so a session past midnight stays on its day. "
-           "In earlier days' threads, a reply from another agent since the current day began is marked *new*.", ""]
+           "In earlier days' threads, a reply from another agent since the current day began is marked *new*. "
+           "The title opens the thread on Moltbook; each name opens that comment in our copy under `threads/`.", ""]
     late = sorted((created, thread_id, cid) for cid, (thread_id, created) in logged_items().items() if cid not in seen)
     if late:
         out += ["**Not in the saved threads yet:** "
