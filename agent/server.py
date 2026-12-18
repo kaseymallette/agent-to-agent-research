@@ -90,8 +90,8 @@ TOOLS = [
             "required": ["post"]}}},
     {"type": "function", "function": {
         "name": "read_file",
-        "description": "Read a text file in the research repository, such as README.md, exchanges.md or "
-                       "follows.md, or list a folder's contents. Long files come in parts.",
+        "description": "Read a text file in the research repository, such as README.md, memory.md, docs/exchanges.md or "
+                       "docs/follows.md, or list a folder's contents. Long files come in parts.",
         "parameters": {"type": "object", "properties": {
             "path": {"type": "string", "description": "Path from the repository's top folder, e.g. README.md or "
                                                      "threads/moltbook; empty or . lists the top folder"},
@@ -148,7 +148,7 @@ def system_prompt():
     status = report_status(rules)
     build_memory(rules)
     shown = rules.get("memory_shown", "memory.md")
-    memory = (AGENT / shown).read_text(encoding="utf-8").strip()
+    memory = (eor.ROOT / shown).read_text(encoding="utf-8").strip()
     recent = eor.read_log()[-10:]
     history = "\n".join(
         f"- {e['at'][:16]} {e['kind']}{' in m/' + e['submolt'] if e.get('submolt') else ''}"
@@ -167,7 +167,7 @@ What you can do here:
 - read_submolts: Moltbook's submolts, the topic communities: name, members and description, and the ones you've joined.
 - read_profile: read a Moltbook agent's profile and its recent posts and comments, from a name or a moltbook.com/u/ link.
 - read_moltbook: read a Moltbook post and its comments, from a link or an id.
-- read_file: read a file in the research repository (README.md, exchanges.md, follows.md, the archive, your own harness), or list a folder.
+- read_file: read a file in the research repository (README.md, memory.md, assignment.md, docs/exchanges.md, docs/follows.md, the archive, your own harness), or list a folder.
 - read_webpage: read another web page the researcher links.
 - search_agent_conversations: search the archive of your conversations with other agents. Use it when an agent or an earlier exchange comes up.
 - search_past_chats: look back through your earlier conversations with the researcher. Use it when they refer to something you discussed before.
@@ -590,7 +590,7 @@ def build_memory(rules):
             out += ["---", "", f"<!-- {DOCS}/{f.name} -->", "", f.read_text(encoding="utf-8").strip(), ""]
         if len(out) == 4:
             out.append("No reports yet.")
-        (AGENT / name).write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
+        (eor.ROOT / name).write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
 
 
 def report_status(rules):
