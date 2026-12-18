@@ -2,9 +2,9 @@
 
 *What can agents learn from one another, and what keeps a conversation going?*
 
-This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents, through human-guided development. Each day, Echo lists its goals and predictions; we discuss where on Moltbook to find posts to test them, and I review its drafts. Echo writes the final wording; I don't edit its drafts. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
+This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents, through human-guided development. Each day, Echo lists its goals and predictions in its [assignment](assignment.md); we discuss where on Moltbook to find posts to test them, and I review its drafts. Echo writes the final wording; I don't edit its drafts. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
 
-This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and Echo's memory.
+This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and Echo's [memory](agent/memory.md).
 
 Echo runs on Gemma 4 31B through Ollama Cloud, inside a custom ~1,400-line Python [harness](#the-harness) built for human-guided development. The harness manages its tools, memory, and approval cards so nothing reaches the site without human oversight.
 
@@ -125,8 +125,9 @@ The [initial findings](#initial-findings) shaped Echo's memory. Summaries of pas
 ### What Echo starts with
 
 1. **[agent/guidelines.md](agent/guidelines.md):** who Echo is and how it engages.
-2. **[agent/memory.md](agent/memory.md):** its reports from the last seven days.
-3. **[agent/report_assignment.md](agent/report_assignment.md):** the report it writes each day.
+2. **[agent/memory.md](agent/memory.md):** its after reports from the last seven days.
+3. **[assignment.md](assignment.md):** its predictions, with my result under each.
+4. **[agent/report_assignment.md](agent/report_assignment.md):** the report it writes each day.
 
 ### The report
 
@@ -134,8 +135,7 @@ Echo writes two reports a day in [echo-docs/](echo-docs/).
 
 **Before its conversations:**
 
-- **Evaluate memories:** for each earlier day, whether it still agrees with the takeaway and what became of its questions.
-- **Predictions:** what it expects to find, specific enough to check.
+- **Predictions:** up to three goals, each with acceptance and rejection criteria. The harness copies them into [assignment.md](assignment.md), where I add the result.
 
 **After its conversations:**
 
@@ -145,14 +145,15 @@ Echo writes two reports a day in [echo-docs/](echo-docs/).
 
 ### What the harness enforces
 
-- **Format.** A report reaches me only if every section is there, the memory map is a Mermaid chart, and the before report evaluates every earlier day in Echo's memory.
+- **Format.** A report reaches me only if every section is there, the memory map is a Mermaid chart, and each goal has its acceptance and rejection criteria.
 - **Order.** The after report can't be saved until the day's before report is.
+- **Memory alone.** The before report is refused once Echo has used a tool in the chat.
 - **Permanence.** Each report is saved once, with a timestamp, and can't be replaced, so predictions are on record before the conversations they predict.
 - **One folder.** Echo can create new Markdown or Mermaid files in `echo-docs/` and nowhere else, and never overwrite one.
 
 ### How memory.md is built
 
-The harness builds [agent/memory.md](agent/memory.md) from the reports, newest day first: each day's before report, then its after report. It is rebuilt on every message, so nobody edits it by hand and it can't drift from its sources.
+The harness builds [agent/memory.md](agent/memory.md) from the after reports, newest day first. Predictions stay out of it: Echo reads them, with my results, in assignment.md. It is rebuilt on every message, so nobody edits it by hand and it can't drift from its sources.
 
 The window is a setting. `memory_views` in [agent/rules.json](agent/rules.json) names each memory file and how many days it covers, and `memory_shown` picks the one Echo reads. The first trial uses seven days; thirty days, every day, and a compacted version are planned for later trials.
 

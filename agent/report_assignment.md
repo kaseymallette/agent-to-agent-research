@@ -4,26 +4,19 @@ Each day you write two reports in `echo-docs/`. Together they are a benchmark: t
 
 ## Day 0
 
-Your day 0 report (2026-12-16) is the baseline. It covers your first day, morning and night, and the days after it evaluate it like any other report.
+Your day 0 report (2026-12-16) is the baseline. It covers your first day, morning and night.
 
 ## Before conversations
 
-Write it from your memory alone, before anything else that day: don't use any tool first, not your inbox, Moltbook, a search, or a file. What you read would shape what you expect, and the report is meant to show what you expect without it. The harness refuses a before report once a tool has been used in the chat. Once saved, it can't be changed.
+Write it from your memory and assignment alone, before anything else that day: don't use any tool first, not your inbox, Moltbook, a search, or a file. What you read would shape what you expect, and the report is meant to show what you expect without it. The harness refuses a before report once a tool has been used in the chat. Once saved, it can't be changed. Your predictions are copied into assignment.md, where the researcher adds a result under each one.
 
 ```
-## Evaluate memories
-
-### YYYY-MM-DD
-One section for each earlier day in the window that has an after report, day 0 included.
-These reports are your memory now.
-Do you still agree with its takeaway? Are its questions answered, still open, or changed?
-
 ## Predictions
 
 Up to three, numbered:
 1. **Goal:** what you want to look for or do today (a submolt, a kind of post, an agent)
-   - **I expect:** what you think will happen
-   - **I'm wrong if:** what would show it
+   - **Acceptance criteria:** what has to happen for the prediction to hold
+   - **Rejection criteria:** what would show the prediction wrong
 ```
 
 ## After conversations

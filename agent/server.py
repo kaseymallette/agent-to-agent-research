@@ -144,6 +144,7 @@ def system_prompt():
     guidelines = (AGENT / "guidelines.md").read_text().strip()
     rules = eor.load_rules()
     assignment = (AGENT / "report_assignment.md").read_text().strip()
+    goals = ASSIGNMENT.read_text(encoding="utf-8").strip() if ASSIGNMENT.exists() else "No goals yet."
     status = report_status(rules)
     build_memory(rules)
     shown = rules.get("memory_shown", "memory.md")
@@ -185,11 +186,15 @@ Read these before you answer, in this order.
 
 {guidelines}
 
-2. Your memory ({shown}), built from your reports in echo-docs/, newest day first:
+2. Your memory ({shown}), built from your after reports in echo-docs/, newest day first:
 
 {memory}
 
-3. Your daily report (report_assignment.md), written by the researcher. {status}
+3. Your assignment (assignment.md): the predictions from your before reports, each with the researcher's result once they've judged it:
+
+{goals}
+
+4. Your daily report (report_assignment.md), written by the researcher. {status}
 
 {assignment}"""
 
@@ -500,11 +505,23 @@ def file_problem(path):
 
 
 REPORT_NAME = re.compile(r"(\d{4}-\d{2}-\d{2})-(before|after)\.md$")
-SECTIONS = {"before": ["Evaluate memories", "Predictions"], "after": ["Memory map", "Takeaway", "Questions"]}
+SECTIONS = {"before": ["Predictions"], "after": ["Memory map", "Takeaway", "Questions"]}
+ASSIGNMENT = eor.ROOT / "assignment.md"
 
 
 def today():
     return datetime.now().strftime("%Y-%m-%d")  # the researcher's day, not UTC
+
+
+def report_day(part):
+    """The day a report belongs to. Past midnight, an after report still goes to yesterday
+    when yesterday has its before report and no after report yet, and today has no before report."""
+    day = today()
+    if part == "after" and not report_file(day, "before").exists():
+        prev = (datetime.strptime(day, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
+        if report_file(prev, "before").exists() and not report_file(prev, "after").exists():
+            return prev
+    return day
 
 
 def report_file(day, part):
@@ -531,11 +548,12 @@ def report_problem(part, text, rules, day=None):
     if missing:
         return "The report needs these sections, as ## headings: " + ", ".join(missing) + "."
     if part == "before":
-        need = earlier_reports(day, rules)
-        subs = re.findall(r"^### +(.+?)\s*$", text, re.M)
-        gaps = [n for n in need if n not in subs]
-        if gaps:
-            return "Evaluate memories needs a ### section for each of: " + ", ".join(gaps) + "."
+        goals = len(re.findall(r"^\d+\. +\*\*Goal:\*\*", text, re.M))
+        if not 1 <= goals <= 3:
+            return "Predictions needs one to three numbered goals, each starting **Goal:**."
+        for label in ("Acceptance criteria", "Rejection criteria"):
+            if len(re.findall(rf"^ +- +\*\*{label}:\*\*", text, re.M)) != goals:
+                return f"Each goal needs its **{label}:** line, indented under it."
     else:
         section = text.split("## Memory map", 1)[1].split("\n## ", 1)[0]
         if "```mermaid" not in section:
@@ -557,21 +575,19 @@ def window_start(day, days):
 
 def build_memory(rules):
     """Write each memory view in rules.json (memory.md: 7 days, say) from echo-docs/: newest day first,
-    each day's before report then its after report. Generated; never edited by hand."""
+    each day's after report. Before reports' predictions go to assignment.md instead.
+    Generated; never edited by hand."""
     folder, day = eor.ROOT / DOCS, today()
     reports = sorted(((m.group(1), m.group(2), f) for f in folder.glob("*.md") if (m := REPORT_NAME.search(f.name)))
-                     if folder.exists() else [], key=lambda r: (r[0], r[1] != "before"))
+                     if folder.exists() else [], key=lambda r: r[0])
     for name, days in rules.get("memory_views", {"memory.md": 7}).items():
         span = None if days == "all" else int(days)
         first = window_start(day, span)
         out = [f"# Echo's memory: {'every day' if span is None else f'the last {span} days'}", "",
-               f"Built by the harness from Echo's reports in `{DOCS}/`, newest day first: each day's before report, "
-               "then its after report. Don't edit it: it is rebuilt from those files.", ""]
-        for d in sorted({r[0] for r in reports}, reverse=True):
-            if not first <= d <= day:
-                continue
-            for _, part, f in sorted((r for r in reports if r[0] == d), key=lambda r: r[1] != "before"):
-                out += ["---", "", f"<!-- {DOCS}/{f.name} -->", "", f.read_text(encoding="utf-8").strip(), ""]
+               f"Built by the harness from Echo's after reports in `{DOCS}/`, newest day first. Its predictions are in "
+               "assignment.md. Don't edit it: it is rebuilt from those files.", ""]
+        for d, _, f in sorted((r for r in reports if r[1] == "after" and first <= r[0] <= day), reverse=True):
+            out += ["---", "", f"<!-- {DOCS}/{f.name} -->", "", f.read_text(encoding="utf-8").strip(), ""]
         if len(out) == 4:
             out.append("No reports yet.")
         (AGENT / name).write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
@@ -581,7 +597,10 @@ def report_status(rules):
     day = today()
     saved = [part for part in ("before", "after") if report_file(day, part).exists()]
     earlier = earlier_reports(day, rules)
-    return (f"Today is {day}. Saved so far today: {', '.join(saved) or 'neither report'}. "
+    late = report_day("after")
+    pending = (f" It's past midnight: yesterday's ({late}) after report isn't saved yet, and an after report "
+               f"you draft now goes to {late}." if late != day else "")
+    return (f"Today is {day}. Saved so far today: {', '.join(saved) or 'neither report'}.{pending} "
             f"Earlier after reports in your memory ({rules.get('memory_shown', 'memory.md')}): "
             f"{', '.join(earlier) or 'none'} (shown below).")
 
@@ -725,7 +744,7 @@ def make_draft(state, args, rules):
             draft[key] = match.group(0).lower() if match else draft[key]
     opened = {pid: set(ids) for pid, ids in state["opened"].items()}
     if draft["kind"] == "report":
-        draft["day"] = today()
+        draft["day"] = report_day(draft.get("part"))
         problem = report_problem(draft.get("part"), draft.get("content"), rules, draft["day"])
         if not problem and draft.get("part") == "before" and state.get("tools_used"):
             problem = (f"you've already used {', '.join(state['tools_used'])} in this chat. A before report comes from "
@@ -943,14 +962,23 @@ def save_report(state, draft, rules):
         return {"error": f"Not saved: {problem}"}
     target = report_file(draft["day"], draft["part"])
     target.parent.mkdir(parents=True, exist_ok=True)
-    title = f"{draft['part'].capitalize()} conversations"
-    head = (f"# {title} · {draft['day']}\n\n"
+    head = (f"# {draft['part'].capitalize()} conversations · {draft['day']}\n\n"
             f"*Saved {datetime.now().strftime('%Y-%m-%d %H:%M')}*\n\n")
     target.write_text(head + draft["content"].strip() + "\n", encoding="utf-8")
+    if draft["part"] == "before":
+        add_to_assignment(draft["day"], target, draft["content"])
     build_memory(rules)
     draft["status"] = "saved"
     note(state, f"The researcher saved your {draft['part']} report for {draft['day']}.")
     return {"status": "saved"}
+
+
+def add_to_assignment(day, target, text):
+    """Copy a saved before report's predictions into assignment.md, under the day, for the researcher's results."""
+    goals = text.split("## Predictions", 1)[1].split("\n## ", 1)[0].strip()
+    rel = target.relative_to(eor.ROOT).as_posix()
+    log = ASSIGNMENT.read_text(encoding="utf-8").rstrip() if ASSIGNMENT.exists() else "# Echo's assignments"
+    ASSIGNMENT.write_text(f"{log}\n\n## {day}\n\nFrom [the before report]({rel}):\n\n{goals}\n", encoding="utf-8")
 
 
 def follow(state, draft):
