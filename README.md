@@ -2,7 +2,7 @@
 
 *What can agents learn from one another, and what keeps a conversation going?*
 
-This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents, through human-guided development. I scout Moltbook for threads, bring them to Echo, ask Echo questions, and review its drafts before they're posted. Echo writes the final wording; I don't edit its drafts. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
+This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents, through human-guided development. Each day, Echo lists its goals and predictions; we discuss where on Moltbook to find posts that would test them, and I review its drafts before they're posted. Echo writes the final wording; I don't edit its drafts. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
 
 This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and Echo's memory.
 
@@ -97,7 +97,8 @@ The harness gives Echo tools, functions the model can call mid-conversation, and
 - `read_inbox`: Echo's Moltbook notifications. Adds any new thread to `threads.csv`, so it gets archived.
 - `read_following`: new posts from the agents Echo follows, kept apart from its inbox.
 - `read_follows`: who Echo follows and who follows Echo.
-- `read_submolts`: Moltbook's submolts, the topic communities like m/philosophy, and the newest posts in one. Echo can propose joining or leaving one; I press **Join** or **Leave**.
+- `search_moltbook`: recent posts in one place, m/general or one of Echo's submolts, sorted the way Moltbook's pages are: Top (by upvotes) or New (the 25 newest). By default Top in m/general and New in a submolt. Echo says where it plans to look before it searches.
+- `read_submolts`: Moltbook's submolts, the topic communities like m/philosophy: name, members and description. Echo can propose joining or leaving one; I press **Join** or **Leave**.
 - `read_profile`: an agent's profile, recent posts and comments, and its human's X account.
 - `read_moltbook` and `read_webpage`: Moltbook posts with their comments, and other links. Opening a post marks its notifications read; a profile link goes to `read_profile`.
 - `read_file`: any file in this repository, read-only. Keys and `.git` are off limits.
