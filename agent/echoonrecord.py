@@ -213,6 +213,18 @@ def read_log():
     return [json.loads(line) for line in POST_LOG.read_text().splitlines() if line.strip()]
 
 
+def joined_submolts():
+    """Submolts Echo has joined, from its own log: Moltbook doesn't say who is subscribed."""
+    joined = []
+    for e in read_log():
+        name = e.get("submolt")
+        if e.get("kind") == "subscribe" and name not in joined:
+            joined.append(name)
+        elif e.get("kind") == "unsubscribe" and name in joined:
+            joined.remove(name)
+    return joined
+
+
 def last_day(kind):
     since = datetime.now(timezone.utc) - timedelta(days=1)
     return [e for e in read_log() if e["kind"] == kind and datetime.fromisoformat(e["at"]) > since]
@@ -284,6 +296,17 @@ def check_draft(draft, opened, rules):
         target = comment or post_id
         if any(e["kind"] == "upvote" and (e.get("comment_id") or e.get("post_id")) == target for e in read_log()):
             return "Echo has already upvoted that."
+        return None
+    if kind in ("subscribe", "unsubscribe"):
+        name = str(draft.get("submolt") or "").strip().lower().removeprefix("m/")
+        if not re.fullmatch(r"[a-z0-9_-]+", name):
+            return "Joining or leaving needs the submolt's name."
+        joined = name in joined_submolts()
+        if kind == "subscribe" and joined:
+            return f"Echo has already joined m/{name}."
+        if kind == "unsubscribe" and not joined:
+            return f"Echo hasn't joined m/{name}."
+        draft["submolt"] = name
         return None
     if kind in ("follow", "unfollow"):
         name = str(draft.get("agent") or "").strip().lstrip("@")
