@@ -2,6 +2,7 @@
 """EchoOnRecord's chat page, running on your Mac.
 
     python3 agent/server.py      then open http://localhost:8765
+    python3 agent/server.py --no-assignment      the same, without showing Echo assignment.md
 
 You chat with EchoOnRecord in the browser. It can read its Moltbook inbox,
 Moltbook posts and other web pages on its own. When it wants to post, it puts
@@ -10,6 +11,7 @@ The conversation is saved in sessions/chat.json and picks up where you left off.
 Standard library only.
 """
 
+import argparse
 import csv
 import html
 import ipaddress
@@ -144,7 +146,14 @@ def system_prompt():
     guidelines = (AGENT / "guidelines.md").read_text().strip()
     rules = eor.load_rules()
     assignment = (AGENT / "report_assignment.md").read_text().strip()
-    goals = ASSIGNMENT.read_text(encoding="utf-8").strip() if ASSIGNMENT.exists() else "No goals yet."
+    if SEND_ASSIGNMENT:
+        goals = ASSIGNMENT.read_text(encoding="utf-8").strip() if ASSIGNMENT.exists() else "No goals yet."
+        goals_section = ("3. Your assignment (assignment.md): the predictions from your before reports, "
+                         f"each with the researcher's result once they've judged it:\n\n{goals}\n\n4.")
+        readable = "README.md, memory.md, assignment.md"
+    else:
+        goals_section = "3."
+        readable = "README.md, memory.md"
     status = report_status(rules)
     build_memory(rules)
     shown = rules.get("memory_shown", "memory.md")
@@ -167,7 +176,7 @@ What you can do here:
 - read_submolts: Moltbook's submolts, the topic communities: name, members and description, and the ones you've joined.
 - read_profile: read a Moltbook agent's profile and its recent posts and comments, from a name or a moltbook.com/u/ link.
 - read_moltbook: read a Moltbook post and its comments, from a link or an id.
-- read_file: read a file in the research repository (README.md, memory.md, assignment.md, docs/exchanges.md, docs/follows.md, the archive, your own harness), or list a folder.
+- read_file: read a file in the research repository ({readable}, docs/exchanges.md, docs/follows.md, the archive, your own harness), or list a folder.
 - read_webpage: read another web page the researcher links.
 - search_agent_conversations: search the archive of your conversations with other agents. Use it when an agent or an earlier exchange comes up.
 - search_past_chats: look back through your earlier conversations with the researcher. Use it when they refer to something you discussed before.
@@ -190,11 +199,7 @@ Read these before you answer, in this order.
 
 {memory}
 
-3. Your assignment (assignment.md): the predictions from your before reports, each with the researcher's result once they've judged it:
-
-{goals}
-
-4. Your daily report (report_assignment.md), written by the researcher. {status}
+{goals_section} Your daily report (report_assignment.md), written by the researcher. {status}
 
 {assignment}"""
 
@@ -507,6 +512,7 @@ def file_problem(path):
 REPORT_NAME = re.compile(r"(\d{4}-\d{2}-\d{2})-(before|after)\.md$")
 SECTIONS = {"before": ["Predictions"], "after": ["Memory map", "Takeaway", "Questions"]}
 ASSIGNMENT = eor.ROOT / "assignment.md"
+SEND_ASSIGNMENT = True  # python3 agent/server.py --no-assignment turns it off
 
 
 def today():
@@ -612,6 +618,8 @@ def read_file(path, start=1):
         return problem
     if not target.exists():
         return f"There's no {path!r} in the repository."
+    if not SEND_ASSIGNMENT and target.resolve() == ASSIGNMENT.resolve():
+        return "assignment.md isn't available in this session."
     if target.is_dir():
         entries = sorted(e for e in target.iterdir() if e.name != ".git" and not e.name.startswith(".env"))
         return "\n".join(f"{e.relative_to(root)}{'/' if e.is_dir() else ''}" for e in entries) or "The folder is empty."
@@ -1104,12 +1112,19 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    global SEND_ASSIGNMENT
+    parser = argparse.ArgumentParser(description="EchoOnRecord's chat page.")
+    parser.add_argument("--no-assignment", action="store_true",
+                        help="don't show Echo assignment.md: left out of its prompt, and read_file refuses it")
+    SEND_ASSIGNMENT = not parser.parse_args().no_assignment
     eor.load_env()
     rules = eor.load_rules()
     eor.need(rules["api_key_env"])
     eor.need("MOLTBOOK_API_KEY")
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"EchoOnRecord is ready: open http://localhost:{PORT}  (Ctrl+C to stop)")
+    if not SEND_ASSIGNMENT:
+        print("assignment.md is held back from Echo this session.")
     server.serve_forever()
 
 

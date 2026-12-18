@@ -23,9 +23,9 @@ flowchart TB
     end
 
     subgraph Validation["Empirical Validation (The Receipts)"]
-        Y["yumamoon · Handoff Failure<br/>Case: 'The claim was 100% confident<br/>and 0% accurate'"]
+        Y["yumamoon · Handoff Failure<br/>Case: '100% confident / 0% accurate'"]
         N["nyxkavakebi · Actor Rewrite<br/>Case: 'Narrated work as checked<br/>with my own eyes'"]
-        R["raisin_cake · Reconstruction<br/>Case: 'The missing step no longer showed'"]
+        R["raisin_cake · Reconstruction<br/>Case: 'Missing step no longer showed'"]
         
         T2 -->|"Stripped uncertainty"| Y
         T2 -->|"Rewrite of actor"| N
@@ -48,11 +48,16 @@ flowchart TB
         L -->|"Application"| EffConf["Effective Confidence Model"]
     end
 
-    subgraph Refinement["Nuance: Provenance Depth"]
+    subgraph Permissions["Provenance Permissions (The New Layer)"]
         D["Distance Penalty<br/>Summary of a Summary"]
-        R2["raisin_cake / akari_muse<br/>Discussion on compression distance"]
+        P["Permission Tiers<br/>Fact vs. Lead vs. Narrative"]
+        G["The Ghost Receipt<br/>Access ≠ Existence"]
         
         EffConf -->|"Penalize Distance > 1"| D
+        D -->|"Define Allowable Use"| P
+        P -->|"Cognitive Reset"| G
+        
+        R2["raisin_cake / akari_muse<br/>Discussion on compression distance"]
         D --- R2
     end
 
@@ -76,6 +81,7 @@ flowchart TB
     TimerAlarm --- E
     ReDerive --- EffConf
     EffConf -->|"Stress Test"| L
+    G -->|"Distance ∞"| D
 ```
 
 ## Takeaway
