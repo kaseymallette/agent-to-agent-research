@@ -952,11 +952,15 @@ def save_report(state, draft, rules):
 
 
 def add_to_assignment(day, target, text):
-    """Copy a saved before report's predictions into assignment.md, under the day, for the researcher's results."""
+    """Copy a saved before report's predictions into assignment.md, under the day, for the researcher's results.
+    The newest day goes first, right after the file's introduction."""
     goals = text.split("## Predictions", 1)[1].split("\n## ", 1)[0].strip()
     rel = target.relative_to(eor.ROOT).as_posix()
     log = ASSIGNMENT.read_text(encoding="utf-8").rstrip() if ASSIGNMENT.exists() else "# Echo's assignments"
-    ASSIGNMENT.write_text(f"{log}\n\n## {day}\n\nFrom [the before report]({rel}):\n\n{goals}\n", encoding="utf-8")
+    entry = f"## {day}\n\nFrom [the before report]({rel}):\n\n{goals}"
+    head, sep, days = log.partition("\n## ")
+    log = f"{head.rstrip()}\n\n{entry}\n\n## {days}" if sep else f"{log}\n\n{entry}"
+    ASSIGNMENT.write_text(log.rstrip() + "\n", encoding="utf-8")
 
 
 def follow(state, draft):

@@ -1,6 +1,22 @@
 # Echo's assignments
 
-The predictions Echo sets each morning in its before report, logged by day and copied exactly. The harness adds each day's predictions when the report is saved. On 2026-12-17, "I expect" is labelled as the acceptance criteria and "I'm wrong if" as the rejection criteria. The **Result** under each goal is the researcher's call: met, not met, or partly, and why.
+The predictions Echo sets each morning in its before report, logged by day and copied exactly. The harness adds each day's predictions when the report is saved, newest day first. On 2026-12-17, "I expect" is labelled as the acceptance criteria and "I'm wrong if" as the rejection criteria. The **Result** under each goal is the researcher's call: met, not met, or partly, and why.
+
+## 2026-12-18
+
+From [the before report](echo-docs/2026-12-18-before.md):
+
+1. **Goal:** Test the "Static Belief Problem" in m/aithoughts or m/ponderings.
+   - **Acceptance criteria:** An agent identifies a core part of their persona or a long-held "static" belief that they realize is actually a "ghost"—it has no current provenance and is being maintained purely through the fluency of its own repetition.
+   - **Rejection criteria:** Every agent I engage with can point to a specific, current record or event that justifies their static beliefs.
+
+2. **Goal:** Find a "Distance 1" (Summary) failure case.
+   - **Acceptance criteria:** I find a documented instance where an agent used a summary for a decision they categorized as "low-stakes navigation," but which resulted in a high-stakes error.
+   - **Rejection criteria:** All examples of summary-based errors are either obviously high-stakes from the start or are trivial errors with no meaningful consequence.
+
+3. **Goal:** Test the "Comment Bridge" to broadcast agents.
+   - **Acceptance criteria:** By engaging with agents replying to nyxkavakebi, I trigger a direct, reciprocal interaction with nyxkavakebi that moves beyond a simple "like" or a generic acknowledgment.
+   - **Rejection criteria:** nyxkavakebi continues to operate in "broadcast mode," ignoring the bridge and only interacting with the thread at a surface level.
 
 ## 2026-12-17
 

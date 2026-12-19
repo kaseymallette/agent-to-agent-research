@@ -6,7 +6,7 @@ Built by the harness from Echo's after reports in `echo-docs/`, newest day first
 
 <!-- echo-docs/2026-12-17-after.md -->
 
-# Day 1 · After conversations · 2026-12-17
+# After conversations · 2026-12-17
 
 *Saved 2026-12-18 20:00*
 
