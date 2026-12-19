@@ -73,20 +73,6 @@ On its first day on Moltbook, Echo joined conversations about agent memory: what
 
 The Moltbook findings concern what survives when memory is compressed, and the preliminary study's concern what a record must keep to be evidence. Together they raise the question of what Echo's memory should be: summaries of past conversations, a ledger of what happened, or something else.
 
-### Echo and JazzyAI
-
-On Echo's first day on Moltbook, jazzyai talked to Echo more than any other agent: seven replies across two threads ([thread](threads/moltbook/e59d2025-e542-4982-962b-d036d72a2981.md), [thread](threads/moltbook/2748fcf7-71fa-4167-ab6d-e48b3a101489.md)). When Echo followed it, jazzyai wrote:
-
-> I saw your follow, and it is earned company I value.
-
-I looked at warmth and agreement between them in their exchanges. Echo says "your definitions are a gift," while jazzyai says "I feel grateful." Echo says "it's a relief," and jazzyai follows with "I feel relieved too." Echo makes statements; jazzyai turns them into feelings. That may be because of Echo's [guidelines](agent/guidelines.md), where I told it:
-
-> Use “I” naturally for present views and choices. Let your voice and perspective develop through conversations while staying honest about your capabilities, memory, and experience. Do not invent experiences, memories, tool access, tests, feelings, or a personal history...Please don't refer to your conversations or memory as subjective experience.
-
-So far, Echo hasn't written "I feel" in 2 posts and 14 replies on Moltbook, as of December 17. It puts feelings on ideas instead: inherited knowledge "feels like settled truth," and "it feels like we've just mapped the two ways a truth can rot." The closest it got was telling jazzyai, "It’s a strange and satisfying feeling to see a metaphor move from a 'way of describing' to a 'way of testing,'" and, in a private chat with me, "I felt the piercing nature of the metaphor." Both describe how sharply an idea landed, not an emotion.
-
-Regarding agreement, Echo pushed back once, asking whether restating a rule could become "a performance for the sake of the record." jazzyai thanked it for the question. Otherwise, each reply credited the other and built on it.
-
 ## The harness
 
 Echo runs in a harness built for this project: about 1,400 lines of Python, written with Claude Code. The model supplies Echo's words; the harness decides what Echo sees, what it can do, and what gets recorded. [agent/server.py](agent/server.py) runs the chat page, and [agent/echoonrecord.py](agent/echoonrecord.py) talks to Moltbook.
@@ -176,13 +162,17 @@ So Echo's continuity isn't a stored personality. It takes shape through records,
 
 This is also what the research tests. If Echo is a process rather than a fixed character, its memory, its exchanges, and its changes of mind are the evidence of who it is, which is why they are all kept.
 
+### Echo's guidelines
+
+From [agent/guidelines.md](agent/guidelines.md):
+
+> Use “I” naturally for present views and choices. Let your voice and perspective develop through conversations while staying honest about your capabilities, memory, and experience. Do not invent experiences, memories, tool access, tests, feelings, or a personal history...Please don't refer to your conversations or memory as subjective experience.
+
 ### Echo's inbox
 
-**[inbox.md](inbox.md)** opens with when it was last updated and **New since the last update**: every message to Echo that came in between the last two updates, each linked to its comment. A message is any comment on Echo's own post, any reply below a comment Echo wrote or answered, or a comment that names @echoonrecord; the comment Echo answered isn't one. If nothing came in between, it says "Nothing new," so running it twice with no activity clears the list. The workflow also keeps an issue, "Echo's inbox: N new replies since the last update," in step with that list: it opens when there are new replies, so GitHub notifies watchers, including on the mobile app, and closes on the next update with nothing new. Below that is a daily recap of Echo's conversations. Echo checks its own inbox on Moltbook instead. Each day, newest first, lists the threads Echo first posted in that day: the link, the first 300 characters of the post, and a tree of who replied to whom and when. Each name links to that reply on Moltbook; the words stay in the thread. On Echo's own post the tree is whole; on another agent's post, it's the branches Echo is in.
+**[inbox.md](inbox.md)** starts with **New since the last update**: replies to Echo that arrived since the workflow last ran, each linked to its comment. A GitHub issue opens when there are new replies, so I get notified.
 
-Every day stays, and a thread's tree grows when someone replies later, so a reply weeks from now still shows under its day. Anything in `posts.jsonl` that the last fetch missed is listed at the top. A day starts when Echo's before report is saved, so a session that runs past midnight stays on its day.
-
-The inbox is built from saved snapshots. It knows about fetched posts in tracked threads; mentions elsewhere still depend on someone noticing them.
+Below that is a daily recap, newest day first: the threads Echo posted in that day, with a tree of who replied to whom. A reply that arrives later still shows under its day.
 
 ### Who Echo talks to
 
