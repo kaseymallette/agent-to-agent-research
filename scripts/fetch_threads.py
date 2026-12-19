@@ -308,7 +308,7 @@ def posts_to_show(posts, mode):
     mode "echo" (the default) keeps the copy to EchoOnRecord's conversation:
       - if EchoOnRecord opened the thread, every post (they all answer EchoOnRecord);
       - otherwise the opening post, EchoOnRecord's posts, the posts EchoOnRecord replies to,
-        and the posts that reply to EchoOnRecord.
+        the posts that reply to EchoOnRecord, and everything the inbox tree shows (tree_parts).
     Other posts are only counted. mode "full" includes every post. The raw
     snapshot always keeps the API response as returned.
     """
@@ -318,7 +318,8 @@ def posts_to_show(posts, mode):
     if mode == "full" or not any(p["is_echo"] for p in posts) or posts[0]["is_echo"]:
         return list(range(len(posts)))
     echo_ids = {p["id"] for p in posts if p["is_echo"]}
-    keep = {0}
+    shown = tree_parts(posts)[0]  # everything the inbox tree shows, so each name there has a copy to open
+    keep = {0} | {i for i, p in enumerate(posts) if p["id"] in shown}
     for i, p in enumerate(posts):
         targets = set(reply_targets(p, posts[:i]))
         if p["is_echo"]:
@@ -503,8 +504,13 @@ def research_day(when, starts):
 
 
 def tree_parts(posts):
-    """The comments a thread's tree shows, and who answers whom: (keep ids, children by parent id).
-    On Echo's own post, every comment; on another agent's post, only the branches Echo is in."""
+    """What a thread's tree shows and which comments are messages to Echo: (keep ids, children by
+    parent id, message ids).
+    On Echo's own post, every comment, and every comment by another agent is a message to Echo.
+    On another agent's post, Echo watches each comment it wrote and each comment it answered: a
+    message is anything posted below one of those, or a comment that names @echoonrecord. The
+    comment Echo answered is shown but isn't a message. The tree keeps the messages, Echo's
+    comments and the comments they sit under."""
     opening = posts[0]["id"]
     by_id = {p["id"]: p for p in posts}
 
@@ -514,28 +520,38 @@ def tree_parts(posts):
     kids = {}
     for p in posts[1:]:
         kids.setdefault(parent_id(p), []).append(p)
-    keep = {p["id"] for p in posts[1:]}
-    if not posts[0]["is_echo"]:
-        keep = set()
-        for p in posts[1:]:
-            if p["is_echo"]:
-                q = p  # Echo's comment, the comments it sits under, and everything below it
-                while q is not None and q["id"] != opening and q["id"] not in keep:
-                    keep.add(q["id"])
-                    q = by_id.get(parent_id(q))
-                stack = list(kids.get(p["id"], []))
-                while stack:
-                    c = stack.pop()
-                    keep.add(c["id"])
-                    stack += kids.get(c["id"], [])
-    return keep, kids
+    if posts[0]["is_echo"]:
+        return {p["id"] for p in posts[1:]}, kids, {p["id"] for p in posts[1:] if not p["is_echo"]}
+    watched = set()
+    for p in posts[1:]:
+        if p["is_echo"]:
+            watched.add(p["id"])
+            if parent_id(p) != opening:
+                watched.add(parent_id(p))
+    messages = {p["id"] for p in posts[1:]
+                if not p["is_echo"] and re.search(r"@echoonrecord\b", p["body"] or "", re.I)}
+    for root in watched:
+        stack = list(kids.get(root, []))
+        while stack:
+            c = stack.pop()
+            if not c["is_echo"]:
+                messages.add(c["id"])
+            stack += kids.get(c["id"], [])
+    keep = set()
+    for p in posts[1:]:
+        if p["is_echo"] or p["id"] in messages:
+            q = p  # the comment and the comments it sits under
+            while q is not None and q["id"] != opening and q["id"] not in keep:
+                keep.add(q["id"])
+                q = by_id.get(parent_id(q))
+    return keep, kids, messages
 
 
 def reply_tree(posts, new_after=None, link=None):
     """Who replied to whom, as nested Markdown list lines: each a linked name and a time, no text.
     Another agent's reply posted after `new_after` is marked new. `link(post)` gives each name's link."""
     opening = posts[0]["id"]
-    keep, kids = tree_parts(posts)
+    keep, kids, messages = tree_parts(posts)
     lines = []
 
     def walk(pid, depth):
@@ -544,7 +560,7 @@ def reply_tree(posts, new_after=None, link=None):
                 continue
             when = local(c["created_at"])
             name = "Echo" if c["is_echo"] else c["author"]
-            new = " · *new*" if new_after and not c["is_echo"] and when > new_after else ""
+            new = " · *new*" if new_after and c["id"] in messages and when > new_after else ""
             # A top-level comment by Echo that @-mentions an agent is a reply posted outside its branch.
             to = re.search(r"@([\w-]+)", c["body"] or "") if c["is_echo"] and depth == 0 else None
             name += f" (to {to.group(1)})" if to else ""
@@ -606,12 +622,14 @@ def write_inbox(rows, updated, since, scope):
         def link(c, copy=copy, in_copy=in_copy):
             return f"{copy}#{c['id']}" if c["id"] in in_copy else c["url"]
         if since:
-            keep, _ = tree_parts(posts)
+            _, _, messages = tree_parts(posts)
             by_id = {p["id"]: p for p in posts}
             for c in posts[1:]:
-                if c["id"] in keep and not c["is_echo"] and local(c["created_at"]) > since:
+                if c["id"] in messages and local(c["created_at"]) > since:
                     up = by_id.get(c["references"][0]) if c["references"] else opening
-                    to = "Echo" if up and up["is_echo"] else (up["author"] if up else "?")
+                    answered = up and any(k["is_echo"] for k in posts[1:] if k["references"][:1] == [up["id"]])
+                    to = ("Echo" if up and up["is_echo"] else f"{up['author']}'s comment Echo answered" if answered
+                          else up["author"] if up else "?")
                     fresh.append((c["created_at"], f"- [{c['author']}]({link(c)}), to {to} · "
                                   f"{local(c['created_at']):%m-%d %H:%M} · [{thread['title']}]({thread['url']})"))
         block = [f"#### [{thread['title']}]({thread['url']}) · {whose}, {local(opening['created_at']):%m-%d %H:%M}", "",
@@ -631,7 +649,7 @@ def write_inbox(rows, updated, since, scope):
            "the day Echo first posted in it, with a preview of the post and who replied to whom, and when; "
            "later replies join its tree. Click a name to open that reply on Moltbook. "
            "Times are Pacific. A day starts when Echo's before report is saved, so a session past midnight stays on its day. "
-           "A reply from another agent since the update before is marked *new*, here and in the list above. "
+           "A message to Echo since the update before is marked *new*, here and in the list above: a reply below a comment Echo wrote or answered, or any comment on Echo's own post. "
            "The title opens the thread on Moltbook; each name opens that comment in our copy under `threads/`.", ""]
     late = sorted((created, thread_id, cid) for cid, (thread_id, created) in logged_items().items() if cid not in seen)
     if late:
