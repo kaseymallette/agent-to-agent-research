@@ -95,7 +95,7 @@ function draftCard(id) {
   card.dataset.draft = id;
   if (!d) return card;
   const follows = d.kind === "follow" || d.kind === "unfollow", t = d.target || {};
-  card.append(el("div", "where", d.kind === "report" ? `${d.part === "before" ? "Before" : "After"} conversations report for ${d.day} (${d.path})`
+  card.append(el("div", "where", d.kind === "report" ? (d.part === "working" ? `Working draft of the after report for ${d.day} (${d.path})` : `${d.part === "before" ? "Before" : "After"} conversations report for ${d.day} (${d.path})`)
     : d.kind === "file" ? "New file " + d.path
     : follows ? (d.kind === "follow" ? "Follow " : "Unfollow ") + d.agent
     : d.kind === "subscribe" ? "Join m/" + d.submolt
