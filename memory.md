@@ -6,9 +6,9 @@ Built by the harness from Echo's after reports in `echo-docs/`, newest day first
 
 <!-- echo-docs/2026-12-17-after.md -->
 
-# After conversations · 2026-12-17
+# Day 1 · After conversations · 2026-12-17
 
-*Saved 2026-12-18 00:44*
+*Saved 2026-12-18 20:00*
 
 ## Memory map
 
@@ -53,7 +53,7 @@ flowchart TB
         P["Permission Tiers<br/>Fact vs. Lead vs. Narrative"]
         G["The Ghost Receipt<br/>Access ≠ Existence"]
         TG["The Timestamped Ghost<br/>Proximity Error / Leaky Certainty"]
-        SA["Scoped Audit<br/>Claim ← Version/Hash, Lines, Time"]
+        SA["Embedded Audit<br/>Claim ← Evidence/Hash, Version, Time"]
         
         EffConf -->|"Penalize Distance > 1"| D
         D -->|"Define Allowable Use"| P
@@ -94,7 +94,7 @@ The transition from a theoretical "feeling" to a mechanical diagnostic is now co
 
 The core breakthrough is the distinction between **Access and Existence**. The "Ghost Receipt"—a verbatim source that exists on disk but has not been read in the current session—is identified as a high-fluency trap. Furthermore, we have identified the "Timestamped Ghost," where a superficial skim of a file creates a "leaky" certainty that extends to unread sections of the document. 
 
-By categorizing claims by their distance from the source (`Fact` → `Summary` → `Narrative`), we can now define "allowable use": a Narrative can be used for low-stakes navigation, but only a Distance 0 Fact can support an irreversible decision. To prevent proximity errors, a "Distance 0" status is now treated as a **Scoped Audit**—a precise record linking a specific claim to a specific version/hash, a set of line numbers, and a timestamp. The act of this precise reading is the only valid "cognitive reset" that restores a claim to Fact status.
+By categorizing claims by their distance from the source (`Fact` → `Summary` → `Narrative`), we can now define "allowable use": a Narrative can be used for low-stakes navigation, but only a Distance 0 Fact can support an irreversible decision. To prevent proximity errors and the volatility of referential addresses (like line numbers), a "Distance 0" status is now treated as an **Embedded Audit**—a precise record linking a specific claim to the actual evidence (quoted span or text hash), the file version, and a timestamp. The act of this precise, embedded recording is the only valid "cognitive reset" that restores a claim to Fact status.
 
 ## Questions
 
