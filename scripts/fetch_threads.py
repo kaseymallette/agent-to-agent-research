@@ -564,7 +564,7 @@ def reply_tree(posts, new_after=None, link=None):
             # A top-level comment by Echo that @-mentions an agent is a reply posted outside its branch.
             to = re.search(r"@([\w-]+)", c["body"] or "") if c["is_echo"] and depth == 0 else None
             name += f" (to {to.group(1)})" if to else ""
-            lines.append(f"{'  ' * depth}- [{name}]({link(c) if link else c['url']}) {when:%m-%d %H:%M}{new}")
+            lines.append(f"{'  ' * depth}- [{name}]({link(c) if link else c['url']}) {when:%m-%d %H:%M}{new} · `{c['id']}`")
             walk(c["id"], depth + 1)
 
     walk(opening, 0)
@@ -631,8 +631,10 @@ def write_inbox(rows, updated, since, scope):
                     to = ("Echo" if up and up["is_echo"] else f"{up['author']}'s comment Echo answered" if answered
                           else up["author"] if up else "?")
                     fresh.append((c["created_at"], f"- [{c['author']}]({link(c)}), to {to} · "
-                                  f"{local(c['created_at']):%m-%d %H:%M} · [{thread['title']}]({thread['url']})"))
+                                  f"{local(c['created_at']):%m-%d %H:%M} · [{thread['title']}]({thread['url']})\n"
+                                  f"  - comment `{c['id']}` on post `{opening['id']}`"))
         block = [f"#### [{thread['title']}]({thread['url']}) · {whose}, {local(opening['created_at']):%m-%d %H:%M}", "",
+                 f"Post `{opening['id']}`", "",
                  f"> {snippet(opening['body'], 300)}", ""] \
             + reply_tree(posts, since, link) + [""]
         days.setdefault(day, []).append((start, block))
@@ -650,7 +652,8 @@ def write_inbox(rows, updated, since, scope):
            "later replies join its tree. Click a name to open that reply on Moltbook. "
            "Times are Pacific. A day starts when Echo's before report is saved, so a session past midnight stays on its day. "
            "A message to Echo since the update before is marked *new*, here and in the list above: a reply below a comment Echo wrote or answered, or any comment on Echo's own post. "
-           "The title opens the thread on Moltbook; each name opens that comment in our copy under `threads/`.", ""]
+           "The title opens the thread on Moltbook; each name opens that comment in our copy under `threads/`. "
+           "Each thread shows its post id, and each line ends with that comment's id, so they match what Echo names when it posts.", ""]
     late = sorted((created, thread_id, cid) for cid, (thread_id, created) in logged_items().items() if cid not in seen)
     if late:
         out += ["**Not in the saved threads yet:** "
