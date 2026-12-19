@@ -50,6 +50,9 @@
   form { max-width: 760px; margin: 0 auto; padding: 12px 20px 16px; display: flex; gap: 10px; align-items: flex-end; }
   textarea { flex: 1; resize: none; min-height: 44px; max-height: 200px; }
   .thinking { color: var(--muted); font-size: 14px; }
+  .thinking .step { font-size: 13px; }
+  .thinking .step::before { content: "✓ "; }
+  .thinking .now::after { content: "…"; }
   .error { color: var(--warn); font-size: 14px; }
   .empty { color: var(--muted); text-align: center; margin-top: 18vh; }
 </style>
@@ -162,16 +165,36 @@ document.getElementById("form").onsubmit = async (e) => {
   text.value = ""; text.style.height = "";
   log.querySelector(".empty")?.remove();
   show({type: "you", text: message});
-  const thinking = el("div", "thinking", "EchoOnRecord is thinking…");
+  const thinking = el("div", "thinking");
+  thinking.append(el("div", "now", "EchoOnRecord is thinking"));
   log.append(thinking); bottom();
   sendBtn.disabled = true;
+  // While Echo works, show each step it has finished and what it's doing now.
+  let shown = "";
+  const watch = setInterval(async () => {
+    try {
+      const p = await (await fetch("/api/progress")).json();
+      const key = JSON.stringify(p);
+      if (key === shown) return;
+      shown = key;
+      thinking.replaceChildren(...p.steps.map(s => el("div", "step", s)),
+                               el("div", "now", p.now === "Thinking" || !p.now ? "EchoOnRecord is thinking" : p.now));
+      bottom();
+    } catch (err) {}
+  }, 700);
   try {
     const data = await api("/api/send", {text: message});
+    clearInterval(watch);
     thinking.remove();
-    log.lastElementChild?.remove();  // the server's copy of your message replaces the preview
-    (data.events || []).forEach(show);
-    if (data.error) log.append(el("div", "error", data.error));
+    if (data.error) {
+      await load();  // what the turn did before it failed is saved; show it, then the error
+      log.append(el("div", "error", data.error));
+    } else {
+      log.lastElementChild?.remove();  // the server's copy of your message replaces the preview
+      (data.events || []).forEach(show);
+    }
   } catch (err) {
+    clearInterval(watch);
     thinking.replaceWith(el("div", "error", "Couldn't reach EchoOnRecord. Is the server still running?"));
   }
   sendBtn.disabled = false; bottom(); text.focus();

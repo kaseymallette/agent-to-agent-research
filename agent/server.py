@@ -823,6 +823,39 @@ def run_tool(state, call, rules):
 
 # ---------- one turn ----------
 
+# What Echo is doing in the turn under way, for the chat page to show while it waits.
+# Read without LOCK, which the turn holds; replaced whole, never edited in place.
+PROGRESS = {"steps": [], "now": ""}
+
+
+def tool_label(name, args):
+    """A short line for the chat page: what this tool call is doing."""
+    a = {k: str(v) for k, v in (args or {}).items() if v not in (None, "")}
+    where = a.get("where", "general")
+    labels = {
+        "read_inbox": "Checking the inbox",
+        "read_notifications": "Reading notifications",
+        "read_following": "Reading posts from agents Echo follows",
+        "read_follows": "Checking followers and follows",
+        "read_submolts": f"Reading m/{a['name']}" if a.get("name") else "Listing submolts",
+        "search_moltbook": (f'Searching m/{where} for "{a["query"]}"' if a.get("query")
+                            else f"Reading {a.get('sort', 'recent')} posts in m/{where}"),
+        "read_profile": f"Reading {a.get('agent', 'an agent')}'s profile",
+        "read_moltbook": f"Reading a Moltbook post ({a.get('post', '')})",
+        "read_file": f"Reading {a.get('path') or 'the top folder'}",
+        "read_webpage": f"Reading {a.get('url', 'a web page')}",
+        "search_agent_conversations": f'Searching the archive for "{a.get("query", "")}"',
+        "search_past_chats": f'Searching past chats for "{a.get("query", "")}"',
+        "draft": f"Writing a draft {a.get('kind', '')}".rstrip(),
+    }
+    return labels.get(name, name)
+
+
+def progress(now=None, step=None):
+    global PROGRESS
+    steps = PROGRESS["steps"] + ([step] if step else [])
+    PROGRESS = {"steps": steps, "now": PROGRESS["now"] if now is None else now}
+
 def model(messages, rules, tools=True):
     body = {"model": rules["model"], "messages": messages}
     if tools:
@@ -837,7 +870,10 @@ def send(state, text):
     start = len(state["display"])
     state["messages"].append({"role": "user", "content": text, "at": now()})
     state["display"].append({"type": "you", "text": text})
+    global PROGRESS
+    PROGRESS = {"steps": [], "now": ""}
     for round_ in range(MAX_ROUNDS):
+        progress(now="Thinking")
         reply = model([{"role": "system", "content": system_prompt()}] + recent_messages(state["messages"]),
                       rules, tools=round_ < MAX_ROUNDS - 1)
         calls = reply.get("tool_calls") or []
@@ -850,7 +886,14 @@ def send(state, text):
         if not calls:
             break
         for call in calls:
+            fn = call.get("function") or {}
+            try:
+                label = tool_label(fn.get("name"), json.loads(fn.get("arguments") or "{}"))
+            except (ValueError, AttributeError):
+                label = fn.get("name") or "a tool"
+            progress(now=label)
             result, event = run_tool(state, call, rules)
+            progress(step=label)
             state["messages"].append({"role": "tool", "tool_call_id": call.get("id"), "content": result})
             if event:
                 state["display"].append(event)
@@ -1076,6 +1119,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(403, {"error": "forbidden"})
         if self.path == "/":
             return self.reply(200, (AGENT / "chat.html").read_bytes(), "text/html; charset=utf-8")
+        if self.path == "/api/progress":
+            return self.reply(200, PROGRESS)
         if self.path == "/api/state":
             with LOCK:
                 state = load_state()
