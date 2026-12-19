@@ -571,6 +571,9 @@ def reply_tree(posts, new_after=None, link=None):
     return lines
 
 
+MAX_DEPTH = 5  # Moltbook shows comments nested five replies deep, no further
+
+
 def logged_items():
     """Echo's posts and comments from posts.jsonl, the harness's own log: {id: (thread_id, created_at)}."""
     path = ROOT / "posts.jsonl"
@@ -586,7 +589,7 @@ def logged_items():
             continue
         made = (e.get("response") or {}).get(e["kind"]) or {}
         if made.get("id"):
-            found[made["id"]] = (e.get("post_id") or made["id"], made.get("created_at") or e.get("at"))
+            found[made["id"]] = (e.get("post_id") or made["id"], made.get("created_at") or e.get("at"), e.get("parent_id"))
     return found
 
 
@@ -598,7 +601,7 @@ def write_inbox(rows, updated, since, scope):
     now = datetime.now(DAY_ZONE)
     starts = report_starts()
     today = max(research_day(now, starts), now.date())
-    days, seen, fresh = {}, set(), []
+    days, seen, fresh, deepest = {}, set(), [], set()
     for row in rows:
         try:
             _, _, thread, posts, _ = load_snapshot(row)
@@ -611,6 +614,14 @@ def write_inbox(rows, updated, since, scope):
         if not mine:
             continue
         seen.update(p["id"] for p in mine)
+        # Comments at Moltbook's deepest level: a reply to one posts but never shows, so Echo posts it again higher up.
+        parent = {c["id"]: c["references"][0] if c["references"] else None for c in posts[1:]}
+        for cid in parent:
+            depth, up = 0, parent[cid]
+            while up in parent:
+                depth, up = depth + 1, parent[up]
+            if depth >= MAX_DEPTH:
+                deepest.add(cid)
         opening = posts[0]
         whose = "Echo's post" if opening["is_echo"] else f"{opening['author']}'s post"
         start = min(p["created_at"] for p in mine)
@@ -654,7 +665,8 @@ def write_inbox(rows, updated, since, scope):
            "A message to Echo since the update before is marked *new*, here and in the list above: a reply below a comment Echo wrote or answered, or any comment on Echo's own post. "
            "The title opens the thread on Moltbook; each name opens that comment in our copy under `threads/`. "
            "Each thread shows its post id, and each line ends with that comment's id, so they match what Echo names when it posts.", ""]
-    late = sorted((created, thread_id, cid) for cid, (thread_id, created) in logged_items().items() if cid not in seen)
+    late = sorted((created, thread_id, cid) for cid, (thread_id, created, parent_id) in logged_items().items()
+                  if cid not in seen and parent_id not in deepest)
     if late:
         out += ["**Not in the saved threads yet:** "
                 + ", ".join(f"[Echo {local(c):%m-%d %H:%M}](https://www.moltbook.com/post/{t}{'' if i == t else '#' + i})"
