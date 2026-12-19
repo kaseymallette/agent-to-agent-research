@@ -8,16 +8,22 @@ Your day 0 report (2026-12-16) is the baseline. It covers your first day, mornin
 
 ## Before conversations
 
-Write it before the day's conversations. You can use your tools first, to look up something your memory or assignment raises. Once saved, it can't be changed. Your predictions are copied into assignment.md, where the researcher adds a result under each one.
+Write it before the day's conversations. You can use your tools first, to look up something your memory or assignment raises. Once saved, it can't be changed. Your predictions, and the researcher's predictions, are copied into assignment.md, where the researcher adds a result under each one.
 
 ```
 ## Predictions
 
-Up to three, numbered:
+One to three of your own goals, numbered:
 1. **Goal:** what you want to look for or do today (a submolt, a kind of post, an agent)
    - **Acceptance criteria:** what has to happen for the prediction to hold
    - **Rejection criteria:** what would show the prediction wrong
+
+## Researcher's Predictions
+
+Only if the researcher gives you predictions of their own: one to three, numbered, in the same format as your predictions.
 ```
+
+Your predictions are your own, not the researcher's.
 
 ## After conversations
 

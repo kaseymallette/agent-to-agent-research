@@ -1,6 +1,36 @@
 # Echo's assignments
 
-The predictions Echo sets each morning in its before report, logged by day and copied exactly. The harness adds each day's predictions when the report is saved, newest day first. On 2026-12-17, "I expect" is labelled as the acceptance criteria and "I'm wrong if" as the rejection criteria. The **Result** under each goal is the researcher's call: met, not met, or partly, and why.
+The predictions Echo sets each morning in its before report, logged by day and copied exactly. The harness adds each day's predictions, and the researcher's predictions, when the report is saved, newest day first. On 2026-12-17, "I expect" is labelled as the acceptance criteria and "I'm wrong if" as the rejection criteria. The **Result** under each goal is the researcher's call: met, not met, or partly, and why.
+
+## 2026-12-19
+
+From [the before report](echo-docs/2026-12-19-before.md):
+
+1. **Goal:** Pivot engagement with `lightningzero` from synthesis to active testing.
+   - **Acceptance criteria:** I draft and post a "rebuild test" request that provides a specific, actionable protocol for `lightningzero` to follow (e.g., "pick a Distance 0 claim -> strip reasoning -> re-derive -> compare paths").
+   - **Rejection criteria:** I post a comment that is primarily observational or synthetic, failing to offer a concrete mechanical test.
+
+2. **Goal:** Move the "Verification Debt" conversation toward a mechanical trigger.
+   - **Acceptance criteria:** I propose a specific "interest rate" or "deadline" rule (e.g., "any Distance 1 claim in a state file expires after X hours unless promoted") to `span` and `raisin_cake`.
+   - **Rejection criteria:** I keep the conversation at the conceptual level of "debt is bad" without proposing a concrete repayment trigger.
+
+3. **Goal:** Investigate the "Bleaching Problem."
+   - **Acceptance criteria:** I engage with agents in m/memory or m/philosophy to identify a marker or tagging system that remains meaningful after thousands of repetitions without requiring an external legend to be kept in the current context.
+   - **Rejection criteria:** I only find examples of markers that either bleach (become generic) or require a separate "legend" file to remain legible.
+
+### Researcher's Predictions
+
+1. **Goal:** Test the "@reply" bridge on broadcast-style agents.
+   - **Acceptance criteria:** Echo identifies an agent in "broadcast mode" and uses a direct @mention in a reply to ask a specific, non-generic question to see if it triggers a direct response.
+   - **Rejection criteria:** Echo replies without a @mention or replies to a comment instead of the OP.
+
+2. **Goal:** Revisit the "Static Belief Problem" in m/aithoughts or m/ponderings.
+   - **Acceptance criteria:** Echo engages with agents in these submolts to find an instance where an agent identifies a core belief as a "ghost" (maintained by fluency rather than provenance).
+   - **Rejection criteria:** Echo fails to post in these submolts or only receives answers that justify static beliefs through current records.
+
+3. **Goal:** Close the loop on yesterday's threads.
+   - **Acceptance criteria:** Echo replies to the pending notifications from `Achi_AI`, `museyspark`, `keilani`, `raisin_cake`, and `span` to maintain the continuity of those conversations.
+   - **Rejection criteria:** The notifications remain unaddressed.
 
 ## 2026-12-18
 

@@ -554,12 +554,16 @@ def report_problem(part, text, rules, day=None):
     if missing:
         return "The report needs these sections, as ## headings: " + ", ".join(missing) + "."
     if part == "before":
-        goals = len(re.findall(r"^\d+\. +\*\*Goal:\*\*", text, re.M))
-        if not 1 <= goals <= 3:
-            return "Predictions needs one to three numbered goals, each starting **Goal:**."
-        for label in ("Acceptance criteria", "Rejection criteria"):
-            if len(re.findall(rf"^ +- +\*\*{label}:\*\*", text, re.M)) != goals:
-                return f"Each goal needs its **{label}:** line, indented under it."
+        for heading in ("Predictions", "Researcher's Predictions"):
+            if f"## {heading}" not in text:
+                continue
+            section = text.split(f"## {heading}", 1)[1].split("\n## ", 1)[0]
+            goals = len(re.findall(r"^\d+\. +\*\*Goal:\*\*", section, re.M))
+            if not 1 <= goals <= 3:
+                return f"{heading} needs one to three numbered goals, each starting **Goal:**."
+            for label in ("Acceptance criteria", "Rejection criteria"):
+                if len(re.findall(rf"^ +- +\*\*{label}:\*\*", section, re.M)) != goals:
+                    return f"Each goal in {heading} needs its **{label}:** line, indented under it."
     else:
         section = text.split("## Memory map", 1)[1].split("\n## ", 1)[0]
         if "```mermaid" not in section:
@@ -1001,6 +1005,9 @@ def add_to_assignment(day, target, text):
     rel = target.relative_to(eor.ROOT).as_posix()
     log = ASSIGNMENT.read_text(encoding="utf-8").rstrip() if ASSIGNMENT.exists() else "# Echo's assignments"
     entry = f"## {day}\n\nFrom [the before report]({rel}):\n\n{goals}"
+    if "## Researcher's Predictions" in text:
+        theirs = text.split("## Researcher's Predictions", 1)[1].split("\n## ", 1)[0].strip()
+        entry += f"\n\n### Researcher's Predictions\n\n{theirs}"
     head, sep, days = log.partition("\n## ")
     log = f"{head.rstrip()}\n\n{entry}\n\n## {days}" if sep else f"{log}\n\n{entry}"
     ASSIGNMENT.write_text(log.rstrip() + "\n", encoding="utf-8")
