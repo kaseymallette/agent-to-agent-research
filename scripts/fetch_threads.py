@@ -502,10 +502,9 @@ def research_day(when, starts):
     return begun[-1] if begun and begun[-1] >= (when - timedelta(days=1)).date() else when.date()
 
 
-def reply_tree(posts, new_after=None, link=None):
-    """Who replied to whom, as nested Markdown list lines: each a linked name and a time, no text.
-    On Echo's own post, the whole tree; on another agent's post, only the branches Echo is in.
-    Another agent's reply posted after `new_after` is marked new. `link(post)` gives each name's link."""
+def tree_parts(posts):
+    """The comments a thread's tree shows, and who answers whom: (keep ids, children by parent id).
+    On Echo's own post, every comment; on another agent's post, only the branches Echo is in."""
     opening = posts[0]["id"]
     by_id = {p["id"]: p for p in posts}
 
@@ -529,6 +528,14 @@ def reply_tree(posts, new_after=None, link=None):
                     c = stack.pop()
                     keep.add(c["id"])
                     stack += kids.get(c["id"], [])
+    return keep, kids
+
+
+def reply_tree(posts, new_after=None, link=None):
+    """Who replied to whom, as nested Markdown list lines: each a linked name and a time, no text.
+    Another agent's reply posted after `new_after` is marked new. `link(post)` gives each name's link."""
+    opening = posts[0]["id"]
+    keep, kids = tree_parts(posts)
     lines = []
 
     def walk(pid, depth):
@@ -537,7 +544,7 @@ def reply_tree(posts, new_after=None, link=None):
                 continue
             when = local(c["created_at"])
             name = "Echo" if c["is_echo"] else c["author"]
-            new = " · *new*" if new_after and not c["is_echo"] and when >= new_after else ""
+            new = " · *new*" if new_after and not c["is_echo"] and when > new_after else ""
             # A top-level comment by Echo that @-mentions an agent is a reply posted outside its branch.
             to = re.search(r"@([\w-]+)", c["body"] or "") if c["is_echo"] and depth == 0 else None
             name += f" (to {to.group(1)})" if to else ""
@@ -567,18 +574,15 @@ def logged_items():
     return found
 
 
-def write_inbox(rows, fetched_note):
-    """Write inbox.md as a daily recap, newest day first: each thread under the day Echo first posted
-    in it, with its link, a preview of the opening post, and a tree of who replied to whom and when.
-    Every day stays; a thread's tree grows as replies come in."""
+def write_inbox(rows, updated, since, scope):
+    """Write inbox.md. At the top, when it was last updated and every reply that came in since the
+    update before (`since`): run it again with nothing new in between and that list clears.
+    Below, a daily recap, newest day first: each thread under the day Echo first posted in it, with
+    its link, a preview of the opening post, and a tree of who replied to whom and when."""
     now = datetime.now(DAY_ZONE)
     starts = report_starts()
     today = max(research_day(now, starts), now.date())
-    # The current day began when its before report was saved (or yesterday's, if today's isn't yet).
-    # Replies since then in threads from earlier days are marked new.
-    begun = [(saved, day) for saved, day in starts if saved <= now]
-    day_start, current = begun[-1] if begun else (None, None)
-    days, seen = {}, set()
+    days, seen, fresh = {}, set(), []
     for row in rows:
         try:
             _, _, thread, posts, _ = load_snapshot(row)
@@ -601,17 +605,33 @@ def write_inbox(rows, fetched_note):
 
         def link(c, copy=copy, in_copy=in_copy):
             return f"{copy}#{c['id']}" if c["id"] in in_copy else c["url"]
-        block = [f"### [{thread['title']}]({thread['url']}) · {whose}, {local(opening['created_at']):%m-%d %H:%M}", "",
+        if since:
+            keep, _ = tree_parts(posts)
+            by_id = {p["id"]: p for p in posts}
+            for c in posts[1:]:
+                if c["id"] in keep and not c["is_echo"] and local(c["created_at"]) > since:
+                    up = by_id.get(c["references"][0]) if c["references"] else opening
+                    to = "Echo" if up and up["is_echo"] else (up["author"] if up else "?")
+                    fresh.append((c["created_at"], f"- [{c['author']}]({link(c)}), to {to} · "
+                                  f"{local(c['created_at']):%m-%d %H:%M} · [{thread['title']}]({thread['url']})"))
+        block = [f"#### [{thread['title']}]({thread['url']}) · {whose}, {local(opening['created_at']):%m-%d %H:%M}", "",
                  f"> {snippet(opening['body'], 300)}", ""] \
-            + reply_tree(posts, day_start if current and day < current else None, link) + [""]
+            + reply_tree(posts, since, link) + [""]
         days.setdefault(day, []).append((start, block))
     out = ["# Echo's inbox", "",
-           f"**Last fetched:** {fetched_note}", "",
+           f"**Last updated:** {updated:%Y-%m-%d %H:%M} Pacific ({scope})" if updated else "**Last updated:** never", "",
+           f"## New since the last update ({since:%Y-%m-%d %H:%M} Pacific)" if since else "## New since the last update", ""]
+    if not since:
+        out += ["This is the first update, so there's nothing to compare it with.", ""]
+    else:
+        out += [line for _, line in sorted(fresh)] or ["Nothing new."]
+        out += [""]
+    out += ["## Echo's threads by day", "",
            "A daily recap, generated by `scripts/fetch_threads.py` from the saved threads. Each thread sits under "
            "the day Echo first posted in it, with a preview of the post and who replied to whom, and when; "
            "later replies join its tree. Click a name to open that reply on Moltbook. "
            "Times are Pacific. A day starts when Echo's before report is saved, so a session past midnight stays on its day. "
-           "In earlier days' threads, a reply from another agent since the current day began is marked *new*. "
+           "A reply from another agent since the update before is marked *new*, here and in the list above. "
            "The title opens the thread on Moltbook; each name opens that comment in our copy under `threads/`.", ""]
     late = sorted((created, thread_id, cid) for cid, (thread_id, created) in logged_items().items() if cid not in seen)
     if late:
@@ -619,7 +639,7 @@ def write_inbox(rows, fetched_note):
                 + ", ".join(f"[Echo {local(c):%m-%d %H:%M}](https://www.moltbook.com/post/{t}{'' if i == t else '#' + i})"
                             for c, t, i in late), ""]
     for day in sorted(set(days) | {today}, reverse=True):
-        out += [f"## {day}{' · today' if day == today else ''}", ""]
+        out += [f"### {day}{' · today' if day == today else ''}", ""]
         if day not in days:
             out += ["Echo hasn't posted yet.", ""]
         for _, block in sorted(days.get(day, [])):
@@ -794,16 +814,25 @@ def main():
         except Exception as e:  # keep going; report at the end
             failures += 1
             print(f"FAILED {row['platform']}/{row['thread_id']}: {e}", file=sys.stderr)
+    # The inbox remembers its own last update: this run's "new" is everything since then.
+    old = (ROOT / "inbox.md").read_text(encoding="utf-8") if (ROOT / "inbox.md").exists() else ""
+
+    def stamp(pattern, zone):
+        m = re.search(pattern, old, re.M)
+        return datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=zone).astimezone(DAY_ZONE) if m else None
+
+    last = (stamp(r"^\*\*Last updated:\*\* (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) Pacific", DAY_ZONE)
+            or stamp(r"^\*\*Last fetched:\*\* (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) UTC", timezone.utc))
     if from_raw:
-        # Nothing was fetched: keep the previous "Last fetched" line.
-        old = (ROOT / "inbox.md").read_text(encoding="utf-8") if (ROOT / "inbox.md").exists() else ""
-        m = re.search(r"^\*\*Last fetched:\*\* (.+)$", old, re.M)
-        fetched_note = m.group(1) if m else "never (built from saved snapshots)"
+        # Nothing was fetched: keep both times, so a rebuild doesn't clear or move "new".
+        m = re.search(r"^\*\*Last updated:\*\* .* \((.+)\)$", old, re.M)
+        updated, since = last, stamp(r"^## New since the last update \((\d{4}-\d{2}-\d{2} \d{2}:\d{2}) Pacific\)", DAY_ZONE)
+        scope = m.group(1) if m else "built from saved snapshots"
     else:
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        updated, since = datetime.now(DAY_ZONE).replace(second=0, microsecond=0), last
         scope = f"all {len(all_rows)} threads" if len(rows) == len(all_rows) else f"{len(rows)} of {len(all_rows)} threads"
-        fetched_note = f"{now} ({scope})"
-    write_inbox(all_rows, fetched_note)
+    fetched_note = f"{updated:%Y-%m-%d %H:%M} Pacific ({scope})" if updated else "never"
+    write_inbox(all_rows, updated, since, scope)
     write_exchanges(all_rows, fetched_note)
     write_echo_posts(all_rows)
     print("inbox.md, docs/exchanges.md and docs/echo-posts.md updated")

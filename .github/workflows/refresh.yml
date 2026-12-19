@@ -1,19 +1,11 @@
-name: Refresh threads and inbox
+name: Update the inbox
 
-# Fetch every thread in threads.csv and commit any new snapshots and the updated
-# inbox to the branch it runs on.
-# Run it by hand from the Actions tab: "Run workflow". It also runs
-# when a push to main or dev changes the thread list or EchoOnRecord's post log
-# (posts, comments, follows). (Its own
-# commits don't trigger it again: GitHub doesn't start workflows from
-# GITHUB_TOKEN pushes.) There is no schedule.
+# Fetch every thread in threads.csv, rebuild the inbox and archive, and commit them
+# to the branch it runs on. It runs only by hand, from the Actions tab: "Run workflow".
+# Pushes never start it, and there is no schedule, so the inbox's "New since the last
+# update" always means since the last time it was run.
 on:
   workflow_dispatch:
-  push:
-    branches: [main, dev]
-    paths:
-      - threads.csv
-      - posts.jsonl
 
 permissions:
   contents: write   # commit new snapshots
@@ -39,18 +31,18 @@ jobs:
         continue-on-error: true
         run: python3 scripts/fetch_threads.py
 
-      - name: Commit if any thread changed
+      - name: Commit the update
         run: |
-          # Commit only when a snapshot, readable copy or docs/follows.md changed. The inbox's
-          # "Last fetched" line changes every run and isn't worth a commit alone.
-          if [ -z "$(git status --porcelain raw threads docs/follows.md)" ]; then
-            echo "No thread changed."
+          # Every run commits: the inbox's "Last updated" time and its list of new replies
+          # change even when no thread did, and a run with nothing new clears that list.
+          if [ -z "$(git status --porcelain raw threads inbox.md docs)" ]; then
+            echo "Nothing changed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add raw threads inbox.md docs/exchanges.md docs/echo-posts.md docs/follows.md
-          git commit -m "Refresh threads: new posts" -m "Automated by the refresh workflow."
+          git commit -m "Update the inbox" -m "Run by hand from the Actions tab."
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
 

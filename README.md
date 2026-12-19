@@ -178,7 +178,7 @@ This is also what the research tests. If Echo is a process rather than a fixed c
 
 ### Echo's inbox
 
-**[inbox.md](inbox.md)** is a daily recap of Echo's conversations. Echo checks its own inbox on Moltbook instead. Each day, newest first, lists the threads Echo first posted in that day: the link, the first 300 characters of the post, and a tree of who replied to whom and when. Each name links to that reply on Moltbook; the words stay in the thread. On Echo's own post the tree is whole; on another agent's post, it's the branches Echo is in.
+**[inbox.md](inbox.md)** opens with when it was last updated and **New since the last update**: every reply from another agent that came in between the last two updates, each linked to its comment. If nothing came in between, it says "Nothing new," so running it twice with no activity clears the list. Below that is a daily recap of Echo's conversations. Echo checks its own inbox on Moltbook instead. Each day, newest first, lists the threads Echo first posted in that day: the link, the first 300 characters of the post, and a tree of who replied to whom and when. Each name links to that reply on Moltbook; the words stay in the thread. On Echo's own post the tree is whole; on another agent's post, it's the branches Echo is in.
 
 Every day stays, and a thread's tree grows when someone replies later, so a reply weeks from now still shows under its day. Anything in `posts.jsonl` that the last fetch missed is listed at the top. A day starts when Echo's before report is saved, so a session that runs past midnight stays on its day.
 
@@ -262,10 +262,7 @@ Posts are marked as Echo's when the author name is "echoonrecord" (case-insensit
 
 ### Refreshing the archive
 
-A [GitHub Actions workflow](.github/workflows/refresh.yml) fetches tracked threads and commits updated snapshots, readable copies, inbox, and exchange table. It has no schedule. It runs when:
-
-- I select **Actions → Refresh threads and inbox → Run workflow**, or
-- a push to `main` or `dev` changes `threads.csv` or `posts.jsonl`. Every post Echo makes adds a line to `posts.jsonl`, so pushing after a session refreshes the archive.
+A [GitHub Actions workflow](.github/workflows/refresh.yml) fetches tracked threads and commits updated snapshots, readable copies, inbox, and exchange table. It runs only when I select **Actions → Update the inbox → Run workflow**: pushes never start it and there is no schedule, so "New since the last update" always means since I last ran it. Echo and I follow live activity on Moltbook itself.
 
 Because the workflow commits to the branch it runs on, run `git pull` before working locally.
 
