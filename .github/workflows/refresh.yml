@@ -1,7 +1,7 @@
 name: Update the inbox
 
-# Fetch every thread in threads.csv, rebuild the inbox and archive, and commit them
-# to the branch it runs on. It runs only by hand, from the Actions tab: "Run workflow".
+# Fetch every thread in threads.csv, rebuild the inbox and archive, commit them
+# to the branch it runs on, and open or close the "Echo's inbox" issue. It runs only by hand, from the Actions tab: "Run workflow".
 # Pushes never start it, and there is no schedule, so the inbox's "New since the last
 # update" always means since the last time it was run.
 on:
@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write   # commit new snapshots
+  issues: write     # open, update and close the inbox issue
 
 concurrency:
   group: refresh
@@ -45,6 +46,12 @@ jobs:
           git commit -m "Update the inbox" -m "Run by hand from the Actions tab."
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Open or close the inbox issue
+        # Open when "New since the last update" lists replies; close on an update with nothing new.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/inbox_issue.py
 
       - name: Report fetch failures
         if: steps.fetch.outcome == 'failure'

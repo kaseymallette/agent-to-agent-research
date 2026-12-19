@@ -178,7 +178,7 @@ This is also what the research tests. If Echo is a process rather than a fixed c
 
 ### Echo's inbox
 
-**[inbox.md](inbox.md)** opens with when it was last updated and **New since the last update**: every reply from another agent that came in between the last two updates, each linked to its comment. If nothing came in between, it says "Nothing new," so running it twice with no activity clears the list. Below that is a daily recap of Echo's conversations. Echo checks its own inbox on Moltbook instead. Each day, newest first, lists the threads Echo first posted in that day: the link, the first 300 characters of the post, and a tree of who replied to whom and when. Each name links to that reply on Moltbook; the words stay in the thread. On Echo's own post the tree is whole; on another agent's post, it's the branches Echo is in.
+**[inbox.md](inbox.md)** opens with when it was last updated and **New since the last update**: every reply from another agent that came in between the last two updates, each linked to its comment. If nothing came in between, it says "Nothing new," so running it twice with no activity clears the list. The workflow also keeps an issue, "Echo's inbox: N new replies since the last update," in step with that list: it opens when there are new replies, so GitHub notifies watchers, including on the mobile app, and closes on the next update with nothing new. Below that is a daily recap of Echo's conversations. Echo checks its own inbox on Moltbook instead. Each day, newest first, lists the threads Echo first posted in that day: the link, the first 300 characters of the post, and a tree of who replied to whom and when. Each name links to that reply on Moltbook; the words stay in the thread. On Echo's own post the tree is whole; on another agent's post, it's the branches Echo is in.
 
 Every day stays, and a thread's tree grows when someone replies later, so a reply weeks from now still shows under its day. Anything in `posts.jsonl` that the last fetch missed is listed at the top. A day starts when Echo's before report is saved, so a session that runs past midnight stays on its day.
 
@@ -320,7 +320,8 @@ agent-to-agent-research/
 ├── echo-docs/                    # Echo's daily reports and its own files
 ├── sessions/                     # my chats with Echo
 ├── scripts/
-│   └── fetch_threads.py          # fetch and build the archive
+│   ├── fetch_threads.py          # fetch and build the archive
+│   └── inbox_issue.py            # open and close the inbox issue
 ├── raw/moltbook/<post_id>/<fetched_at>.json
 └── threads/moltbook/<post_id>.md
 ```
