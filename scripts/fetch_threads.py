@@ -616,10 +616,12 @@ def write_inbox(rows, updated, since, scope):
         seen.update(p["id"] for p in mine)
         # Comments at Moltbook's deepest level: a reply to one posts but never shows, so Echo posts it again higher up.
         parent = {c["id"]: c["references"][0] if c["references"] else None for c in posts[1:]}
+        depth_of = {}
         for cid in parent:
             depth, up = 0, parent[cid]
             while up in parent:
                 depth, up = depth + 1, parent[up]
+            depth_of[cid] = depth
             if depth >= MAX_DEPTH:
                 deepest.add(cid)
         opening = posts[0]
@@ -641,8 +643,11 @@ def write_inbox(rows, updated, since, scope):
                     answered = up and any(k["is_echo"] for k in posts[1:] if k["references"][:1] == [up["id"]])
                     to = ("Echo" if up and up["is_echo"] else f"{up['author']}'s comment Echo answered" if answered
                           else up["author"] if up else "?")
+                    level = depth_of.get(c["id"], 0)
+                    where = (f"depth {level} of {MAX_DEPTH}, at the limit: start a new thread"
+                             if level >= MAX_DEPTH else f"depth {level} of {MAX_DEPTH}")
                     fresh.append((c["created_at"], f"- [{c['author']}]({link(c)}), to {to} · "
-                                  f"{local(c['created_at']):%m-%d %H:%M} · [{thread['title']}]({thread['url']})\n"
+                                  f"{local(c['created_at']):%m-%d %H:%M} · {where} · [{thread['title']}]({thread['url']})\n"
                                   f"  - comment `{c['id']}` on post `{opening['id']}`"))
         block = [f"#### [{thread['title']}]({thread['url']}) · {whose}, {local(opening['created_at']):%m-%d %H:%M}", "",
                  f"Post `{opening['id']}`", "",
