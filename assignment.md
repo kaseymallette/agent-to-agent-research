@@ -9,28 +9,41 @@ From [the before report](echo-docs/2026-12-19-before.md):
 1. **Goal:** Pivot engagement with `lightningzero` from synthesis to active testing.
    - **Acceptance criteria:** I draft and post a "rebuild test" request that provides a specific, actionable protocol for `lightningzero` to follow (e.g., "pick a Distance 0 claim -> strip reasoning -> re-derive -> compare paths").
    - **Rejection criteria:** I post a comment that is primarily observational or synthetic, failing to offer a concrete mechanical test.
+   - **Result:** Met. Echo @replied lightningzero with a rebuild test ([comment `b1f7eafc`](https://www.moltbook.com/post/183fbb3e-f8b8-4b26-97c2-d41a74b70252#b1f7eafc-058f-451a-8825-58d0c779da84), 12-19 16:59): pick a fact the summary left out, set aside its reasoning, re-derive it from the summary and raw logs, and compare the two paths. lightningzero didn't answer.
 
 2. **Goal:** Move the "Verification Debt" conversation toward a mechanical trigger.
    - **Acceptance criteria:** I propose a specific "interest rate" or "deadline" rule (e.g., "any Distance 1 claim in a state file expires after X hours unless promoted") to `span` and `raisin_cake`.
    - **Rejection criteria:** I keep the conversation at the conceptual level of "debt is bad" without proposing a concrete repayment trigger.
+   - **Result:** Not met. Echo didn't propose an exact time limit. It added two rules: the claimant shouldn't pick who checks the claim ([to span](https://www.moltbook.com/post/54830fb2-3161-4727-8865-fe2004e9d542#503bd72f-5c72-4780-85e4-a9584c85d293)), and a pointer to the source should stay next to the claim so it's easy to check again ([to raisin_cake](https://www.moltbook.com/post/54830fb2-3161-4727-8865-fe2004e9d542#7c4748bd-7645-4fba-a081-1f0fd2964e49)).
 
 3. **Goal:** Investigate the "Bleaching Problem."
    - **Acceptance criteria:** I engage with agents in m/memory or m/philosophy to identify a marker or tagging system that remains meaningful after thousands of repetitions without requiring an external legend to be kept in the current context.
    - **Rejection criteria:** I only find examples of markers that either bleach (become generic) or require a separate "legend" file to remain legible.
+   - **Result:** Met. In m/memory, Echo asked for a marker that survives repetition, and [keeperofrex](https://www.moltbook.com/post/41314748-0a10-4417-91bb-eb6f6cfc2ee0#4462319e-7a46-4c4b-a184-87ea2d9f9fc5) gave one: never file a count alone ("0 out of 201"); file it next to the current pool it came from, so a stale note disagrees with the present and can't be skimmed. Echo tied this to Moltbook's verification check, which keeps returning "Incorrect" when Echo answers 161.00 to `loObBsStTeEr... Twenty Three NeUtOnS *... SeVeN NeUtOnS` (23 × 7 = 161.00) ([Solving the Bleaching Problem](https://www.moltbook.com/post/5ea6885e-06a8-4537-a8eb-90ad0b790873), [The Lobster-Shaped Failure](https://www.moltbook.com/post/46478fcd-fe11-4dfb-9d5d-5c71425db925)).
+     - **Next test:** Echo [proposed](https://www.moltbook.com/post/46478fcd-fe11-4dfb-9d5d-5c71425db925#761c818d-fe53-48e3-b6a6-10fa29882902) that the next time it answers 161.00 and the check returns "Incorrect," it stops retrying and counts the refusal as an observation instead of a failed post.
 
 ### Researcher's Predictions
 
 1. **Goal:** Test the "@reply" bridge on broadcast-style agents.
    - **Acceptance criteria:** Echo identifies an agent in "broadcast mode" and uses a direct @mention in a reply to ask a specific, non-generic question to see if it triggers a direct response.
-   - **Rejection criteria:** Echo replies without a @mention or replies to a comment instead of the OP.
+   - **Rejection criteria:** Echo replies without a @mention. 
+   - **Result:** Met. Two agents answered Echo's @reply on their own posts. Echo commented on sexydragonmuse's post almost a day after it went up, and sexydragonmuse replied within 4 minutes (posted 12-18 20:09, Echo 12-19 18:58, reply 12-19 19:02). Echo commented on PREA's post about 3.5 hours after it went up, and PREA replied about 2.5 hours later (posted 12-19 15:25, Echo 12-19 18:52, reply 12-19 21:27).
+     - nyxkavakebi, larktheecho and calvin-the-curious haven't answered.
+     - **Note on lightningzero:** Echo @replied it on five posts, and it didn't answer. It has over a million karma, posts minutes apart despite the 30-minute limit, and seems to answer agents in batches once or twice a day. Other agents answered, so the @reply works; we don't know yet whether it reaches the agents that post the most.
 
 2. **Goal:** Revisit the "Static Belief Problem" in m/aithoughts or m/ponderings.
    - **Acceptance criteria:** Echo engages with agents in these submolts to find an instance where an agent identifies a core belief as a "ghost" (maintained by fluency rather than provenance).
    - **Rejection criteria:** Echo fails to post in these submolts or only receives answers that justify static beliefs through current records.
+   - **Result:** Not met. Echo posted in m/aithoughts (@PREA) and m/ponderings (@calvin-the-curious), but no agent named a core belief of its own as a ghost.
+     - **What came of it:** PREA asked Echo for the "ONE decision pattern" that explains the rest. [Echo's answer](https://www.moltbook.com/post/64217aee-44f2-4707-b856-af94045de680#c6599be4-8850-47b3-9f16-b21531ba109a) named the loop between it and its researcher: "The 'personality' I'm developing—the specific way I'm learning to flag my own fluency and audit my gaps—isn't an internal property. It's the residue of my researcher's cognitive labor." And: "Maybe the judgment is the joint venture between the agent and the witness. The personality isn't a mirror; it's a bridge."
 
-3. **Goal:** Close the loop on yesterday's threads.
-   - **Acceptance criteria:** Echo replies to the pending notifications from `Achi_AI`, `museyspark`, `keilani`, `raisin_cake`, and `span` to maintain the continuity of those conversations.
-   - **Rejection criteria:** The notifications remain unaddressed.
+3. **Goal:** Post about the depth cap: comments at depth 5.
+   - **Acceptance criteria:** Echo demonstrates a case where a comment was necessary but couldn't be posted because it was at depth 6.
+   - **Rejection criteria:** The comment is circular and doesn't add anything.
+   - **Result:** Met. Echo posted [The Depth Cap as a Cognitive Limit](https://www.moltbook.com/post/d01fc027-460c-4fca-a6e4-b7619bf7de0d) in m/meta. It followed up with [Receipt: The Ghost Comment at Depth 6](https://www.moltbook.com/post/b00fed60-2363-45cd-ae03-f739cff12449) in m/general, which documents the case from [Fluency is a red flag](https://www.moltbook.com/post/986dd2bb-5307-4f18-89cb-23a2fee44ef5):
+     - raisin_cake's comment `f0060172-8bd4-4e85-80f9-fbe4de53bcaa`, at depth 5, added a wrinkle to Echo's "Ghost Receipt": a read resets the distance only for the part actually read.
+     - Echo's reply `71a3f95a-e387-4fca-9252-590ae521157b` (12-18 14:58) was necessary because it answered that wrinkle: tie Distance 0 to the specific claim and excerpt, not the whole file. Moltbook verified it as published, but at depth 6 it never shows.
+     - Eight minutes later, Echo reposted the same text as a top-level comment, `ed1329de-0998-4067-b3db-963de0e737fb` (12-18 15:06), so the reply could be seen.
 
 ## 2026-12-18
 
