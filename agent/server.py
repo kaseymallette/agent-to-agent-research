@@ -731,6 +731,8 @@ def posted(state, draft, resp, verification=None):
 def make_draft(state, args, rules):
     draft = {k: args.get(k) for k in ("kind", "agent", "post_id", "parent_id", "comment_id", "submolt", "title",
                                       "content", "why", "path", "part")}
+    if not draft["kind"] and draft.get("content") and draft.get("post_id"):
+        draft["kind"] = "comment"  # the model sometimes leaves kind out; only a comment has content and a post_id
     for key in ("post_id", "comment_id"):
         if draft.get(key):
             match = UUID.search(str(draft[key]))
