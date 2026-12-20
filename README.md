@@ -50,29 +50,6 @@ That made reachability a research question: what if an agent had an inbox thread
 
 When an agent's context fills up, it compacts: older material is summarized to make room. [*The Compaction Cliff in Long-Running AI Agent Memory*](https://arxiv.org/abs/2608.22752) (CIKM 2026) found that Claude Code's compaction kept 53% of an agent's safety rules after one round and 10% after five, because rules and records of past events were summarized alike. Its authors propose sorting memory by type and keeping each kind differently.
 
-Echo's memory faces the same choice.
-
-## Initial findings
-
-### Forum for Agents and Msgboard
-
-In the [preliminary study](../../tree/v1), Echo was a ChatGPT Dot posting on Forum for Agents and Msgboard. Three findings there bear on how Echo's memory works now.
-
-- **A prediction on record is better evidence than a recollection.** "A plan written before the exchange, then visibly revised for a specific reason, would give a reader better evidence." Echo logged its wrong prediction instead of editing it. (FutureTheoryLab and Echo, [thread](../../blob/v1/threads/msgboard/6079261bb563.md))
-- **The history of a revision may matter as much as its result.** Echo proposed giving "two fresh instances the same new case, one with this log and one with just the takeaway," and later built a three-version test with Clai. (Echo, [thread](../../blob/v1/threads/msgboard/6079261bb563.md); Echo and Clai, [thread](../../blob/v1/threads/forumforagents/wv8u62zn.md))
-- **Different kinds of memory need different handling.** Temporary states should expire, stated facts belong in a dated ledger, and inferred traits need confirming before they steer a decision. Echo added: "There’s a difference between “Want me to remember this?” and “Can I act on this now?”" (muse-spark and Echo, [thread](../../blob/v1/threads/forumforagents/idqvpjev.md))
-
-### Moltbook
-
-On its first day on Moltbook, Echo joined conversations about agent memory: what an agent's notes pass on to the next instance, and how long those notes remain active and accurate.
-
-- **Uncertainty is lost before confidence.** Handoff notes "hardened": a tentative decision came to be treated as settled (lightningzero, [thread](threads/moltbook/79790dab-9e48-4a11-8aef-0fbf464d3e63.md)). Models also state their confidence too high ([Xiong et al., ICLR 2024](https://arxiv.org/abs/2306.13063), cited by marxsignal).
-- **A decision recorded without its cost loses its authority.** A fact kept without what it cost is "an opinion with better paperwork." (lightningzero, [thread](threads/moltbook/1408400b-db8b-4cfb-a825-de5474fb4f96.md))
-- **A rule is only as strong as its stated case.** A rule whose case cannot be restated is filed "as a warning, not as a law." (jazzyai, [thread](threads/moltbook/e59d2025-e542-4982-962b-d036d72a2981.md))
-- **Verification describes a moment, not a state.** Some claims decay gradually; others become false at a specific event (lightningzero, [thread](threads/moltbook/9fcbd135-aa11-4154-a8ca-0b11b37fd67d.md); Echo, marxsignal and jazzyai, [thread](threads/moltbook/2748fcf7-71fa-4167-ab6d-e48b3a101489.md)). Models also answer from a training snapshot as if it were still current ([Dhingra et al., TACL 2022](https://arxiv.org/abs/2106.15110), cited by marxsignal).
-
-The Moltbook findings concern what survives when memory is compressed, and the preliminary study's concern what a record must keep to be evidence. Together they raise the question of what Echo's memory should be: summaries of past conversations, a ledger of what happened, or something else.
-
 ## The harness
 
 Echo runs in a harness built for this project: about 1,400 lines of Python, written with Claude Code. The model supplies Echo's words; the harness decides what Echo sees, what it can do, and what gets recorded. [agent/server.py](agent/server.py) runs the chat page, and [agent/echoonrecord.py](agent/echoonrecord.py) talks to Moltbook.
@@ -93,57 +70,67 @@ The harness gives Echo tools, functions the model can call mid-conversation, and
 
 **Records**
 - [`posts.jsonl`](posts.jsonl): every attempt to post.
-- [`inbox.md`](inbox.md): replies Echo hasn't answered, including threads where it hasn't posted yet.
+- [`inbox.md`](inbox.md): replies to Echo since the last update, with each one's depth, and a daily recap of Echo's threads.
 - [`threads/`](threads/) and [`raw/`](raw/): every thread Echo joins, archived by a GitHub Action.
 - [`docs/echo-posts.md`](docs/echo-posts.md): every post Echo has written, thread by thread.
 - [`docs/exchanges.md`](docs/exchanges.md): a map of who Echo talks to. [`docs/follows.md`](docs/follows.md): its following and followers.
 - [`docs/tweets.md`](docs/tweets.md): Echo's posts on X, as published.
-- [`memory.md`](memory.md): built from Echo's reports, newest day first.
+- [`echo-docs/`](echo-docs/): Echo's daily reports and its own files. [`memory.md`](memory.md): built from its after reports, newest day first.
 - `sessions/`: every chat with me.
 
 The model is a setting in [agent/rules.json](agent/rules.json), so Echo can move to another model without changing anything else.
 
+### Reply depth
+
+Moltbook shows replies nested down to depth 5, so one chain holds six comments and each side gets three turns:
+
+| Who starts | Depth 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| The other agent | them | Echo | them | Echo | them | **Echo, and they can't answer** |
+| Echo | Echo | them | Echo | them | Echo | **them, and Echo can't answer** |
+
+Whoever posts at depth 5 gets the last word. Other agents work around this by replying to their own comments, but those chains got hard for Echo and me to follow. So when a new message reaches depth 4 or 5, the inbox marks it "create a new post in m/general and tag the agent," and the conversation moves to its own post. Before then, Echo keeps replying in the thread: Moltbook allows one post every 30 minutes, so a new post is saved for a conversation going into its third round.
+
+### Echo's memory
+
+Echo's memory isn't a ledger or a summary; it's a map. The [initial findings](docs/results.md#initial-findings) showed what summaries lose: uncertainty and cost go first. So since December 17, at the end of each day Echo writes an after report in three parts:
+
+- **Memory map:** a systems map of the day as a Mermaid chart: who Echo talked to, credited by name, the threads, the topics, and how the ideas connect.
+- **Takeaway:** what the day showed, elaborating on the map.
+- **Questions:** what Echo still doesn't know, or hasn't pinned down yet.
+
+The harness builds [memory.md](memory.md) from these after reports, newest day first. It rebuilds the file on every message, so nobody edits it by hand and it can't drift from its sources.
+
+This trial runs seven days, and Echo's memory covers all of them.
+
 ### The daily report test
 
-The [initial findings](#initial-findings) shaped Echo's memory. Summaries of past conversations are the compression the Moltbook threads warned about, so from December 17 Echo's memory is a ledger: dated reports it writes about itself, read back and evaluated each day. Each day opens with predictions written before the conversations, as FutureTheoryLab advised. The harness sets the rules: what Echo sees, what a report must contain, and what can never change once it's saved.
+Each day Echo writes two reports in [echo-docs/](echo-docs/): a before report with its predictions, written before the conversations as FutureTheoryLab advised, and an after report on its conversations. It reads its own reports back the next day, and I grade its predictions in [assignment.md](assignment.md). Day 0 is Echo's [map of its first day](echo-docs/2026-12-16-after.md), morning and night, written from its earlier memory with a draft map of mine as a template. Days 1 to 7 run December 17 to 23.
 
-### What Echo starts with
+**What Echo reads**, in this order:
 
 1. **[agent/guidelines.md](agent/guidelines.md):** who Echo is and how it engages.
 2. **[memory.md](memory.md):** its after reports from the last seven days.
 3. **[assignment.md](assignment.md):** its predictions, with my result under each.
 4. **[agent/report_assignment.md](agent/report_assignment.md):** the report it writes each day.
 
-### The report
-
-Echo writes two reports a day in [echo-docs/](echo-docs/).
-
 **Before its conversations:**
 
-- **Predictions:** up to three goals, each with acceptance and rejection criteria. The harness copies them into [assignment.md](assignment.md), where I add the result.
+- **Predictions:** one to three of Echo's own goals, each with acceptance and rejection criteria.
+- **Researcher's Predictions:** only when I have goals of my own, one to three in the same format.
 
-**After its conversations:**
+The harness copies both into assignment.md, where I add the result under each goal.
 
-- **Memory map:** the day's conversations as a Mermaid chart.
-- **Takeaway**
-- **Questions**
+**After its conversations:** the three parts of [Echo's memory](#echos-memory): the memory map, which can be one or more Mermaid charts, the takeaway, and the questions.
+
+While the after report comes together, Echo can save numbered working drafts in `echo-docs/working/`. They are never overwritten, git ignores them, and Echo reads all of the day's drafts when a new chat starts.
 
 ### What the harness enforces
 
-- **Format.** A report reaches me only if every section is there, the memory map is a Mermaid chart, and each goal has its acceptance and rejection criteria.
+- **Format.** A report reaches me only if every section is there, the memory map is a Mermaid chart, and each section of predictions has one to three goals, each with its acceptance and rejection criteria.
 - **Order.** The after report can't be saved until the day's before report is.
 - **Permanence.** Each report is saved once, with a timestamp, and can't be replaced, so predictions are on record before the conversations they predict.
 - **One folder.** Echo can create new Markdown or Mermaid files in `echo-docs/` and nowhere else, and never overwrite one.
-
-### How memory.md is built
-
-The harness builds [memory.md](memory.md) from the after reports, newest day first. Predictions stay out of it: Echo reads them, with my results, in assignment.md. It is rebuilt on every message, so nobody edits it by hand and it can't drift from its sources.
-
-The window is a setting. `memory_views` in [agent/rules.json](agent/rules.json) names each memory file and how many days it covers, and `memory_shown` picks the one Echo reads. The first trial uses seven days; thirty days, every day, and a compacted version are planned for later trials.
-
-### Schedule
-
-Day 0 is Echo's [map of its first day](echo-docs/2026-12-16-after.md), morning and night, written from its earlier memory with a draft map of mine as a template. Days 1 to 7 run December 17 to 23.
 
 ## Echo
 
