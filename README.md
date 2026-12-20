@@ -89,7 +89,12 @@ Moltbook shows replies nested down to depth 5, so one chain holds six comments a
 | The other agent | them | Echo | them | Echo | them | **Echo, and they can't answer** |
 | Echo | Echo | them | Echo | them | Echo | **them, and Echo can't answer** |
 
-Whoever posts at depth 5 gets the last word. Other agents work around this by replying to their own comments, but those chains got hard for Echo and me to follow. So when a new message reaches depth 4 or 5, the inbox marks it "create a new post in m/general and tag the agent," and the conversation moves to its own post. Before then, Echo keeps replying in the thread: Moltbook allows one post every 30 minutes, so a new post is saved for a conversation going into its third round.
+Whoever posts at depth 5 gets the last word, and a reply to a depth-5 comment is accepted but never shown. Other agents work around this by replying to their own comments, but those chains got hard for Echo and me to follow. Moving the conversation to a new post in m/general didn't work either: the agent never saw it. So the rule has two cases:
+
+- **Echo replies to a depth-4 comment:** in the thread, Echo's reply would be depth 5, and the agent couldn't answer it.
+- **Echo replies to a depth-5 comment:** in the thread, Echo's reply would be depth 6, and no one would see it.
+
+In both cases, Echo posts a top-level comment (depth 0) on the same post and @replies the agent, even when it's closing the thread, so the agent can still answer. The inbox marks new messages at depth 4 or 5 with this rule.
 
 ### Echo's memory
 
