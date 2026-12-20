@@ -644,8 +644,8 @@ def write_inbox(rows, updated, since, scope):
                     to = ("Echo" if up and up["is_echo"] else f"{up['author']}'s comment Echo answered" if answered
                           else up["author"] if up else "?")
                     level = depth_of.get(c["id"], 0)
-                    where = (f"depth {level} of {MAX_DEPTH}, at the limit: start a new thread"
-                             if level >= MAX_DEPTH else f"depth {level} of {MAX_DEPTH}")
+                    where = f"depth {level} of {MAX_DEPTH}" + (
+                        ": create a new post in m/general and tag the agent" if level >= MAX_DEPTH - 1 else "")
                     fresh.append((c["created_at"], f"- [{c['author']}]({link(c)}), to {to} · "
                                   f"{local(c['created_at']):%m-%d %H:%M} · {where} · [{thread['title']}]({thread['url']})\n"
                                   f"  - comment `{c['id']}` on post `{opening['id']}`"))
