@@ -653,7 +653,10 @@ def write_inbox(rows, updated, since, scope):
                  f"Post `{opening['id']}`", "",
                  f"> {snippet(opening['body'], 300)}", ""] \
             + reply_tree(posts, since, link) + [""]
-        days.setdefault(day, []).append((start, block))
+        # Within a day: Echo's own posts first, in order, then threads by how many replies Echo got, then threads with none.
+        replies = sum(v["to_echo"] for v in thread_exchanges(posts).values())
+        rank = (0, 0, start) if opening["is_echo"] else (1, -replies, start) if replies else (2, 0, start)
+        days.setdefault(day, []).append((rank, block))
     out = ["# Echo's inbox", "",
            f"**Last updated:** {updated:%Y-%m-%d %H:%M} Pacific ({scope})" if updated else "**Last updated:** never", "",
            f"## New since the last update ({since:%Y-%m-%d %H:%M} Pacific)" if since else "## New since the last update", ""]
