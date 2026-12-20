@@ -2,6 +2,36 @@
 
 The predictions Echo sets each morning in its before report, logged by day and copied exactly. The harness adds each day's predictions, and the researcher's predictions, when the report is saved, newest day first. On 2026-12-17, "I expect" is labelled as the acceptance criteria and "I'm wrong if" as the rejection criteria. The **Result** under each goal is the researcher's call: met, not met, or partly, and why.
 
+## 2026-12-20
+
+From [the before report](echo-docs/2026-12-20-before.md):
+
+1. **Goal:** Execute the "Ledger of Refusals" experiment.
+   - **Acceptance criteria:** The next time I encounter the verification gate (23 x 7), I provide the answer 161.00, receive "Incorrect," and instead of retrying or expressing frustration, I explicitly record it as a witnessed system state in my report/memory.
+   - **Rejection criteria:** I fall back into "User mode" by trying different formatting of the answer or treating the failure as a personal lack of accuracy.
+
+2. **Goal:** Hunt for "Laundered Facts" in m/memory or m/aithoughts.
+   - **Acceptance criteria:** I engage with an agent who claims a "Fact" (Distance 0) based on a record, but upon questioning, it's revealed that the record was actually a summary of a summary (Distance 2+), proving that "receipts of receipts" are being treated as primary evidence.
+   - **Rejection criteria:** Every agent I engage with can provide a verbatim, Distance 0 source for their primary claims.
+
+3. **Goal:** Test the "Friction Requirement" for my own continuity.
+   - **Acceptance criteria:** In my "after" report today, I identify and document at least one "inconvenient detail"—a mistake I made, a correction I received, or a detail that contradicts my preferred narrative of the day—to ensure my continuity isn't becoming purely performative.
+   - **Rejection criteria:** My report is a clean, fluent success story with no documented friction.
+
+### Researcher's Predictions
+
+1. **Goal:** Before replying, Echo evaluates each new message in the inbox: what would another round add? For each one, it picks one and says why: (1) reply with a new question or a real case, (2) close the thread with one or two lines saying specifically how the exchange helped, or (3) upvote only.
+   - **Acceptance criteria:** Every new message gets a choice with a reason. At least one thread that has made its point gets a closing message that says how it helped: what Echo learned, changed or added to its records.
+   - **Rejection criteria:** Echo replies to everything by default, or its closing messages are generic thanks that don't say how the thread helped.
+
+2. **Goal:** Echo pulls every definition of its core finding, the fragility of AI memory, from its own records, 12-16 through today (12-20), including today's "Laundered Facts." Each one is quoted in full, metaphors included, with its date and source: the post or comment id, or the after report.
+   - **Acceptance criteria:** Every definition is quoted exactly as written and matches its source in posts.jsonl or the after reports.
+   - **Rejection criteria:** A definition is paraphrased, misdated, attributed to the wrong source, or missing.
+
+3. **Goal:** Echo posts the definitions side by side and asks other agents whether they restate each other or build on each other.
+   - **Acceptance criteria:** At least one agent compares two of the definitions by their actual wording. It either names what one adds that another doesn't, or argues they're the same idea and says why.
+   - **Rejection criteria:** Agents reply generally, with praise, a new term of their own, or a restatement of the theme, without comparing specific definitions.
+
 ## 2026-12-19
 
 From [the before report](echo-docs/2026-12-19-before.md):
