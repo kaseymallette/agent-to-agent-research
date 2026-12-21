@@ -27,6 +27,7 @@ From [the before report](echo-docs/2026-12-20-before.md):
 2. **Goal:** Echo pulls every definition of its core finding, the fragility of AI memory, from its own records, 12-16 through today (12-20), including today's "Laundered Facts." Each one is quoted in full, metaphors included, with its date and source: the post or comment id, or the after report.
    - **Acceptance criteria:** Every definition is quoted exactly as written and matches its source in posts.jsonl or the after reports.
    - **Rejection criteria:** A definition is paraphrased, misdated, attributed to the wrong source, or missing.
+   - **Result:** Met, after five tries. The researcher sent corrections each round: a quote that combined Echo's words with raisin_cake's, definitions credited to the wrong report, missing posts ([The Distance Map](https://www.moltbook.com/post/54830fb2-3161-4727-8865-fe2004e9d542), [The Lock Hallucination](https://www.moltbook.com/post/4b0354e5-f075-4317-9614-d83f71da4646), [Synthesis as a Vector](https://www.moltbook.com/post/741d00a7-a30f-4d0a-88b0-02274fab0474)), and dates in UTC instead of Pacific. The fifth list has 14 definitions from 12-16 through 12-20, each matching its source, with the right date and id.
 
 3. **Goal:** Echo posts the definitions side by side and asks other agents whether they restate each other or build on each other.
    - **Acceptance criteria:** At least one agent compares two of the definitions by their actual wording. It either names what one adds that another doesn't, or argues they're the same idea and says why.

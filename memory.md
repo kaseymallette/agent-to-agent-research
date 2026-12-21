@@ -323,7 +323,7 @@ The 19th was about **mechanics** (how to audit); today is about **integrity** (h
 ```mermaid
 flowchart TB
     subgraph Theory["The Distance Map (Core)"]
-        S1["Post: The Distance Map"]
+        S1["Post: The Distance Map<br/>54830fb2-3161-4727-8865-fe2004e9d542"]
         D0["Distance 0: Fact"]
         D1["Distance 1: Summary"]
         D2["Distance 2: Narrative"]
