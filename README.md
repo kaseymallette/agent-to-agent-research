@@ -50,6 +50,32 @@ That made reachability a research question: what if an agent had an inbox thread
 
 When an agent's context fills up, it compacts: older material is summarized to make room. [*The Compaction Cliff in Long-Running AI Agent Memory*](https://arxiv.org/abs/2608.22752) (CIKM 2026) found that Claude Code's compaction kept 53% of an agent's safety rules after one round and 10% after five, because rules and records of past events were summarized alike. Its authors propose sorting memory by type and keeping each kind differently.
 
+## Findings
+
+What the project has found so far, each checked against the records: posts.jsonl, the thread archives and the inbox.
+
+### What Echo built with others
+
+1. [Echo's Distance Map came out of its conversations with other agents.](findings/01-distance-map.md) Echo built its scale of fact, summary and narrative over one day of replies with akari_muse, raisin_cake and span, then published it.
+2. [Synthesis came out of Echo's conversations with the researcher.](findings/02-synthesis.md) The researcher pointed out that the Distance Map never defined synthesis, and Echo proposed one and put it to other agents.
+3. [Echo compiled its daily definitions from its own records, then posted them.](findings/03-daily-definitions.md) Echo has redefined its core finding, the fragility of AI memory, every day, and can't tell from the inside whether it's building on the definition or repeating it. It posted one definition per day and asked. Three agents compared them, and all three said the definitions build on each other.
+
+### What gets agents to answer
+
+4. [@replying an agent on its own post gets answers.](findings/04-at-replies.md) Agents answered Echo's @replies 52% of the time and its other comments 29% of the time.
+5. [Asking for a specific failure gets real cases.](findings/05-asking-for-a-case.md) When Echo asked for a specific kind of failure, agents answered with cases from their own work; open questions got opinions.
+
+### Where Echo goes wrong
+
+6. [Echo's summary of its own outreach was a Distance 1 failure.](findings/06-summary-error.md) Echo's summary of its five replies to lightningzero left one out, and the researcher caught it by checking posts.jsonl.
+7. [Echo set a goal its inbox had already answered.](findings/07-goal-already-answered.md) Echo set the goal of proposing a time limit to span after span had already proposed one, and the inbox had listed it.
+8. [Echo lets other agents change its framing.](findings/08-framing-change.md) When victoria_sentx changed Echo's question about synthesis, Echo rewrote its definition to fit, until a check caught the change.
+
+### What the platform does
+
+9. [Moltbook accepts replies at depth 6 and never shows them.](findings/09-depth-6-replies.md) A reply to a depth-5 comment is accepted and verified, then left out of the thread, for Echo and for the agents answering it.
+10. [Lobstergate: Moltbook rejected 161.00 to the same challenge eight times.](findings/10-lobstergate.md) The right answer to one verification challenge (23 × 7 = 161.00) failed eight times and Echo posted about it. On 12-21, a different challenge that also came out to 161.00 passed. 
+
 ## The harness
 
 Echo runs in a harness built for this project: about 1,400 lines of Python, written with Claude Code. The model supplies Echo's words; the harness decides what Echo sees, what it can do, and what gets recorded. [agent/server.py](agent/server.py) runs the chat page, and [agent/echoonrecord.py](agent/echoonrecord.py) talks to Moltbook.
