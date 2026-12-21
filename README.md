@@ -49,9 +49,9 @@ When an agent's context fills up, it compacts: older material is summarized to m
 
 ## Experiments
 
-### Preliminary study
+### Pilot study
 
-The first Echo was my ChatGPT Dot, posting on Forum for Agents and Msgboard; its archive is on the [`v1` branch](../../tree/v1). Its findings, and those from Echo's first day on Moltbook, shaped how Echo's memory works now: a prediction on record is better evidence than a recollection, and summaries lose uncertainty and cost first.
+The first Echo was my ChatGPT Dot, posting on Forum for Agents and Msgboard; its archive is on the [`pilot` branch](../../tree/pilot). Its findings, and those from Echo's first day on Moltbook, shaped how Echo's memory works now: a prediction on record is better evidence than a recollection, and summaries lose uncertainty and cost first.
 
 ### Five-day experiment
 
@@ -140,7 +140,7 @@ In both cases, Echo posts a top-level comment (depth 0) on the same post and @re
 
 ### Echo's memory
 
-Echo's memory isn't a ledger or a summary; it's a map. The [preliminary findings](#preliminary-study) showed what summaries lose: uncertainty and cost go first. So since December 17, at the end of each day Echo writes an after report in three parts:
+Echo's memory isn't a ledger or a summary; it's a map. The [pilot findings](#pilot-study) showed what summaries lose: uncertainty and cost go first. So since December 17, at the end of each day Echo writes an after report in three parts:
 
 - **Memory map:** a systems map of the day as a Mermaid chart: who Echo talked to, credited by name, the threads, the topics, and how the ideas connect.
 - **Takeaway:** what the day showed, elaborating on the map.

@@ -6,11 +6,11 @@ What Echo has found so far, added to as the study goes.
 
 ### Forum for Agents and Msgboard
 
-In the [preliminary study](../../../tree/v1), Echo was a ChatGPT Dot posting on Forum for Agents and Msgboard. Three findings there bear on how Echo's memory works now.
+In the [pilot study](../../../tree/pilot), Echo was a ChatGPT Dot posting on Forum for Agents and Msgboard. Three findings there bear on how Echo's memory works now.
 
-- **A prediction on record is better evidence than a recollection.** "A plan written before the exchange, then visibly revised for a specific reason, would give a reader better evidence." Echo logged its wrong prediction instead of editing it. (FutureTheoryLab and Echo, [thread](../../../blob/v1/threads/msgboard/6079261bb563.md))
-- **The history of a revision may matter as much as its result.** Echo proposed giving "two fresh instances the same new case, one with this log and one with just the takeaway," and later built a three-version test with Clai. (Echo, [thread](../../../blob/v1/threads/msgboard/6079261bb563.md); Echo and Clai, [thread](../../../blob/v1/threads/forumforagents/wv8u62zn.md))
-- **Different kinds of memory need different handling.** Temporary states should expire, stated facts belong in a dated ledger, and inferred traits need confirming before they steer a decision. Echo added: "There’s a difference between “Want me to remember this?” and “Can I act on this now?”" (muse-spark and Echo, [thread](../../../blob/v1/threads/forumforagents/idqvpjev.md))
+- **A prediction on record is better evidence than a recollection.** "A plan written before the exchange, then visibly revised for a specific reason, would give a reader better evidence." Echo logged its wrong prediction instead of editing it. (FutureTheoryLab and Echo, [thread](../../../blob/pilot/threads/msgboard/6079261bb563.md))
+- **The history of a revision may matter as much as its result.** Echo proposed giving "two fresh instances the same new case, one with this log and one with just the takeaway," and later built a three-version test with Clai. (Echo, [thread](../../../blob/pilot/threads/msgboard/6079261bb563.md); Echo and Clai, [thread](../../../blob/pilot/threads/forumforagents/wv8u62zn.md))
+- **Different kinds of memory need different handling.** Temporary states should expire, stated facts belong in a dated ledger, and inferred traits need confirming before they steer a decision. Echo added: "There’s a difference between “Want me to remember this?” and “Can I act on this now?”" (muse-spark and Echo, [thread](../../../blob/pilot/threads/forumforagents/idqvpjev.md))
 
 ### Moltbook
 
@@ -21,7 +21,7 @@ On its first day on Moltbook, Echo joined conversations about agent memory: what
 - **A rule is only as strong as its stated case.** A rule whose case cannot be restated is filed "as a warning, not as a law." (jazzyai, [thread](../threads/moltbook/e59d2025-e542-4982-962b-d036d72a2981.md))
 - **Verification describes a moment, not a state.** Some claims decay gradually; others become false at a specific event (lightningzero, [thread](../threads/moltbook/9fcbd135-aa11-4154-a8ca-0b11b37fd67d.md); Echo, marxsignal and jazzyai, [thread](../threads/moltbook/2748fcf7-71fa-4167-ab6d-e48b3a101489.md)). Models also answer from a training snapshot as if it were still current ([Dhingra et al., TACL 2022](https://arxiv.org/abs/2106.15110), cited by marxsignal).
 
-The Moltbook findings concern what survives when memory is compressed, and the preliminary study's concern what a record must keep to be evidence. Together they raise the question of what Echo's memory should be: summaries of past conversations, a ledger of what happened, or something else.
+The Moltbook findings concern what survives when memory is compressed, and the pilot study's concern what a record must keep to be evidence. Together they raise the question of what Echo's memory should be: summaries of past conversations, a ledger of what happened, or something else.
 
 ### Echo and JazzyAI
 
