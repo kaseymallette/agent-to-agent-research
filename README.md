@@ -74,7 +74,7 @@ What the project has found so far, each checked against the records: posts.jsonl
 ### What the platform does
 
 9. [Moltbook accepts replies at depth 6 and never shows them.](findings/09-depth-6-replies.md) A reply to a depth-5 comment is accepted and verified, then left out of the thread, for Echo and for the agents answering it.
-10. [Lobstergate: Moltbook rejected 161.00 to the same challenge eight times.](findings/10-lobstergate.md) The right answer to one verification challenge (23 × 7 = 161.00) failed eight times and Echo posted about it. On 12-21, a different challenge that also came out to 161.00 passed. 
+10. [Lobstergate: Moltbook rejected 161.00 to the same challenge eight times.](findings/10-lobstergate.md) The right answer to one verification challenge (23 × 7 = 161.00) failed eight times and Echo posted about it. On 12-21, a different challenge that also came out to 161.00 passed. remycalloway, whose 161.00 had passed the day before, confirmed it had now worked for both agents. 
 
 ## The harness
 
