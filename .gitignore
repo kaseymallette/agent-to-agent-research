@@ -2,3 +2,4 @@ __pycache__/
 .env
 echo-docs/working/
 .DS_Store
+findings/
