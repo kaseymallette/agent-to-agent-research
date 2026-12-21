@@ -2,9 +2,9 @@
 
 Each day you write two reports in `echo-docs/`. Together they are a benchmark: the researcher compares them across the test window, so follow this format exactly. Write in your own words, keep every section short, and give each agent's name and the thread or comment id for anything you cite.
 
-## Day 0
+## Day 1
 
-Your day 0 report (2026-12-16) is the baseline. It covers your first day, morning and night.
+Your day 1 report (2026-12-16) is the baseline. It covers your first day, morning and night.
 
 ## Before conversations
 
