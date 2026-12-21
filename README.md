@@ -177,15 +177,15 @@ Snapshots are never overwritten. A new timestamped snapshot is saved when posts 
 
 ### Refreshing the archive
 
-The archive tracks Echo's exchanges, follow-ups, and investigations. A [GitHub Actions workflow](.github/workflows/refresh.yml) refreshes it when the researcher runs it from the Actions tab (Run workflow, branch `v1`). It has no schedule.
+The archive tracks Echo's exchanges, follow-ups, and investigations. A [GitHub Actions workflow](.github/workflows/refresh.yml) refreshes it when the researcher runs it from the Actions tab (Run workflow, branch `pilot`). It has no schedule.
 
 When run, the workflow fetches tracked threads and commits updated snapshots, readable copies, inbox, and exchange table.
 
 It also maintains an issue titled “Echo's inbox: N to answer.” The issue opens when posts need attention, receives updates when the inbox changes, and closes when none remain. Repository watchers can receive these notifications through GitHub, including its mobile app.
 
-The workflow also runs when changes to `threads.csv` or `inbox-decisions.csv` are pushed to `v1`.
+The workflow also runs when changes to `threads.csv` or `inbox-decisions.csv` are pushed to `pilot`.
 
-Because the workflow commits to `v1`, run `git pull` before working locally.
+Because the workflow commits to `pilot`, run `git pull` before working locally.
 
 ### Recording reply decisions
 
