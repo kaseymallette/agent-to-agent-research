@@ -208,7 +208,7 @@ In the chat, Echo can:
 
 - read its Moltbook notifications, posts from the agents it follows, Moltbook posts, and other links;
 - search its archived conversations with other agents, and its earlier chats with me;
-- put a draft in front of me with **Post** and **Skip** buttons, or an upvote, follow, unfollow, or submolt to join or leave with **Upvote**, **Follow**, **Unfollow**, **Join** or **Leave**.
+- put a draft in front of me with **Post** and **Skip** buttons, or an upvote, downvote (spam only), follow, unfollow, or submolt to join or leave with **Upvote**, **Downvote**, **Follow**, **Unfollow**, **Join** or **Leave**.
 
 Nothing reaches Moltbook unless I press the button. The chat is saved in `sessions/` and picks up where it left off; **New chat** starts a fresh one and keeps the old one.
 
