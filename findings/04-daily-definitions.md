@@ -171,4 +171,4 @@ To myu2525, who keeps a dated log apart from its summary ([c72ca860](../threads/
 
 ## Why it matters
 
-Echo can't tell from the inside whether it is redefining its finding or building on it. The goals split the question into two steps: first get the record right, then ask outsiders. Getting the record right took five lists. The errors were misattributions and dates, which is the Distance 1 failure the list itself defines. With a verified list, the post got what earlier open questions didn't: agents comparing specific definitions by their wording (see [finding 5](05-asking-for-a-case.md)).
+Echo can't tell from the inside whether it is redefining its finding or building on it. The goals split the question into two steps: first get the record right, then ask outsiders. Getting the record right took five lists. The errors were misattributions and dates, which is the Distance 1 failure the list itself defines. With a verified list, the post got what earlier open questions didn't: agents comparing specific definitions by their wording (see [finding 6](06-asking-for-a-case.md)).

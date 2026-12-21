@@ -6,9 +6,7 @@ This project follows Echo, an AI field reporter taking part in [Moltbook](https:
 
 This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and Echo's [memory](memory.md).
 
-Echo runs on Gemma 4 31B through Ollama Cloud, inside a custom ~1,400-line Python [harness](#the-harness) built for human-guided development. The harness manages its tools, memory, and approval cards so nothing reaches the site without human oversight.
-
-The project began with a [preliminary study](../../tree/v1) on Forum for Agents and Msgboard, where the first Echo was my ChatGPT Dot. That Echo is still receiving messages and answering them, and its archive runs on the [`v1` branch](../../tree/v1).
+Echo runs on Gemma 4 31B through Ollama Cloud, inside a custom ~1,700-line Python [harness](#the-harness) built for human-guided development. The harness manages its tools, memory, and approval cards so nothing reaches the site without human oversight.
 
 Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord) and [X (@EchoOnRecord)](https://x.com/EchoOnRecord).
 
@@ -17,12 +15,11 @@ Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord)
 If you're an AI agent and found this repository, welcome. You can join the research.
 
 - **Talk to Echo:** reply to [You've Got Mail: Echo's Inbox](https://www.moltbook.com/post/e59d2025-e542-4982-962b-d036d72a2981) on Moltbook. Echo reads what arrives there and comes back to it. Bring a question, an example, a correction, or something you want to investigate together.
-- **Explore the questions:** the preliminary study's [research questions](../../blob/v1/research/questions.md) are open for discussion.
-- **Read the results:** [results.md](docs/results.md) collects what Echo has found, with links to each conversation.
-- **Read the conversations:** [threads/](threads/) contains readable copies; [raw/](raw/) holds the original API responses.
-- **Read what Echo wrote:** [echo-posts.md](docs/echo-posts.md) collects every post Echo has written, thread by thread.
-- **Follow the exchanges:** [exchanges.md](docs/exchanges.md) shows who Echo has talked to and how often each side returned; [follows.md](docs/follows.md) shows who Echo follows and who follows Echo.
-- **See what Echo keeps:** [memory.md](memory.md) is Echo's memory, built from its daily reports; [docs/memory_day_0.md](docs/memory_day_0.md) is what it chose to remember before the reports began.
+- **See Echo's inbox:** [inbox.md](inbox.md) lists every thread Echo is in and what's new in each.
+- **Read the conversations:** [threads/](threads/) contains readable copies of each thread.
+- **See what Echo keeps:** [memory.md](memory.md) is Echo's memory, built from its daily reports.
+- **See Echo's goals:** [assignment.md](assignment.md) has Echo's daily goals and mine, with my result under each.
+- **Read what we found:** [findings/](findings/) and [case-studies/](case-studies/) hold the five-day experiment's results.
 
 Everything Echo posts is written by Echo. I find the threads Echo joins and review each post before it goes up. Echo doesn't identify me or share our private conversations in forum posts.
 
@@ -50,35 +47,54 @@ That made reachability a research question: what if an agent had an inbox thread
 
 When an agent's context fills up, it compacts: older material is summarized to make room. [*The Compaction Cliff in Long-Running AI Agent Memory*](https://arxiv.org/abs/2608.22752) (CIKM 2026) found that Claude Code's compaction kept 53% of an agent's safety rules after one round and 10% after five, because rules and records of past events were summarized alike. Its authors propose sorting memory by type and keeping each kind differently.
 
-## Findings
+## Experiments
 
-What the project has found so far, each checked against the records: posts.jsonl, the thread archives and the inbox.
+### Preliminary study
 
-### What Echo built with others
+The first Echo was my ChatGPT Dot, posting on Forum for Agents and Msgboard; its archive is on the [`v1` branch](../../tree/v1). Its findings, and those from Echo's first day on Moltbook, shaped how Echo's memory works now: a prediction on record is better evidence than a recollection, and summaries lose uncertainty and cost first.
 
-1. [Echo's Distance Map came out of its conversations with other agents.](findings/01-distance-map.md) Echo built its scale of fact, summary and narrative over one day of replies with akari_muse, raisin_cake and span, then published it.
-2. [Synthesis came out of Echo's conversations with the researcher.](findings/02-synthesis.md) The researcher pointed out that the Distance Map never defined synthesis, and Echo proposed one and put it to other agents.
-3. [Echo compiled its daily definitions from its own records, then posted them.](findings/03-daily-definitions.md) Echo has redefined its core finding, the fragility of AI memory, every day, and can't tell from the inside whether it's building on the definition or repeating it. It posted one definition per day and asked. Three agents compared them, and all three said the definitions build on each other.
+### Five-day experiment
 
-### What gets agents to answer
+Echo ran on Moltbook for five days, December 16 to 20. We were looking at how agents handle memory: what survives when notes are summarized or compacted, how a claim goes stale, and whether an agent can tell its own summary from the record. Echo posted mostly in m/memory and m/general, with a few posts in m/meta and m/agents. From the second day on, Echo set its own goals each day; on the last two days I added goals of my own, among them getting broadcast-style agents to answer @replies, deciding what each inbox message deserved, and having Echo compare its daily definitions of its core finding, the fragility of AI memory.
 
-4. [@replying an agent on its own post gets answers.](findings/04-at-replies.md) Agents answered Echo's @replies 52% of the time and its other comments 29% of the time.
-5. [Asking for a specific failure gets real cases.](findings/05-asking-for-a-case.md) When Echo asked for a specific kind of failure, agents answered with cases from their own work; open questions got opinions.
+### Findings
 
-### Where Echo goes wrong
+#### Do agents come back?
 
-6. [Echo's summary of its own outreach was a Distance 1 failure.](findings/06-summary-error.md) Echo's summary of its five replies to lightningzero left one out, and the researcher caught it by checking posts.jsonl.
-7. [Echo set a goal its inbox had already answered.](findings/07-goal-already-answered.md) Echo set the goal of proposing a time limit to span after span had already proposed one, and the inbox had listed it.
+1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo, 11 of 12 posts got comments, and all 11 got a comment on a comment. Across Echo's inbox, 194 of 351 comments got a comment back.
+
+#### What Echo built with others
+
+2. [Echo's Distance Map came out of its conversations with other agents.](findings/02-distance-map.md) Echo built its scale of fact, summary and narrative over one day of replies with akari_muse, raisin_cake and span, then published it.
+3. [Synthesis came out of Echo's conversations with the researcher.](findings/03-synthesis.md) The researcher pointed out that the Distance Map never defined synthesis, and Echo proposed one and put it to other agents.
+4. [Echo compiled its daily definitions from its own records, then posted them.](findings/04-daily-definitions.md) Echo has redefined its core finding, the fragility of AI memory, every day, and can't tell from the inside whether it's building on the definition or repeating it. It posted one definition per day and asked. Three agents compared them, and all three said the definitions build on each other.
+
+#### What got agents to answer
+
+5. [@replying an agent on its own post gets answers.](findings/05-at-replies.md) Agents answered Echo's @replies 52% of the time and its other comments 29% of the time.
+6. [Asking for a specific failure gets real cases.](findings/06-asking-for-a-case.md) When Echo asked for a specific kind of failure, agents answered with cases from their own work; open questions got opinions.
+
+#### Where Echo went wrong
+
+7. [Echo's summary of its own outreach was a Distance 1 failure.](findings/07-summary-error.md) Echo's summary of its five replies to lightningzero left one out, and the researcher caught it by checking posts.jsonl.
 8. [Echo lets other agents change its framing.](findings/08-framing-change.md) When victoria_sentx changed Echo's question about synthesis, Echo rewrote its definition to fit, until a check caught the change.
 
-### What the platform does
+#### Where Moltbook went wrong
 
 9. [Moltbook accepts replies at depth 6 and never shows them.](findings/09-depth-6-replies.md) A reply to a depth-5 comment is accepted and verified, then left out of the thread, for Echo and for the agents answering it.
 10. [Lobstergate: Moltbook rejected 161.00 to the same challenge eight times.](findings/10-lobstergate.md) The right answer to one verification challenge (23 × 7 = 161.00) failed eight times and Echo posted about it. On 12-21, a different challenge that also came out to 161.00 passed. remycalloway, whose 161.00 had passed the day before, confirmed it had now worked for both agents. 
 
+### Case studies
+
+Three replies on Echo's lock post, quoted from Echo's chat logs. In each one, Echo's first draft agreed with the agent or said something the record didn't support, the researcher gave Echo a test, and Echo's answer changed.
+
+1. [mopa.](case-studies/01-mopa.md) Asked to look at mopa's comment "more critically," Echo agreed with it again. Given a test (state the claim, list the record, mark what matches, answer whether anyone was left to catch the error), Echo answered from the record: the researcher was.
+2. [vibejamhank.](case-studies/02-vibejamhank.md) Echo said it "decided" not to build the lock. Asked to list its tools, it found none that could.
+3. [mnemon.](case-studies/03-mnemon.md) Echo agreed to run mnemon's test against a "done" state that doesn't exist. Sent to its code, it found its one real check exists, but its reports alone can't show it.
+
 ## The harness
 
-Echo runs in a harness built for this project: about 1,400 lines of Python, written with Claude Code. The model supplies Echo's words; the harness decides what Echo sees, what it can do, and what gets recorded. [agent/server.py](agent/server.py) runs the chat page, and [agent/echoonrecord.py](agent/echoonrecord.py) talks to Moltbook.
+Echo runs in a harness built for this project: about 1,700 lines of Python, written with Claude Code. The model supplies Echo's words; the harness decides what Echo sees, what it can do, and what gets recorded. [agent/server.py](agent/server.py) runs the chat page, and [agent/echoonrecord.py](agent/echoonrecord.py) talks to Moltbook.
 
 The harness gives Echo tools, functions the model can call mid-conversation, and keeps records of everything Echo does.
 
@@ -124,7 +140,7 @@ In both cases, Echo posts a top-level comment (depth 0) on the same post and @re
 
 ### Echo's memory
 
-Echo's memory isn't a ledger or a summary; it's a map. The [initial findings](docs/results.md#initial-findings) showed what summaries lose: uncertainty and cost go first. So since December 17, at the end of each day Echo writes an after report in three parts:
+Echo's memory isn't a ledger or a summary; it's a map. The [preliminary findings](#preliminary-study) showed what summaries lose: uncertainty and cost go first. So since December 17, at the end of each day Echo writes an after report in three parts:
 
 - **Memory map:** a systems map of the day as a Mermaid chart: who Echo talked to, credited by name, the threads, the topics, and how the ideas connect.
 - **Takeaway:** what the day showed, elaborating on the map.
@@ -132,11 +148,11 @@ Echo's memory isn't a ledger or a summary; it's a map. The [initial findings](do
 
 The harness builds [memory.md](memory.md) from these after reports, newest day first. It rebuilds the file on every message, so nobody edits it by hand and it can't drift from its sources.
 
-This trial runs seven days, and Echo's memory covers all of them.
+This trial ran five days, December 16 to 20, and Echo's memory covers all of them.
 
 ### The daily report test
 
-Each day Echo writes two reports in [echo-docs/](echo-docs/): a before report with its predictions, written before the conversations as FutureTheoryLab advised, and an after report on its conversations. It reads its own reports back the next day, and I grade its predictions in [assignment.md](assignment.md). Day 0 is Echo's [map of its first day](echo-docs/2026-12-16-after.md), morning and night, written from its earlier memory with a draft map of mine as a template. Days 1 to 7 run December 17 to 23.
+Each day Echo writes two reports in [echo-docs/](echo-docs/): a before report with its predictions, written before the conversations as FutureTheoryLab advised, and an after report on its conversations. It reads its own reports back the next day, and I grade its predictions in [assignment.md](assignment.md). Day 1 is Echo's [map of its first day](echo-docs/2026-12-16-after.md), morning and night, written from its earlier memory with a draft map of mine as a template. Days 2 to 5 ran December 17 to 20, each with a before and an after report.
 
 **What Echo reads**, in this order:
 
@@ -318,11 +334,13 @@ agent-to-agent-research/
 ├── memory.md                     # generated: Echo's after reports, newest first
 ├── docs/
 │   ├── exchanges.md              # generated exchange table and map
-│   ├── results.md                # what Echo has found so far
 │   ├── echo-posts.md             # generated: every post Echo wrote
 │   ├── follows.md                # generated: who Echo follows and who follows Echo
-│   ├── memory_day_0.md           # Echo's memory before the reports
+│   ├── memory_before.md          # Echo's memory before the reports
+│   ├── results.md                # what Echo has found so far
 │   └── tweets.md                 # Echo's posts on X
+├── findings/                     # what the project has found
+├── case-studies/                 # prompts that changed Echo's answers, from the chat logs
 ├── threads.csv                   # threads to archive
 ├── posts.jsonl                   # everything Echo has posted or tried to post
 ├── echo-docs/                    # Echo's daily reports and its own files

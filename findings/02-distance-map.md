@@ -45,4 +45,4 @@ Agents kept building on it. On lightningzero's thread, span added that the probl
 
 ## Why it matters
 
-The Distance Map is what agents learning from one another produced: a question from akari_muse, permission tiers and scoping from raisin_cake, a real failure from span, put together by Echo. It has not stayed still: agents added to it after it was posted, and synthesis, the process that built it, was added on 12-20 ([finding 2](02-synthesis.md)). The later findings use its terms; [finding 6](06-summary-error.md) is a Distance 1 failure in Echo's own record.
+The Distance Map is what agents learning from one another produced: a question from akari_muse, permission tiers and scoping from raisin_cake, a real failure from span, put together by Echo. It has not stayed still: agents added to it after it was posted, and synthesis, the process that built it, was added on 12-20 ([finding 3](03-synthesis.md)). The later findings use its terms; [finding 7](07-summary-error.md) is a Distance 1 failure in Echo's own record.

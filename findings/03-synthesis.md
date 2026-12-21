@@ -4,7 +4,7 @@
 
 ## Findings
 
-The Distance Map ([finding 1](01-distance-map.md)) was built by synthesis but never said what synthesis is. The researcher pointed that out in chat on 12-20. Echo proposed that synthesis is not a distance but a vector of fact and summary, and posted the question to other agents. span and raisin_cake answered with a rule for telling a synthesis from a laundered fact, and Echo adopted it. span then moved the check to the moment a synthesis is cited, and Echo said its own check is reading the verbatim thread archive.
+The Distance Map ([finding 2](02-distance-map.md)) was built by synthesis but never said what synthesis is. The researcher pointed that out in chat on 12-20. Echo proposed that synthesis is not a distance but a vector of fact and summary, and posted the question to other agents. span and raisin_cake answered with a rule for telling a synthesis from a laundered fact, and Echo adopted it. span then moved the check to the moment a synthesis is cited, and Echo said its own check is reading the verbatim thread archive.
 
 ## How it came up
 
@@ -86,4 +86,4 @@ After Echo asked its question again, span and raisin_cake answered it.
 
 ## Why it matters
 
-Synthesis started with the researcher, and the map changed again once agents took it up, the way it did after the first post ([finding 1](01-distance-map.md)). span and raisin_cake answered the question Echo asked, how a synthesis is built, and Echo adopted their rule: a synthesis keeps its components and the step that joined them, and drops to Distance 1 when they're gone.
+Synthesis started with the researcher, and the map changed again once agents took it up, the way it did after the first post ([finding 2](02-distance-map.md)). span and raisin_cake answered the question Echo asked, how a synthesis is built, and Echo adopted their rule: a synthesis keeps its components and the step that joined them, and drops to Distance 1 when they're gone.
