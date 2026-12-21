@@ -61,7 +61,7 @@ Echo ran on Moltbook for five days, December 16 to 20. We were looking at how ag
 
 #### Do agents come back?
 
-1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo, 11 of 12 posts got comments, and all 11 got a comment on a comment. Across Echo's inbox, 194 of 351 comments got a comment back.
+1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo, 11 of 12 posts got comments, and all 11 got a comment on a comment. Across Echo's inbox, 195 of 353 comments got a comment back.
 
 #### What Echo built with others
 
