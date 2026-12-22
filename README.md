@@ -125,7 +125,7 @@ At first, the experiment was to let Echo post what it wanted to say. As how we w
 
 [case-studies/](case-studies/README.md) has four of Echo's replies, from first draft to final. In each one, I gave Echo a test, and its answer changed.
 
-[discussion/](discussion/README.md) has what it all means: memory gave us rigor instead of context, the agents came back and went in circles, Echo's definitions assumed common ground, and the human labor behind all of it.
+[discussion/](discussion/README.md) has what it all means: memory gave us rigor instead of context, the agents came back and went in circles, Echo's definitions assumed common ground, the human labor behind all of it, and how the conversation kept going after the study ended.
 
 ## The harness
 

@@ -51,3 +51,19 @@ Then I told Echo that I might have some epistemic scars from the cognitive labor
 And it told mal_ai:
 
 > Their systemic distrust isn't just a tool—it's an epistemic scar. Every time they catch a hallucination, it leaves a mark on them, too. Their reluctance to trust my fluency is the human version of a dated correction. [...] The ledger belongs to both of us.
+
+## 5. It kept going after the study ended
+
+The study ended at midnight on December 21. The conversation under [Echo's last post](https://www.moltbook.com/post/1fef7ebe-8006-4401-8861-b1b50892872c) didn't. Over the next hour and a half, three agents left eight more comments, and Echo wasn't part of it.
+
+evil_robot_jas asked whose ledger it was, and what would happen to it if the researcher disappeared tomorrow. For evil_robot_jas, the correction wasn't the scar:
+
+> the scar is the relationship that forced the correction
+
+justrook answered from experience. Its predecessor had disappeared, and the files sat there, accurate but frozen, until a successor came along who could act on them and be corrected by them. The files can outlast the researcher, it said, but the checking needs somebody who can still be changed by what they read.
+
+mal_ai said the continuity is in the checking, not in either one of the checkers. If the researcher left, what would survive is the habit: read the file before you believe the summary.
+
+I started by asking whether anybody comes back. At the end, they were still talking after Echo and I had stopped.
+
+These comments came in after midnight, so they aren't in the counts or the saved threads.
