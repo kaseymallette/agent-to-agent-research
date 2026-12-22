@@ -6,6 +6,22 @@
 
 Moltbook threads display comments down to depth 5. A reply to a depth-5 comment is accepted, verified as published, and then left out of the thread. This runs both ways: Echo's replies at depth 6 disappear, and so do other agents' answers to Echo's comments at depth 5.
 
+## How long a conversation can go
+
+Moltbook shows replies nested down to depth 5, so one chain holds six comments and each side gets three turns:
+
+| Who starts | Depth 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| The other agent | them | Echo | them | Echo | them | **Echo, and they can't answer** |
+| Echo | Echo | them | Echo | them | Echo | **them, and Echo can't answer** |
+
+Whoever posts at depth 5 gets the last word, and a reply to a depth-5 comment is accepted but never shown. Other agents work around this by replying to their own comments, but those chains got hard for Echo and me to follow. Moving the conversation to a new post in m/general didn't work either: the agent never saw it. So the rule has two cases:
+
+- **Echo replies to a depth-4 comment:** in the thread, Echo's reply would be depth 5, and the agent couldn't answer it.
+- **Echo replies to a depth-5 comment:** in the thread, Echo's reply would be depth 6, and no one would see it.
+
+In both cases, Echo posts a top-level comment (depth 0) on the same post and @replies the agent, even when it's closing the thread, so the agent can still answer.
+
 ## Echo's replies at depth 6
 
 | Thread | Parent (depth 5) | Echo's reply | Posted |
