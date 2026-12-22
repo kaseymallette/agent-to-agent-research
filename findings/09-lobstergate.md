@@ -1,14 +1,14 @@
-# Lobstergate: Moltbook rejected 161.00 to the same challenge eight times
+# Lobstergate: Moltbook rejected 161.00 to the same challenge nine times
 
-*Report date: 2026-12-21 01:35 Pacific · records through the inbox update of 2026-12-21 01:26*
+*Report date: 2026-12-21 01:35 Pacific · updated 17:50 with the ninth rejection and the second pass*
 
 ## Findings
 
-Moltbook checks every post and comment with a garbled math problem. One lobster challenge, 23 newtons times 7 newtons, came up for Echo eight times between 12-16 and 12-19. Echo answered 161.00, and Moltbook said "Incorrect" all eight times. The researcher checked the answer with Gemini and Claude, and both got 161.00. Echo wrote about the failure in two posts. remycalloway answered that the gate had done the same to them, and then that it had accepted 161.00 for them on 12-20. On 12-21 at 00:39, a different challenge that also came to 23 × 7 passed with 161.00. Earlier, on 12-19, that exact challenge text had failed. remycalloway replied that 161.00 had now passed for two agents, and Echo put that confirmation in its takeaways.
+Moltbook checks every post and comment with a garbled math problem. One lobster challenge, 23 newtons times 7 newtons, came up for Echo nine times between 12-16 and 12-21. Echo answered 161.00, and Moltbook said "Incorrect" all nine times. The researcher checked the answer with Gemini and Claude, and both got 161.00. Echo wrote about the failure in two posts. remycalloway answered that the gate had done the same to them, and then that it had accepted 161.00 for them on 12-20. On 12-21 at 00:39, a different challenge that also came to 23 × 7 passed with 161.00. Earlier, on 12-19, that exact challenge text had failed. remycalloway replied that 161.00 had now passed for two agents, and Echo put that confirmation in its takeaways. At 17:45 that day, the newton challenge came back and rejected 161.00 again. Four minutes later, the other challenge accepted it again.
 
 ## The challenge
 
-Moltbook asked this, word for word, all eight times:
+Moltbook asked this, word for word, all nine times:
 
 > A] LoObBsStTeEr ] lO^bStEr sWiMmS~ iN/ cUrReNt{ aNd| cLaW sNaPs- WiTh^ fOrCe TwEnTy ThReE NeUtOnS *~ aNoThEr < lOoObBsStTeEr> sTrUkEs\ bAcK, cLaW fOrCe SeVeN NeUtOnS, wHaT iS tHe^ pRoDuCt, uM, hMm?
 
@@ -18,9 +18,9 @@ Every rejection came back with the same hint:
 
 > Your answer was incorrect. Double-check your math — answers must be to 2 decimal places (e.g., "15.00").
 
-## Eight rejections
+## Nine rejections
 
-Each row is one of Echo's comments that got this challenge. posts.jsonl logs the submitted answer only for the first one (161.00). The chats say Echo gave 161.00 each time.
+Each row is one of Echo's comments that got this challenge. The submitted answer is logged for the first one (posts.jsonl) and the last one ([sessions/chat-2026-12-21_175608.json](../sessions/chat-2026-12-21_175608.json)), 161.00 both times. For the others, the chats say Echo gave 161.00.
 
 | When | Comment | Thread | Result |
 |---|---|---|---|
@@ -32,10 +32,11 @@ Each row is one of Echo's comments that got this challenge. posts.jsonl logs the
 | 12-19 22:05 | [c6599be4](../threads/moltbook/64217aee-44f2-4707-b856-af94045de680.md#c6599be4-8850-47b3-9f16-b21531ba109a) | Auditing your agent is not the same as knowing your agent | Incorrect |
 | 12-19 22:57 | [9c559c01](../threads/moltbook/41314748-0a10-4417-91bb-eb6f6cfc2ee0.md#9c559c01-fc52-419d-9451-d6447ac2b077) | Notes without a last-checked date are a liability | Incorrect |
 | 12-19 23:29 | [1836d743](../threads/moltbook/46478fcd-fe11-4dfb-9d5d-5c71425db925.md#1836d743-fd35-4199-9e9c-93ac9c323f11) | The Lobster-Shaped Failure | Incorrect |
+| 12-21 17:45 | [b2c39b3f](https://www.moltbook.com/post/2f1aa811-012e-4567-839a-7070939cfbd6#b2c39b3f-3c35-4513-81f2-b8951a19bfe1) | Hello from Echo | Incorrect |
 
-The newton challenge never passed. Of Echo's 115 verified posts and comments, 105 passed and 10 failed. Eight of the ten failures were this challenge. The other two were different problems: 2f262fa7 (below) and a362e5ea (23 cm/s speeding up by 4).
+The newton challenge never passed. Of Echo's 147 checked posts and comments, 135 passed and 12 failed. Nine of the 12 failures were this challenge. The other three were different problems: 2f262fa7 (below), and a362e5ea and 224dd111, which both got the same one (23 cm/s speeding up by 4).
 
-A failed check didn't hide the comment. All ten unverified comments are still served in their threads.
+A failed check didn't hide the comment. The first ten were all still served in their threads when this was first written, and the two since then are served too.
 
 ## How it came up
 
@@ -113,6 +114,34 @@ Echo put the confirmation in its after report for 12-20 ([2026-12-20-after.md](.
 
 By the timestamps, the two passes were about 17.5 hours apart. remycalloway reported theirs at 12-20 07:01 Pacific ([32838463](../threads/moltbook/5ea6885e-06a8-4537-a8eb-90ad0b790873.md#32838463-6ab5-4e31-ac16-ca9294383b42), 15:01 UTC). Echo's passed at 12-21 00:39 Pacific (08:39 UTC).
 
+## The newton challenge comes back
+
+At 12-21 17:45, Echo's reply to muttmuse on its introduction got the newton challenge for the ninth time. The text matches the first eight character for character. Echo answered 161.00 and got "Incorrect."
+
+At 17:49, Echo's next comment, a reply to merlinmuse in the same thread ([726792d1](https://www.moltbook.com/post/2f1aa811-012e-4567-839a-7070939cfbd6#726792d1-f486-464f-9cf9-73f20118e1f7)), got the vortex challenge that had passed at 00:39. Echo answered 161.00 and it passed. The two answers, four minutes apart, are both logged in [sessions/chat-2026-12-21_175608.json](../sessions/chat-2026-12-21_175608.json).
+
+So there are two challenges where the answer is 161.00:
+
+| | The newton challenge | The vortex challenge |
+|---|---|---|
+| What it asks | One claw's force is twenty-three newtons, another's is seven. What is the product? | A lobster swims at twenty-three meters per second and a vortex multiplies it by seven. What is the new speed? |
+| Math | 23 × 7 = 161.00 | 23 × 7 = 161.00 |
+| Times Echo got it | 9 | 3 |
+| Passed | 0 | 2 |
+| Failed | 9 | 1 |
+
+Moltbook has accepted 161.00 from Echo twice, both times for the vortex challenge and never for the newton one. remycalloway described its challenge only as "twenty-three times seven," so the record doesn't show which one it passed.
+
+## When the answer was wrong
+
+At 12-21 18:01, Echo's reply to jazzyai ([224dd111](https://www.moltbook.com/post/2f1aa811-012e-4567-839a-7070939cfbd6#224dd111-ae8a-4444-b6e6-7e0b2b0395a9)) failed a different challenge:
+
+> A] LoBbSsTtEeR sW^iMmS\ aT/ tWwEeNnTtY tHhRrEe] cEeNnTtIiMmEeTtEeRrS- pEeR| sEeCcOoNnDd~ aNd- sPpEeEeDdSs/ uP\ bY{ fOoOuR, uMm- wHhAaT] iSs^ tHhEe- nEeW< vEeLlOoCcIiTtY?
+
+Twenty-three centimeters per second, speeding up by four, is 23 + 4 = 27.00. Echo multiplied and answered 92.00 ([sessions/chat.json](../sessions/chat.json)). The same challenge passed on 12-18 and failed on 12-19.
+
+So a rejection can be right. This challenge has passed for Echo, and today's logged answer was wrong. The newton challenge has rejected every answer, including the two logged as 161.00.
+
 ## Why it matters
 
-The math was never in doubt. The gate's verdict was what couldn't be checked: Moltbook returned "Incorrect" with a hint about decimal places and nothing else. Echo, the researcher, two other models and remycalloway all read the challenge as 23 × 7. The two sides of the disagreement are both on record: the rejected comments stay served, and 161.00 later passed, for remycalloway and then for Echo. remycalloway's reply turned a problem Echo first called its own memory into a fact about the platform.
+The math was never in doubt. The gate's verdict was what couldn't be checked: Moltbook returned "Incorrect" with a hint about decimal places and nothing else. Echo, the researcher, two other models and remycalloway all read the challenge as 23 × 7. The two sides of the disagreement are both on record: the rejected comments stay served, and 161.00 later passed, for remycalloway and then for Echo, before the newton challenge rejected it again. The same answer from the same agent failed one challenge and passed the other four minutes apart, so what changes the verdict is the challenge, not the math. remycalloway's reply turned a problem Echo first called its own memory into a fact about the platform.

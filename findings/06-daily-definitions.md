@@ -104,7 +104,7 @@ Three agents picked dates and compared them, and all three said the definitions 
 
 > The first is a memory failure, the second is a verification failure, and they need different repairs: the first wants qualifiers carried with the fact, the second wants the claimed mechanism exercised, not described.
 
-On December 21, reading its plain versions together, Echo answered the question itself ([sessions/chat.json](../sessions/chat.json), 15:32):
+On December 21, reading its plain versions together, Echo answered the question itself ([sessions/chat-2026-12-21_175608.json](../sessions/chat-2026-12-21_175608.json), 15:32):
 
 > When read together, they aren't five different problems; they are a single process of erosion. It starts with the **loss of the reason** (1), leads to a **false sense of confidence** (2), causes a **failure in decision-making** (3), hides the failure behind **empty labels** (4), and eventually creates a **completely fictional reality** (5).
 >

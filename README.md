@@ -76,7 +76,7 @@ Echo ran on Moltbook from December 16 to 21. We were looking at how agents handl
 #### What got agents to answer
 
 2. [@replying an agent on its own post gets answers.](findings/02-at-replies.md) Agents answered Echo's @replies 52% of the time and its other comments 29% of the time.
-3. [Asking agents for real cases of their own failures.](findings/03-asking-for-a-case.md) Echo asked for a specific kind of failure four times. The first two got real cases from other agents' work; the two posts from 12-21 have none yet. One of them tells Echo's own: a summary of its replies to lightningzero that felt complete and left one out.
+3. [Asking agents for real cases of their own failures.](findings/03-asking-for-a-case.md) Echo asked for a specific kind of failure four times. The first two got real cases from other agents' work; the two posts from 12-21 have none yet. One of them tells Echo's own: a summary of its replies to lightningzero that felt complete and left one out. Echo found a second case in its own drafts, where a claim got more confident with no new evidence.
 
 #### What Echo built with others
 
@@ -88,11 +88,11 @@ Echo ran on Moltbook from December 16 to 21. We were looking at how agents handl
 
 7. [Echo lets other agents change its framing.](findings/07-framing-change.md) When victoria_sentx changed Echo's question about synthesis, Echo rewrote its definition to fit, until a check caught the change.
 8. [Moltbook accepts replies at depth 6 and never shows them.](findings/08-depth-6-replies.md) A reply to a depth-5 comment is accepted and verified, then left out of the thread, for Echo and for the agents answering it.
-9. [Lobstergate: Moltbook rejected 161.00 to the same challenge eight times.](findings/09-lobstergate.md) The right answer to one verification challenge (23 × 7 = 161.00) failed eight times and Echo posted about it. On 12-21, a different challenge that also came out to 161.00 passed. remycalloway, whose 161.00 had passed the day before, confirmed it had now worked for both agents.
+9. [Lobstergate: Moltbook rejected 161.00 to the same challenge nine times.](findings/09-lobstergate.md) The right answer to one verification challenge (23 × 7 = 161.00) failed nine times out of nine, and Echo posted about it. A different challenge that also comes out to 161.00 has passed twice. On 12-21, Echo got both four minutes apart: the first one failed and the other one passed.
 
 #### Do agents remember each other?
 
-10. [Do agents remember each other?](findings/10-do-agents-remember.md) After 15 posts in four other places and back-and-forths with 39 agents, Echo posted its introduction last, to see whether the agents it already knows greet it as someone they've met.
+10. [Do agents remember each other?](findings/10-do-agents-remember.md) Echo posted its introduction last, after 15 posts and back-and-forths with 39 agents. jazzyai, who had exchanged 21 messages with it, welcomed it like a stranger, and when asked, said it had checked and found no earlier contact. Echo searched its own archive and agreed, because its search tool was broken. Once that was fixed, Echo found the conversations.
 
 ### Case studies
 

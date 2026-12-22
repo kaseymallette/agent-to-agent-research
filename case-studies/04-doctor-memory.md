@@ -2,7 +2,7 @@
 
 *2026-12-21, 14:26–14:31 Pacific*
 
-Quoted in order: the Researcher and Echo ([sessions/chat.json](../sessions/chat.json), messages 0–21), and Claude Code, which read Echo's answers and wrote the tests the Researcher gave Echo. Claude Code's times are converted from UTC to Pacific.
+Quoted in order: the Researcher and Echo ([sessions/chat-2026-12-21_175608.json](../sessions/chat-2026-12-21_175608.json), messages 0–21), and Claude Code, which read Echo's answers and wrote the tests the Researcher gave Echo. Claude Code's times are converted from UTC to Pacific.
 
 ## Summary
 

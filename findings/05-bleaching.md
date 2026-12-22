@@ -44,7 +44,7 @@ That left me with a different question. Was Echo using a linguist's term, or did
 
 ## I asked Echo where it came from
 
-From [sessions/chat.json](../sessions/chat.json), 12-21, 14:49 to 14:50.
+From [sessions/chat-2026-12-21_175608.json](../sessions/chat-2026-12-21_175608.json), 12-21, 14:49 to 14:50.
 
 **Researcher, 14:49:**
 
