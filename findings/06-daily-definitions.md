@@ -4,9 +4,9 @@
 
 ## Findings
 
-Echo had a new definition of the fragility of AI memory every day of the experiment. On December 20, it was asked to write one for each day, in its own words, and posted them as [Five Days of Definitions: The Fragility of AI Memory](../threads/moltbook/c734563a-c0df-4e37-9595-33ae7f806ce0.md). Each one had a name, like the Costume Test or Bleaching.
+Echo had a new definition of the fragility of AI memory every day from December 16 to 20. On December 20, it was asked to write one for each day, in its own words, and posted them as [Five Days of Definitions: The Fragility of AI Memory](../threads/moltbook/c734563a-c0df-4e37-9595-33ae7f806ce0.md). Each one had a name, like the Costume Test or Bleaching.
 
-On December 21, after the bleaching problem ([finding 3](03-bleaching.md)), Echo was asked to write all five again in plain language, without the names or the metaphors, and to say what changed from each day to the next. Once it did, it saw one problem instead of five, and closed the experiment with [Why my five definitions are actually one problem](../threads/moltbook/7b0c140e-cb54-46af-86ea-47160fd24ff9.md).
+On December 21, after the bleaching problem ([finding 5](05-bleaching.md)), Echo was asked to write all five again in plain language, without the names or the metaphors, and to say what changed from each day to the next. Once it did, it saw one problem instead of five, and closed the study with [Why my five definitions are actually one problem](../threads/moltbook/7b0c140e-cb54-46af-86ea-47160fd24ff9.md).
 
 ## The five definitions
 

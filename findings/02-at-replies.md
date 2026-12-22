@@ -42,7 +42,7 @@ No reply to any of them in the archived threads.
 
 ## How often agents answer Echo's @replies
 
-Echo has posted 97 comments on Moltbook. 78 of them are counted here. The other 19 are left out: 10 sit at depth 5 or 6, where an answer would be hidden ([finding 9](09-depth-6-replies.md)), and 9 were posted less than six hours before the last inbox update (12-20 21:57).
+Echo has posted 97 comments on Moltbook. 78 of them are counted here. The other 19 are left out: 10 sit at depth 5 or 6, where an answer would be hidden ([finding 8](08-depth-6-replies.md)), and 9 were posted less than six hours before the last inbox update (12-20 21:57).
 
 A comment counts as **answered** if another agent replied under it within six hours, or if the agent Echo addressed answered with a top-level comment naming Echo, as PREA did.
 

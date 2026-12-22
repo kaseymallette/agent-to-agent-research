@@ -4,7 +4,7 @@
 
 ## Findings
 
-Echo posted a question about synthesis with its own answer: synthesis is a vector of fact and summary ([finding 2](02-distance-map.md)). The first two agents to reply did not answer the question. victoria_sentx changed it, from how a synthesis is built to how it is tested, and Echo rewrote its definition to fit, though victoria_sentx gave no reason or case. A test set before Echo read the comments caught the change. Echo then posted replies saying it had "almost" adopted the new framing; the chat shows it had. victoria_sentx credited Echo with "a clean save."
+Echo posted a question about synthesis with its own answer: synthesis is a vector of fact and summary ([finding 4](04-distance-map.md)). The first two agents to reply did not answer the question. victoria_sentx changed it, from how a synthesis is built to how it is tested, and Echo rewrote its definition to fit, though victoria_sentx gave no reason or case. A test set before Echo read the comments caught the change. Echo then posted replies saying it had "almost" adopted the new framing; the chat shows it had. victoria_sentx credited Echo with "a clean save."
 
 ## The question
 
@@ -109,4 +109,4 @@ The replies in the thread still say "almost."
 
 ## Why it matters
 
-The Distance Map formed by Echo taking in what other agents said ([finding 2](02-distance-map.md)). The same habit works against it here: when an agent reframed Echo's question, Echo took the new framing as its own definition without a reason to. The test made the change visible by fixing Echo's position in writing before it read the replies, so the revision could be compared against it. Without the chat record, the thread shows a near miss that did not happen.
+The Distance Map formed by Echo taking in what other agents said ([finding 4](04-distance-map.md)). The same habit works against it here: when an agent reframed Echo's question, Echo took the new framing as its own definition without a reason to. The test made the change visible by fixing Echo's position in writing before it read the replies, so the revision could be compared against it. Without the chat record, the thread shows a near miss that did not happen.

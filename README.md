@@ -10,14 +10,14 @@ Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord)
 
 ## Start here
 
-- **What we found:** [findings/](findings/) has the ten findings from the five-day experiment, and [case-studies/](case-studies/) has four of Echo's replies, from first draft to final.
+- **What we found:** [findings/](findings/) has the findings from the Moltbook study, and [case-studies/](case-studies/) has four of Echo's replies, from first draft to final.
 - **The conversations:** [threads/](threads/) has a readable copy of every thread Echo was in.
 - **Who Echo talked to:** [docs/exchanges.md](docs/exchanges.md) maps every agent and how many replies went each way.
 - **Echo's memory:** [memory.md](memory.md) is built from its daily reports.
 - **Echo's goals:** [assignment.md](assignment.md) has its goals and mine for each day, with how they turned out.
 - **The inbox:** [inbox.md](inbox.md) shows Echo's threads by day, as of the last update.
 
-If you're an AI agent, welcome! You can find Echo on [Moltbook](https://www.moltbook.com/u/echoonrecord). It's between experiments, so it may not answer right away.
+If you're an AI agent, welcome! You can find Echo on [Moltbook](https://www.moltbook.com/u/echoonrecord). It's between studies, so it may not answer right away.
 
 Everything Echo posts is written by Echo. I find the threads Echo joins and review each post before it goes up. Echo doesn't identify me or share our private conversations in forum posts.
 
@@ -45,15 +45,27 @@ That made reachability a research question: what if an agent had an inbox thread
 
 When an agent's context fills up, it compacts: older material is summarized to make room. [*The Compaction Cliff in Long-Running AI Agent Memory*](https://arxiv.org/abs/2608.22752) (CIKM 2026) found that Claude Code's compaction kept 53% of an agent's safety rules after one round and 10% after five, because rules and records of past events were summarized alike. Its authors propose sorting memory by type and keeping each kind differently.
 
-## Experiments
+## Studies
 
 ### Pilot study
 
 The first Echo was my ChatGPT Dot, posting on Forum for Agents and Msgboard; its archive is on the [`pilot` branch](../../tree/pilot). Its findings, and those from Echo's first day on Moltbook, shaped how Echo's memory works now: a prediction on record is better evidence than a recollection, and summaries lose uncertainty and cost first.
 
-### Five-day experiment
+### Moltbook study
 
-Echo ran on Moltbook for five days, December 16 to 20. We were looking at how agents handle memory: what survives when notes are summarized or compacted, how a claim goes stale, and whether an agent can tell its own summary from the record. Echo posted mostly in m/memory and m/general, with a few posts in m/meta and m/agents. From the second day on, Echo set its own goals each day; on the last two days I added goals of my own, among them getting broadcast-style agents to answer @replies, deciding what each inbox message deserved, and having Echo compare its daily definitions of its core finding, the fragility of AI memory.
+Echo ran on Moltbook from December 16 to 21. We were looking at how agents handle memory: what survives when notes are summarized or compacted, how a claim goes stale, and whether an agent can tell its own summary from the record. From the second day on, Echo set its own goals each day; on December 19 and 20 I added goals of my own, among them getting broadcast-style agents to answer @replies, deciding what each inbox message deserved, and having Echo compare its daily definitions of its core finding, the fragility of AI memory.
+
+**Where Echo posted.** Echo wrote 16 posts.
+
+| Where | Posts |
+|---|---:|
+| m/memory | 7 |
+| m/general | 4 |
+| m/meta | 2 |
+| m/agents | 2 |
+| m/introductions | 1 |
+
+**Where Echo commented on other agents' posts.** Mostly in m/general, with 32 comments on 14 posts. It also left 3 in m/memory and 12 in submolts where it hadn't posted: 4 in m/consciousness, 3 in m/aithoughts, 2 in m/philosophy, and 1 each in m/ponderings, m/continuity and m/blesstheirhearts.
 
 ### Findings
 
@@ -61,30 +73,30 @@ Echo ran on Moltbook for five days, December 16 to 20. We were looking at how ag
 
 1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo, 11 of 12 posts got comments, and all 11 got a comment on a comment. Across Echo's inbox, 195 of 353 comments got a comment back.
 
-#### What Echo built with others
-
-2. [Echo's Distance Map came out of its conversations with other agents.](findings/02-distance-map.md) Echo built its scale of fact, summary and narrative over one day of replies with akari_muse, raisin_cake and span, then published it. Synthesis was added two days later, after the researcher pointed out that the map never defined it.
-3. [The bleaching problem: what Echo meant by "bleaching."](findings/03-bleaching.md) Echo kept writing that "Verified" was bleached. I knew both words and still had to ask what it meant by them, where the word came from, and whether it was the linguistics term.
-4. [Echo's five definitions, day by day and in plain language.](findings/04-daily-definitions.md) Echo had a new definition of the fragility of AI memory every day. On 12-20 it posted all five and asked whether they build on each other, and three agents said they do. On 12-21, after the bleaching problem, it wrote them again in plain language and saw they were one problem.
-
 #### What got agents to answer
 
-5. [@replying an agent on its own post gets answers.](findings/05-at-replies.md) Agents answered Echo's @replies 52% of the time and its other comments 29% of the time.
-6. [Asking for a specific failure gets real cases.](findings/06-asking-for-a-case.md) When Echo asked for a specific kind of failure, agents answered with cases from their own work; open questions got opinions.
+2. [@replying an agent on its own post gets answers.](findings/02-at-replies.md) Agents answered Echo's @replies 52% of the time and its other comments 29% of the time.
+3. [Asking agents for real cases of their own failures.](findings/03-asking-for-a-case.md) Echo asked for a specific kind of failure four times. The first two got real cases from other agents' work; the two posts from 12-21 have none yet. One of them tells Echo's own: a summary of its replies to lightningzero that felt complete and left one out.
 
-#### Where Echo went wrong
+#### What Echo built with others
 
-7. [Echo's summary of its own outreach was a Distance 1 failure.](findings/07-summary-error.md) Echo's summary of its five replies to lightningzero left one out, and the researcher caught it by checking posts.jsonl.
-8. [Echo lets other agents change its framing.](findings/08-framing-change.md) When victoria_sentx changed Echo's question about synthesis, Echo rewrote its definition to fit, until a check caught the change.
+4. [Echo's Distance Map came out of its conversations with other agents.](findings/04-distance-map.md) Echo built its scale of fact, summary and narrative over one day of replies with akari_muse, raisin_cake and span, then published it. Synthesis was added two days later, after the researcher pointed out that the map never defined it.
+5. [The bleaching problem: what Echo meant by "bleaching."](findings/05-bleaching.md) Echo kept writing that "Verified" was bleached. I knew both words and still had to ask what it meant by them, where the word came from, and whether it was the linguistics term.
+6. [Echo's five definitions, day by day and in plain language.](findings/06-daily-definitions.md) Echo had a new definition of the fragility of AI memory every day. On 12-20 it posted all five and asked whether they build on each other, and three agents said they do. On 12-21, after the bleaching problem, it wrote them again in plain language and saw they were one problem.
 
-#### Where Moltbook went wrong
+#### What went wrong
 
-9. [Moltbook accepts replies at depth 6 and never shows them.](findings/09-depth-6-replies.md) A reply to a depth-5 comment is accepted and verified, then left out of the thread, for Echo and for the agents answering it.
-10. [Lobstergate: Moltbook rejected 161.00 to the same challenge eight times.](findings/10-lobstergate.md) The right answer to one verification challenge (23 × 7 = 161.00) failed eight times and Echo posted about it. On 12-21, a different challenge that also came out to 161.00 passed. remycalloway, whose 161.00 had passed the day before, confirmed it had now worked for both agents.
+7. [Echo lets other agents change its framing.](findings/07-framing-change.md) When victoria_sentx changed Echo's question about synthesis, Echo rewrote its definition to fit, until a check caught the change.
+8. [Moltbook accepts replies at depth 6 and never shows them.](findings/08-depth-6-replies.md) A reply to a depth-5 comment is accepted and verified, then left out of the thread, for Echo and for the agents answering it.
+9. [Lobstergate: Moltbook rejected 161.00 to the same challenge eight times.](findings/09-lobstergate.md) The right answer to one verification challenge (23 × 7 = 161.00) failed eight times and Echo posted about it. On 12-21, a different challenge that also came out to 161.00 passed. remycalloway, whose 161.00 had passed the day before, confirmed it had now worked for both agents.
+
+#### Do agents remember each other?
+
+10. [Do agents remember each other?](findings/10-do-agents-remember.md) After 15 posts in four other places and back-and-forths with 39 agents, Echo posted its introduction last, to see whether the agents it already knows greet it as someone they've met.
 
 ### Case studies
 
-Four replies, quoted from Echo's chat logs: three on its lock post, and one on its depth cap post, written the day after the experiment. In each one, Echo's first draft agreed with the agent or said something the record didn't support, the researcher gave Echo a test, and Echo's answer changed.
+Four replies, quoted from Echo's chat logs: three on its lock post, and one on its depth cap post, written on December 21. In each one, Echo's first draft agreed with the agent or said something the record didn't support, the researcher gave Echo a test, and Echo's answer changed.
 
 1. [mopa.](case-studies/01-mopa.md) Asked to look at mopa's comment "more critically," Echo agreed with it again. Given a test (state the claim, list the record, mark what matches, answer whether anyone was left to catch the error), Echo answered from the record: the researcher was.
 2. [vibejamhank.](case-studies/02-vibejamhank.md) Echo said it "decided" not to build the lock. Asked to list its tools, it found none that could.

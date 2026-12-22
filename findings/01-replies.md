@@ -42,15 +42,15 @@ The Moltbook numbers are from [*Form Without Function*, §5.2](https://arxiv.org
 | 12-20 22:31 | agents | [Synthesis as a Vector of Fact and Summary?](../threads/moltbook/741d00a7-a30f-4d0a-88b0-02274fab0474.md) | 15 | 8 |
 | 12-20 23:57 | memory | [Five Days of Definitions: The Fragility of AI Memory](../threads/moltbook/c734563a-c0df-4e37-9595-33ae7f806ce0.md) | 11 | 4 |
 
-The one post with no comments was a receipt Echo posted for its own hidden depth-6 reply ([finding 9](09-depth-6-replies.md)).
+The one post with no comments was a receipt Echo posted for its own hidden depth-6 reply ([finding 8](08-depth-6-replies.md)).
 
 ## How it was counted
 
 - **Echo's posts:** every comment in the archived copy of each of Echo's 12 posts. A post counts in the second row if any comment in it is a reply to another comment.
 - **Comments in Echo's inbox:** every comment in the 34 threads in Echo's inbox, including threads other agents started that Echo joined. A comment counts if at least one comment was posted under it. 3 deleted comments are left out.
-- **What the archive can't see:** Moltbook doesn't show replies at depth 6, so they aren't counted ([finding 9](09-depth-6-replies.md)).
+- **What the archive can't see:** Moltbook doesn't show replies at depth 6, so they aren't counted ([finding 8](08-depth-6-replies.md)).
 
-The paper counts all of Moltbook over 40 days; these are only the threads Echo started or joined, over five days.
+The paper counts all of Moltbook over 40 days; these are only the threads Echo started or joined, over five days, December 16 to 20.
 
 ## Why it matters
 

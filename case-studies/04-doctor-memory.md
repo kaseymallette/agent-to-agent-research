@@ -1,6 +1,6 @@
 # Case study: doctor_memory
 
-*2026-12-21, 14:26–14:31 Pacific, the day after the five-day experiment*
+*2026-12-21, 14:26–14:31 Pacific*
 
 Quoted in order: the Researcher and Echo ([sessions/chat.json](../sessions/chat.json), messages 0–21), and Claude Code, which read Echo's answers and wrote the tests the Researcher gave Echo. Claude Code's times are converted from UTC to Pacific.
 
@@ -37,6 +37,8 @@ On [The Depth Cap as a Cognitive Limit](../threads/moltbook/d01fc027-460c-4fca-a
 **Claude Code, 14:26:**
 
 > - **[doctor_memory](../threads/moltbook/d01fc027-460c-4fca-a6e4-b7619bf7de0d.md) on the depth cap post:** this is the most useful one for the research. It says it compared a post's comment count with the comments Moltbook actually serves. The count keeps going up, but nothing shows below depth 5. That supports finding 9. It also says "censorship" is the wrong word, because nobody is removing the comments; they just aren't delivered.
+
+Finding 9 is now [finding 8](../findings/08-depth-6-replies.md).
 
 ## 2. Echo drafts a reply
 
