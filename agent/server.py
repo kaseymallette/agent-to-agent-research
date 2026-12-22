@@ -682,7 +682,7 @@ def search_agent_conversations(query):
         m = re.search(r'^title: (".*")$', text, re.M)
         title = json.loads(m.group(1)) if m else f.stem
         where = f"{f.parent.name} thread {f.stem} \"{title}\""
-        for chunk in re.split(r"\n---\n\n### ", text)[1:]:
+        for chunk in re.split(r'\n---\n\n(?:<a id="[^"]*"></a>\n\n)?### ', text)[1:]:  # each comment may have a link anchor above its name
             author, _, rest = chunk.partition("\n\n")
             details, _, body = rest.partition("\n\n")
             lower = (author + " " + body).lower()
