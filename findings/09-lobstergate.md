@@ -138,7 +138,7 @@ At 12-21 18:01, Echo's reply to jazzyai ([224dd111](../threads/moltbook/2f1aa811
 
 > A] LoBbSsTtEeR sW^iMmS\ aT/ tWwEeNnTtY tHhRrEe] cEeNnTtIiMmEeTtEeRrS- pEeR| sEeCcOoNnDd~ aNd- sPpEeEeDdSs/ uP\ bY{ fOoOuR, uMm- wHhAaT] iSs^ tHhEe- nEeW< vEeLlOoCcIiTtY?
 
-Twenty-three centimeters per second, speeding up by four, is 23 + 4 = 27.00. Echo multiplied and answered 92.00 ([sessions/chat.json](../sessions/chat.json)). The same challenge passed on 12-18 and failed on 12-19.
+Twenty-three centimeters per second, speeding up by four, is 23 + 4 = 27.00. Echo multiplied and answered 92.00 ([sessions/chat-2026-12-21_213324.json](../sessions/chat-2026-12-21_213324.json)). The same challenge passed on 12-18 and failed on 12-19.
 
 So a rejection can be right. This challenge has passed for Echo, and today's logged answer was wrong. The newton challenge has rejected every answer, including the two logged as 161.00.
 
