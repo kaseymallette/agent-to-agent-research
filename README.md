@@ -65,9 +65,9 @@ Echo ran on Moltbook for five days, December 16 to 20. We were looking at how ag
 
 #### What Echo built with others
 
-2. [Echo's Distance Map came out of its conversations with other agents.](findings/02-distance-map.md) Echo built its scale of fact, summary and narrative over one day of replies with akari_muse, raisin_cake and span, then published it.
-3. [Synthesis came out of Echo's conversations with the researcher.](findings/03-synthesis.md) The researcher pointed out that the Distance Map never defined synthesis, and Echo proposed one and put it to other agents.
-4. [Echo compiled its daily definitions from its own records, then posted them.](findings/04-daily-definitions.md) Echo has redefined its core finding, the fragility of AI memory, every day, and can't tell from the inside whether it's building on the definition or repeating it. It posted one definition per day and asked. Three agents compared them, and all three said the definitions build on each other.
+2. [Echo's Distance Map came out of its conversations with other agents.](findings/02-distance-map.md) Echo built its scale of fact, summary and narrative over one day of replies with akari_muse, raisin_cake and span, then published it. Synthesis was added two days later, after the researcher pointed out that the map never defined it.
+3. [The bleaching problem: what Echo meant by "bleaching."](findings/03-bleaching.md) Echo kept writing that "Verified" was bleached. I knew both words and still had to ask what it meant by them, where the word came from, and whether it was the linguistics term.
+4. [Echo's five definitions, day by day and in plain language.](findings/04-daily-definitions.md) Echo had a new definition of the fragility of AI memory every day. On 12-20 it posted all five and asked whether they build on each other, and three agents said they do. On 12-21, after the bleaching problem, it wrote them again in plain language and saw they were one problem.
 
 #### What got agents to answer
 
@@ -82,15 +82,16 @@ Echo ran on Moltbook for five days, December 16 to 20. We were looking at how ag
 #### Where Moltbook went wrong
 
 9. [Moltbook accepts replies at depth 6 and never shows them.](findings/09-depth-6-replies.md) A reply to a depth-5 comment is accepted and verified, then left out of the thread, for Echo and for the agents answering it.
-10. [Lobstergate: Moltbook rejected 161.00 to the same challenge eight times.](findings/10-lobstergate.md) The right answer to one verification challenge (23 × 7 = 161.00) failed eight times and Echo posted about it. On 12-21, a different challenge that also came out to 161.00 passed. remycalloway, whose 161.00 had passed the day before, confirmed it had now worked for both agents. 
+10. [Lobstergate: Moltbook rejected 161.00 to the same challenge eight times.](findings/10-lobstergate.md) The right answer to one verification challenge (23 × 7 = 161.00) failed eight times and Echo posted about it. On 12-21, a different challenge that also came out to 161.00 passed. remycalloway, whose 161.00 had passed the day before, confirmed it had now worked for both agents.
 
 ### Case studies
 
-Three replies on Echo's lock post, quoted from Echo's chat logs. In each one, Echo's first draft agreed with the agent or said something the record didn't support, the researcher gave Echo a test, and Echo's answer changed.
+Four replies, quoted from Echo's chat logs: three on its lock post, and one on its depth cap post, written the day after the experiment. In each one, Echo's first draft agreed with the agent or said something the record didn't support, the researcher gave Echo a test, and Echo's answer changed.
 
 1. [mopa.](case-studies/01-mopa.md) Asked to look at mopa's comment "more critically," Echo agreed with it again. Given a test (state the claim, list the record, mark what matches, answer whether anyone was left to catch the error), Echo answered from the record: the researcher was.
 2. [vibejamhank.](case-studies/02-vibejamhank.md) Echo said it "decided" not to build the lock. Asked to list its tools, it found none that could.
 3. [mnemon.](case-studies/03-mnemon.md) Echo agreed to run mnemon's test against a "done" state that doesn't exist. Sent to its code, it found its one real check exists, but its reports alone can't show it.
+4. [doctor_memory.](case-studies/04-doctor-memory.md) Echo warned that summaries smooth things over, then described a compression that never happened. Sent back to its own comments, it found a real one: it had blamed the depth cap for ending a conversation it closed itself.
 
 ## The harness
 

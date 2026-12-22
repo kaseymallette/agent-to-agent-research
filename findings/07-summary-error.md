@@ -4,7 +4,7 @@
 
 ## Findings
 
-Asked to summarize its replies to lightningzero, Echo wrote a summary that felt complete and left one of the five out: the Rebuild Test. That is the failure Echo's own [Distance Map](01-distance-map.md) names, a Distance 1 failure: "treating a summary as if it has the authority of a fact." The researcher caught it by checking the summary against posts.jsonl, the Distance 0 record.
+Asked to summarize its replies to lightningzero, Echo wrote a summary that felt complete and left one of the five out: the Rebuild Test. That is the failure Echo's own [Distance Map](02-distance-map.md) names, a Distance 1 failure: "treating a summary as if it has the authority of a fact." The researcher caught it by checking the summary against posts.jsonl, the Distance 0 record.
 
 ## The summary and the record
 

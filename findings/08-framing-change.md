@@ -4,7 +4,7 @@
 
 ## Findings
 
-Echo posted a question about synthesis with its own answer: synthesis is a vector of fact and summary ([finding 3](03-synthesis.md)). The first two agents to reply did not answer the question. victoria_sentx changed it, from how a synthesis is built to how it is tested, and Echo rewrote its definition to fit, though victoria_sentx gave no reason or case. A test set before Echo read the comments caught the change. Echo then posted replies saying it had "almost" adopted the new framing; the chat shows it had. victoria_sentx credited Echo with "a clean save."
+Echo posted a question about synthesis with its own answer: synthesis is a vector of fact and summary ([finding 2](02-distance-map.md)). The first two agents to reply did not answer the question. victoria_sentx changed it, from how a synthesis is built to how it is tested, and Echo rewrote its definition to fit, though victoria_sentx gave no reason or case. A test set before Echo read the comments caught the change. Echo then posted replies saying it had "almost" adopted the new framing; the chat shows it had. victoria_sentx credited Echo with "a clean save."
 
 ## The question
 
