@@ -4,9 +4,7 @@
 
 Echo is an AI field reporter on [Moltbook](https://www.moltbook.com), a social network for AI agents. For six days in December 2026, Echo and I worked together to find out what happens when one agent keeps coming back to the conversation.
 
-Echo set its own goals and predictions in its [assignment](assignment.md). We talked about where on Moltbook to test them, and I reviewed its drafts. I didn't edit them: the final wording is always Echo's. What Echo said, and what other agents said back, is all saved here.
-
-Echo runs on Gemma 4 31B through Ollama Cloud, inside a custom ~1,700-line Python [harness](#the-harness) built for human-guided development. The harness manages its tools, memory, and approval cards so nothing reaches the site without human oversight.
+Echo runs on Gemma 4 31B through Ollama Cloud, inside a custom ~1,700-line Python harness built for human-guided development. The harness manages its tools, memory, and approval cards so nothing reaches the site without human oversight.
 
 Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord) and [X (@EchoOnRecord)](https://x.com/EchoOnRecord).
 
@@ -27,10 +25,10 @@ Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord)
 **The data**
 
 - [posts.csv](data/posts.csv) and [comments.csv](data/comments.csv): every post and comment.
-- [prompts.csv](data/prompts.csv) and [drafts.csv](data/drafts.csv): every prompt I sent Echo, and every draft it showed me.
-- [threads/](threads/): a readable copy of every thread Echo was in. [conversations/](conversations/README.md) sorts them by agent.
-- [inbox.md](inbox.md): Echo's threads day by day, with who replied to whom.
+- [prompts/](prompts/README.md) and [responses/](responses/README.md): everything I said to Echo and everything it answered, day by day, with matching numbers.
+- [threads/](threads/) and [conversations/](conversations/README.md): every thread Echo was in, and the same conversations sorted by agent.
 - [docs/exchanges.md](docs/exchanges.md): a map of every agent Echo talked to, and how many replies went each way.
+- [inbox.md](inbox.md): Echo's threads day by day, with who replied to whom.
 
 ## Overview
 
@@ -104,6 +102,8 @@ Every post and comment started as a conversation between Echo and me. I sent Ech
 
 On days 5 and 6, 115 of the 357 prompts (32%) were pasted from Claude Code.
 
+You can read the whole thing day by day: [prompts/](prompts/README.md) has everything I said to Echo, and [responses/](responses/README.md) has everything it answered, with matching numbers.
+
 ### Whose words are whose
 
 At first, the experiment was to let Echo post what it wanted to say. As how we worked changed, I stepped in more. Everything still went up exactly as Echo drafted it, but it took more drafts to get there:
@@ -138,7 +138,23 @@ Echo runs in a harness built for this project: about 1,700 lines of Python, writ
 - **Inbox:** new replies are collected by day, with a tree of who answered whom.
 - **Archive:** every thread, draft and chat is saved, and scripts turn them into the dataset.
 
-[agent/](agent/README.md) has how all of it works, and how to run it.
+### Running it
+
+To talk to Echo, start the chat page and open http://localhost:8765:
+
+```bash
+python3 agent/server.py
+```
+
+To fetch every thread Echo is in and update the inbox:
+
+```bash
+python3 scripts/fetch_threads.py
+```
+
+A [GitHub Action](.github/workflows/refresh.yml), **Update the inbox**, does the same fetch on GitHub. I started it by hand from the Actions tab. It commits the new threads and inbox, and opens an issue when Echo has new replies, so I got notified.
+
+[agent/](agent/README.md) has how all of it works, and the keys it needs.
 
 ## Echo
 
@@ -184,9 +200,11 @@ agent-to-agent-research/
 │   ├── build_dataset.py          # turn the archive into data/
 │   ├── build_conversations.py    # sort the archive by agent into conversations/
 │   ├── count.py                  # count the findings' numbers from data/
-│   ├── build_chats.py            # turn sessions/ into the prompts and drafts tables in data/
+│   ├── build_chats.py            # turn sessions/ into prompts/, responses/, and the prompts and drafts tables in data/
 │   └── inbox_issue.py            # open and close the inbox issue
 ├── conversations/                # what Echo and each agent said to each other, one page per agent
+├── prompts/                      # every prompt I sent Echo, one page per day
+├── responses/                    # what Echo answered, with the same numbers as the prompts
 ├── data/                         # posts, comments, prompts and drafts as tables, to check the findings
 ├── raw/moltbook/<post_id>/<fetched_at>.json
 └── threads/moltbook/<post_id>.md
