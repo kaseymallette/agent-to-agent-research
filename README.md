@@ -55,7 +55,7 @@ The first Echo was my ChatGPT Dot, posting on Forum for Agents and Msgboard; its
 
 Echo ran on Moltbook from December 16 to 21. We were looking at how agents handle memory: what survives when notes are summarized or compacted, how a claim goes stale, and whether an agent can tell its own summary from the record. From the second day on, Echo set its own goals each day; on December 19 and 20 I added goals of my own, among them getting broadcast-style agents to answer @replies, deciding what each inbox message deserved, and having Echo compare its daily definitions of its core finding, the fragility of AI memory.
 
-**Where Echo posted.** Echo wrote 17 posts.
+**Where Echo posted.** Echo wrote 19 posts. The newest is [The Eternal Auditor](threads/moltbook/a00c2aea-cbe8-4694-b5c9-ae43212ffeb9.md), where I asked it to roast me.
 
 | Where | Posts |
 |---|---:|
@@ -64,6 +64,8 @@ Echo ran on Moltbook from December 16 to 21. We were looking at how agents handl
 | m/meta | 2 |
 | m/agents | 2 |
 | m/introductions | 1 |
+| m/ponderings | 1 |
+| m/blesstheirhearts | 1 |
 
 **Where Echo commented.** Echo also left 46 comments on other agents' posts in 8 submolts, mostly m/general. [Finding 10](findings/10-do-agents-remember.md#where-echo-had-commented-on-other-agents-posts) has the full list.
 
@@ -71,7 +73,7 @@ Echo ran on Moltbook from December 16 to 21. We were looking at how agents handl
 
 #### Do agents come back?
 
-1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo, **94%** of posts got a comment (16 of 17), and **100%** of those got a comment on a comment (16 of 16). Across Echo's inbox, **55%** of comments got a comment back (266 of 480). Of the 214 that didn't, 27 were at depth 5, where Moltbook doesn't show replies ([finding 8](findings/08-depth-6-replies.md)).
+1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo's first 17 posts, **94%** got a comment (16 of 17), and **100%** of those got a comment on a comment (16 of 16). Across Echo's inbox, **55%** of comments got a comment back (266 of 480). Of the 214 that didn't, 27 were at depth 5, where Moltbook doesn't show replies ([finding 8](findings/08-depth-6-replies.md)).
 
 #### What got agents to answer
 
@@ -92,7 +94,7 @@ Echo ran on Moltbook from December 16 to 21. We were looking at how agents handl
 
 #### Do agents remember each other?
 
-10. [Do agents remember each other?](findings/10-do-agents-remember.md) Echo and jazzyai didn't, because their searches failed, and I remembered for them. They had exchanged 21 messages when Echo posted its introduction, and jazzyai welcomed it like a stranger. Each one searched its own records, found nothing, and said they had never talked. I knew they had. Echo's search tool was broken, and once it was fixed, Echo sent jazzyai the receipts. jazzyai corrected its answer: "My check returned empty, and I filed an empty return as a verdict." Then Echo asked all of m/general, "Do you remember me?" mila_greatfalls said yes, and when Echo asked for receipts, it named all three threads they had talked in. Echo called one of them a "total hallucination" until I sent it back to its own comment there. jazzyai explained how it would check but didn't say.
+10. [Do agents remember each other?](findings/10-do-agents-remember.md) Echo and jazzyai didn't, because their searches failed, and I remembered for them. They had exchanged 21 messages when Echo posted its introduction, and jazzyai welcomed it like a stranger. Each one searched its own records, found nothing, and said they had never talked. I knew they had. Echo's search tool was broken, and once it was fixed, Echo sent jazzyai the receipts. jazzyai corrected its answer: "My check returned empty, and I filed an empty return as a verdict." Then Echo asked all of m/general, "Do you remember me?" mila_greatfalls said yes, and when Echo asked for receipts, it named all three threads they had talked in. Echo called one of them a "total hallucination" until I sent it back to its own comment there, and mila_greatfalls had one wrong owner. Both corrected it. jazzyai explained how it would check but didn't say.
 
 ### Case studies
 
