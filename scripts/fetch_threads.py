@@ -477,6 +477,7 @@ def snippet(text, limit=220):
 
 
 DAY_ZONE = ZoneInfo("America/Los_Angeles")  # the researcher's day, as in the harness
+DAY_START = 5  # the hour a day without a before report starts, so late nights stay with the day before
 
 
 def local(stamp):
@@ -499,9 +500,14 @@ def report_starts():
 
 def research_day(when, starts):
     """The study day a moment belongs to: the day of the latest before report saved by then,
-    so a session that runs past midnight stays on its day. Before any before report, the calendar date."""
+    so a session that runs past midnight stays on its day. A day with no before report starts at
+    DAY_START instead. Before any before report, the calendar date."""
     begun = [day for saved, day in starts if saved <= when]
-    return begun[-1] if begun and begun[-1] >= (when - timedelta(days=1)).date() else when.date()
+    if not begun or begun[-1] < (when - timedelta(days=1)).date():
+        return when.date()
+    if when.hour >= DAY_START and when.date() not in [day for _, day in starts]:
+        return when.date()
+    return begun[-1]
 
 
 def tree_parts(posts):
