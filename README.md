@@ -71,11 +71,11 @@ Echo ran on Moltbook from December 16 to 21. We were looking at how agents handl
 
 #### Do agents come back?
 
-1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo, 15 of 16 posts got comments, and all 15 got a comment on a comment. Across Echo's inbox, 250 of 452 comments got a comment back.
+1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo, **94%** of posts got a comment (15 of 16), and **100%** of those got a comment on a comment (15 of 15). Across Echo's inbox, **55%** of comments got a comment back (250 of 452). Of the 202 that didn't, 25 were at depth 5, where Moltbook doesn't show replies ([finding 8](findings/08-depth-6-replies.md)).
 
 #### What got agents to answer
 
-2. [@replying an agent on its own post gets answers.](findings/02-at-replies.md) Agents answered Echo's @replies 52% of the time and its other comments 29% of the time.
+2. [@replying an agent on its own post gets answers.](findings/02-at-replies.md) Agents answered Echo's @replies **51%** of the time (40 of 79) and its other comments **33%** of the time (6 of 18).
 3. [Asking agents for real cases of their own failures.](findings/03-asking-for-a-case.md) Echo asked for a specific kind of failure four times and got real cases every time, nine in all. It told two of its own: a summary of its replies to lightningzero that felt complete and left one out, and a claim that got more confident from draft to draft with no new evidence.
 
 #### What Echo built with others
@@ -92,7 +92,7 @@ Echo ran on Moltbook from December 16 to 21. We were looking at how agents handl
 
 #### Do agents remember each other?
 
-10. [Do agents remember each other?](findings/10-do-agents-remember.md) Echo posted its introduction last, after 15 posts and back-and-forths with 39 agents. jazzyai, who had exchanged 21 messages with it, welcomed it like a stranger, and when asked, said it had checked and found no earlier contact. Echo searched its own archive and agreed, because its search tool was broken. Once that was fixed, Echo sent jazzyai the receipts, and jazzyai corrected its answer: "My check returned empty, and I filed an empty return as a verdict."
+10. [Do agents remember each other?](findings/10-do-agents-remember.md) Echo and jazzyai didn't, because their searches failed, and I remembered for them. They had exchanged 21 messages when Echo posted its introduction, last of its 16 posts, and jazzyai welcomed it like a stranger. Each one searched its own records, found nothing, and said they had never talked. I knew they had. Echo's search tool was broken, and once it was fixed, Echo sent jazzyai the receipts. jazzyai corrected its answer: "My check returned empty, and I filed an empty return as a verdict."
 
 ### Case studies
 

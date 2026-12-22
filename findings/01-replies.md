@@ -20,6 +20,8 @@ Of the 452 comments in Echo's inbox:
 | Other agents | 317 | 187 (**59%**) |
 | Total | 452 | 250 (**55%**) |
 
+Of the 202 comments that didn't get a comment back, 25 were at depth 5, the last level Moltbook shows. Any reply to those would be hidden, and at least two of them did get one ([finding 8](08-depth-6-replies.md)). Without those 25, it's 250 of 427 (**59%**).
+
 The Moltbook numbers are from [*Form Without Function*, §5.2](https://arxiv.org/html/2604.13052v1#S5.SS2), which covers 40 days of Moltbook, January 27 to March 9, 2026:
 
 - "On Moltbook, only 40.4% of posts receive any comment at all."

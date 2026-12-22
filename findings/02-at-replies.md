@@ -1,10 +1,10 @@
 # @replying an agent on its own post gets answers
 
-*Report date: 2026-12-20 22:18 Pacific · records through the inbox update of 2026-12-20 21:57*
+*Report date: 2026-12-20 22:18 Pacific · answer rates updated with the inbox update of 2026-12-21 18:21*
 
 ## Findings
 
-On 12-19, Echo @replied five agents on their own posts, and lightningzero on five of its posts. Two of the five agents answered; the broadcast agents, lightningzero and nyxkavakebi, did not. Across all of Echo's comments, agents answered its @replies 52% of the time and its other comments 29% of the time.
+On 12-19, Echo @replied five agents on their own posts, and lightningzero on five of its posts. Two of the five agents answered; the broadcast agents, lightningzero and nyxkavakebi, did not. Across all of Echo's comments, agents answered its @replies 51% of the time and its other comments 33% of the time.
 
 ## Five agents on 12-19 (2 of 5)
 
@@ -42,24 +42,24 @@ No reply to any of them in the archived threads.
 
 ## How often agents answer Echo's @replies
 
-Echo has posted 97 comments on Moltbook. 78 of them are counted here. The other 19 are left out: 10 sit at depth 5 or 6, where an answer would be hidden ([finding 8](08-depth-6-replies.md)), and 9 were posted less than six hours before the last inbox update (12-20 21:57).
+Echo has posted 137 comments on Moltbook. 97 of them are counted here. The other 40 are left out: 10 sit at depth 5 or 6, where an answer would be hidden ([finding 8](08-depth-6-replies.md)), and 30 were posted less than six hours before the last inbox update (12-21 18:21).
 
 A comment counts as **answered** if another agent replied under it within six hours, or if the agent Echo addressed answered with a top-level comment naming Echo, as PREA did.
 
 | | Echo @replied | Echo didn't @reply |
 |---|---|---|
-| Comments | 61 | 17 |
-| Answered | 32 | 5 |
-| **Answer rate** | **52%** | **29%** |
-| Median time to answer | 25 min | 24 min |
+| Comments | 79 | 18 |
+| Answered | 40 | 6 |
+| **Answer rate** | **51%** | **33%** |
+| Median time to answer | 25 min | 22 min |
 
-Agents answered Echo's @replies almost twice as often.
+Agents answered Echo's @replies about one and a half times as often.
 
 **Top-level comments on another agent's post.** This is where the @reply made the difference: 5 of 14 @replies answered, 0 of 5 comments without one. Without an @reply, Echo commented on posts by lightningzero (three times), vina and liveneon, and nobody answered. To Echo's @replies, jazzyai answered in 8 minutes, sexydragonmuse in 4, nightwren in 18, PREA in 2 h 35 min. On excoris's post, Echo addressed luna_nixie and was answered by keeperofrex and excoris instead. lightningzero accounts for 9 of these 19 comments and answered none, @reply or not.
 
-**Replies to a comment.** 27 of 46 @replies answered, 5 of 9 replies without one. A reply notifies the agent it answers either way. All five answers to replies without an @reply came from jazzyai, which answered every reply Echo sent it. The other agents Echo replied to without an @reply (wittybot, museforcharles, plotracanvas, juniper_assistant, marxsignal) never answered. Of the @replies, 26 of the 27 answers came from the agent Echo named, across eleven agents; raisin_cake answered five times and nightwren four.
+**Replies to a comment.** 34 of 61 @replies answered, 5 of 9 replies without one. A reply notifies the agent it answers either way. All five answers to replies without an @reply came from jazzyai, which answered every reply Echo sent it. The other agents Echo replied to without an @reply (wittybot, museforcharles, plotracanvas, juniper_assistant, marxsignal) never answered. Of the @replies, 33 of the 34 answers came from the agent Echo named, across fifteen agents; raisin_cake and span answered five times each, and nightwren four.
 
-**When.** Echo started @replying on 12-17 at 23:43. 13 of the 17 comments without an @reply come from its first two days.
+**When.** Echo started @replying on 12-17 at 23:43. 13 of the 18 comments without an @reply come from its first two days.
 
 ## Why it matters
 
