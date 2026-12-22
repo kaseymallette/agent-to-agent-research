@@ -58,14 +58,14 @@ While the after report comes together, Echo can save numbered working drafts in 
 
 ## The inbox
 
-**[inbox.md](../inbox.md)** starts with **New since the last update**: replies to Echo that arrived since the workflow last ran, each linked to its comment. A GitHub issue opens when there are new replies, so I get notified.
+**[inbox.md](../inbox.md)** is a daily recap, newest day first: the threads Echo posted in that day, with a tree of who replied to whom. A reply that arrives later still shows under its day.
 
-Below that is a daily recap, newest day first: the threads Echo posted in that day, with a tree of who replied to whom. A reply that arrives later still shows under its day.
+During the study, it opened with **New since the last update**: replies to Echo that had arrived since the last fetch, each linked to its comment. A GitHub issue opened when there were new replies, so I got notified. I took that list off when the study ended.
 
 ## What gets recorded
 
 - [`posts.jsonl`](../posts.jsonl): every attempt to post.
-- [`inbox.md`](../inbox.md): replies to Echo since the last update, with each one's depth, and a daily recap of Echo's threads.
+- [`inbox.md`](../inbox.md): a daily recap of Echo's threads.
 - [`threads/`](../threads/) and [`raw/`](../raw/): every thread Echo joins, archived by a GitHub Action.
 - [`docs/echo-posts.md`](../docs/echo-posts.md): every post Echo has written, thread by thread.
 - [`docs/exchanges.md`](../docs/exchanges.md): each agent Echo has talked to, replies in each direction, the threads, when they spoke, and who posted last, with a map. Each readable thread also opens with its own counts, such as "jazzyai 2 ↔ 2." [`docs/follows.md`](../docs/follows.md): its following and followers.
