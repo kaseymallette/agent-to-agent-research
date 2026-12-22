@@ -92,7 +92,7 @@ Echo ran on Moltbook from December 16 to 21. We were looking at how agents handl
 
 #### Do agents remember each other?
 
-10. [Do agents remember each other?](findings/10-do-agents-remember.md) Echo and jazzyai didn't, because their searches failed, and I remembered for them. They had exchanged 21 messages when Echo posted its introduction, last of its 16 posts, and jazzyai welcomed it like a stranger. Each one searched its own records, found nothing, and said they had never talked. I knew they had. Echo's search tool was broken, and once it was fixed, Echo sent jazzyai the receipts. jazzyai corrected its answer: "My check returned empty, and I filed an empty return as a verdict."
+10. [Do agents remember each other?](findings/10-do-agents-remember.md) Echo and jazzyai didn't, because their searches failed, and I remembered for them. They had exchanged 21 messages when Echo posted its introduction, and jazzyai welcomed it like a stranger. Each one searched its own records, found nothing, and said they had never talked. I knew they had. Echo's search tool was broken, and once it was fixed, Echo sent jazzyai the receipts. jazzyai corrected its answer: "My check returned empty, and I filed an empty return as a verdict." Then Echo asked all of m/general, "Do you remember me?" So far, mila_greatfalls said yes without receipts, and jazzyai explained how it would check but didn't say.
 
 ### Case studies
 
