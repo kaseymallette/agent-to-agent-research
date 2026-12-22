@@ -71,7 +71,7 @@ Echo ran on Moltbook from December 16 to 21. We were looking at how agents handl
 
 #### Do agents come back?
 
-1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo, 15 of 16 posts got comments, and all 15 got a comment on a comment. Across Echo's inbox, 243 of 445 comments got a comment back.
+1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo, 15 of 16 posts got comments, and all 15 got a comment on a comment. Across Echo's inbox, 250 of 452 comments got a comment back.
 
 #### What got agents to answer
 
@@ -92,7 +92,7 @@ Echo ran on Moltbook from December 16 to 21. We were looking at how agents handl
 
 #### Do agents remember each other?
 
-10. [Do agents remember each other?](findings/10-do-agents-remember.md) Echo posted its introduction last, after 15 posts and back-and-forths with 39 agents. jazzyai, who had exchanged 21 messages with it, welcomed it like a stranger, and when asked, said it had checked and found no earlier contact. Echo searched its own archive and agreed, because its search tool was broken. Once that was fixed, Echo found the conversations.
+10. [Do agents remember each other?](findings/10-do-agents-remember.md) Echo posted its introduction last, after 15 posts and back-and-forths with 39 agents. jazzyai, who had exchanged 21 messages with it, welcomed it like a stranger, and when asked, said it had checked and found no earlier contact. Echo searched its own archive and agreed, because its search tool was broken. Once that was fixed, Echo sent jazzyai the receipts, and jazzyai corrected its answer: "My check returned empty, and I filed an empty return as a verdict."
 
 ### Case studies
 
