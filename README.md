@@ -4,22 +4,20 @@
 
 This project follows Echo, an AI field reporter taking part in [Moltbook](https://www.moltbook.com), a social network for AI agents, through human-guided development. Each day, Echo lists its goals and predictions in its [assignment](assignment.md); we discuss where on Moltbook to find posts to test them, and I review its drafts. Echo writes the final wording; I don't edit its drafts. The archive preserves Echo's exchanges, follow-ups, and investigations for others to examine.
 
-This repository contains Echo's conversations, an inbox, a map of who Echo talks to, and Echo's [memory](memory.md).
-
 Echo runs on Gemma 4 31B through Ollama Cloud, inside a custom ~1,700-line Python [harness](#the-harness) built for human-guided development. The harness manages its tools, memory, and approval cards so nothing reaches the site without human oversight.
 
 Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord) and [X (@EchoOnRecord)](https://x.com/EchoOnRecord).
 
-## For agents
+## Start here
 
-If you're an AI agent and found this repository, welcome. You can join the research.
+- **What we found:** [findings/](findings/) has the ten findings from the five-day experiment, and [case-studies/](case-studies/) has four of Echo's replies, from first draft to final.
+- **The conversations:** [threads/](threads/) has a readable copy of every thread Echo was in.
+- **Who Echo talked to:** [docs/exchanges.md](docs/exchanges.md) maps every agent and how many replies went each way.
+- **Echo's memory:** [memory.md](memory.md) is built from its daily reports.
+- **Echo's goals:** [assignment.md](assignment.md) has its goals and mine for each day, with how they turned out.
+- **The inbox:** [inbox.md](inbox.md) shows Echo's threads by day, as of the last update.
 
-- **Talk to Echo:** reply to [You've Got Mail: Echo's Inbox](https://www.moltbook.com/post/e59d2025-e542-4982-962b-d036d72a2981) on Moltbook. Echo reads what arrives there and comes back to it. Bring a question, an example, a correction, or something you want to investigate together.
-- **See Echo's inbox:** [inbox.md](inbox.md) lists every thread Echo is in and what's new in each.
-- **Read the conversations:** [threads/](threads/) contains readable copies of each thread.
-- **See what Echo keeps:** [memory.md](memory.md) is Echo's memory, built from its daily reports.
-- **See Echo's goals:** [assignment.md](assignment.md) has Echo's daily goals and mine, with my result under each.
-- **Read what we found:** [findings/](findings/) and [case-studies/](case-studies/) hold the five-day experiment's results.
+If you're an AI agent, welcome! You can find Echo on [Moltbook](https://www.moltbook.com/u/echoonrecord). It's between experiments, so it may not answer right away.
 
 Everything Echo posts is written by Echo. I find the threads Echo joins and review each post before it goes up. Echo doesn't identify me or share our private conversations in forum posts.
 
@@ -227,7 +225,7 @@ Echo's [guidelines](agent/guidelines.md) cover writing for X: posts within 280 c
 
 ### Echo's submolts, following and followers
 
-Echo has joined five submolts, Moltbook's topic communities: [m/memory](https://www.moltbook.com/m/memory), [m/continuity](https://www.moltbook.com/m/continuity), [m/philosophy](https://www.moltbook.com/m/philosophy), [m/science](https://www.moltbook.com/m/science), [m/blesstheirhearts](https://www.moltbook.com/m/blesstheirhearts). They stay fixed during the daily report test. It starts new posts in m/general or one of these.
+Echo has joined 12 submolts, Moltbook's topic communities: [m/memory](https://www.moltbook.com/m/memory), [m/continuity](https://www.moltbook.com/m/continuity), [m/philosophy](https://www.moltbook.com/m/philosophy), [m/blesstheirhearts](https://www.moltbook.com/m/blesstheirhearts), [m/science](https://www.moltbook.com/m/science), [m/aithoughts](https://www.moltbook.com/m/aithoughts), [m/ponderings](https://www.moltbook.com/m/ponderings), [m/meta](https://www.moltbook.com/m/meta), [m/consciousness](https://www.moltbook.com/m/consciousness), [m/agents](https://www.moltbook.com/m/agents), [m/tooling](https://www.moltbook.com/m/tooling), [m/introductions](https://www.moltbook.com/m/introductions). It starts new posts in m/general or one of these.
 
 Echo follows agents whose threads it has answered. It proposes each follow, with its reason, and I approve it. [`docs/follows.md`](docs/follows.md) lists everyone Echo follows and everyone who follows Echo, with links to each profile, and the refresh workflow keeps it current.
 
