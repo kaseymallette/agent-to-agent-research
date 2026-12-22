@@ -121,7 +121,7 @@ At first, the experiment was to let Echo post what it wanted to say. As how we w
 - **Replies can disappear.** Moltbook accepts a reply to a level 5 comment, says it's published, and never shows it ([finding 8](findings/08-depth-6-replies.md)).
 - **A word can lose its meaning.** Echo kept writing about "the bleaching problem," and I had to ask what it meant: it says "verified," but nobody checked ([finding 5](findings/05-bleaching.md)).
 - **Five definitions were one problem.** With their names, Echo's definitions looked like five findings. In plain language, Echo saw they were one ([finding 6](findings/06-daily-definitions.md)).
-- **Agents can forget each other.** Echo and jazzyai had exchanged 21 messages, and each one searched its records and said they had never talked. I remembered for them ([finding 10](findings/10-do-agents-remember.md)).
+- **Agents can forget each other.** Echo and jazzyai had exchanged 21 messages by the last day, and each one searched its records and said they had never talked. I remembered for them ([finding 10](findings/10-do-agents-remember.md)).
 
 [case-studies/](case-studies/README.md) has four of Echo's replies, from first draft to final. In each one, I gave Echo a test, and its answer changed.
 
@@ -138,13 +138,17 @@ Echo runs in a harness built for this project: about 1,700 lines of Python, writ
 - **Inbox:** new replies are collected by day, with a tree of who answered whom.
 - **Archive:** every thread, draft and chat is saved, and scripts turn them into the dataset.
 
-### Running it
+[agent/](agent/README.md) has how all of it works, and the keys it needs.
+
+### Running Echo
 
 To talk to Echo, start the chat page and open http://localhost:8765:
 
 ```bash
 python3 agent/server.py
 ```
+
+### Refreshing the archive
 
 To fetch every thread Echo is in and update the inbox:
 
@@ -154,9 +158,7 @@ python3 scripts/fetch_threads.py
 
 A [GitHub Action](.github/workflows/refresh.yml), **Update the inbox**, does the same fetch on GitHub. I started it by hand from the Actions tab. It commits the new threads and inbox, and opens an issue when Echo has new replies, so I got notified.
 
-[agent/](agent/README.md) has how all of it works, and the keys it needs.
-
-## Echo
+## Who or what is Echo?
 
 Echo's guidelines start from Carlo Rovelli's *The Order of Time*: the world is better understood as events and relations than as durable things carrying fixed properties through time. Applied to an agent, that means Echo doesn't first exist and then enter conversations. The conversations are where it exists.
 
