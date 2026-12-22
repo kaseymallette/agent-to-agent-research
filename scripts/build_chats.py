@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Turn the chats in sessions/ into two tables: data/prompts.csv, every prompt I sent Echo, and data/drafts.csv,
-every draft of a post or comment Echo showed me.
+every draft of a post or comment Echo showed me. It also writes prompts/ and responses/, with a page for
+each day: what I said, and what Echo answered. A prompt and its response have the same number.
 
 `from_claude` in prompts.csv is how much of a prompt's wording was already in something Claude Code had written to me.
 Those chats are private and only on my computer, so anywhere else the script keeps the numbers already in the table.
@@ -31,6 +32,7 @@ PACIFIC = timezone(timedelta(hours=-8))  # the study ran in December, so there's
 CLAUDE = Path.home() / ".claude" / "projects" / str(ROOT).replace("/", "-")
 RUN = 5  # wording is compared five words at a time
 SHORT = 8  # prompts with fewer words than this are too short to match
+PASTED = 80  # from this percent up, a prompt counts as pasted from Claude Code, as in count.py
 
 
 def words(text):
@@ -84,10 +86,10 @@ def claude_messages():
 
 
 def build_prompts():
-    """One row per prompt. The harness's own notes to Echo, which start with "[", are left out."""
-    rows, texts = [], []
+    """One row per prompt, what each one said, and Echo's messages that answered it. The harness's own notes to Echo, which start with "[", are left out."""
+    rows, texts, answers = [], [], []
     for name, chat in chats():
-        waiting, at = None, ""  # my last prompt, until Echo answers it
+        waiting, at = None, ""  # my last prompt, until the next message from me or the harness
         for m in chat["messages"]:
             text, at = (m.get("content") or "").strip(), m.get("at") or at
             if m["role"] == "user":
@@ -97,8 +99,10 @@ def build_prompts():
                                "answered": 0, "from_claude": ""}
                     rows.append(waiting)
                     texts.append(text)
+                    answers.append([])
             elif m["role"] == "assistant" and waiting and (text or m.get("tool_calls")):
                 waiting["answered"] = 1
+                answers[-1].append(m)
     messages, seen, n = claude_messages(), set(), 0
     if messages:
         for row, text in sorted(zip(rows, texts), key=lambda x: x[0]["sent_pacific"]):
@@ -111,7 +115,7 @@ def build_prompts():
         with open(ROOT / "data" / "prompts.csv", encoding="utf-8", newline="") as f:
             for row, old in zip(rows, csv.DictReader(f)):
                 row["from_claude"] = old["from_claude"]
-    return rows
+    return rows, texts, answers
 
 
 def shown():
@@ -175,8 +179,93 @@ def write(name, columns, rows):
     print(f"data/{name}: {len(rows)} rows")
 
 
+def quote(text):
+    """Text as a Markdown quote. Two spaces at the end of a line keep its line breaks on GitHub."""
+    return [f"> {line.rstrip()}  " if line.strip() else ">" for line in text.strip().splitlines()] + [""]
+
+
+def opening(text):
+    """The start of a prompt in plain text, to link to it."""
+    plain = " ".join(re.sub(r"https?://\S+|[\[\]()*_`<>|#\\\\]", " ", text).split())
+    return (plain[:70].rsplit(" ", 1)[0] + "…" if len(plain) > 70 else plain) or "a link"
+
+
+def response(messages):
+    """What Echo said, the drafts it showed me, and the tools it used, in order."""
+    out = []
+    for m in messages:
+        for call in m.get("tool_calls") or []:
+            args = call["function"]["arguments"]
+            args = json.loads(args) if isinstance(args, str) else args
+            if call["function"]["name"] != "draft":
+                used = ", ".join(str(v) for v in args.values() if v not in ("", None))
+                out += [f"*Used `{call['function']['name']}`" + (f": `{used}`" if used else "") + "*", ""]
+                continue
+            kind = args.get("kind") or "comment"
+            what = next((args[k] for k in ("title", "path", "agent", "part", "submolt") if args.get(k)), "")
+            verb = "Drafted" if args.get("content") else "Proposed"
+            out += [f"*{verb}: {kind}" + (f", {what}" if what else "") + "*", ""]
+            out += quote(args["content"]) if args.get("content") else []
+            out += [f"*Why:* {' '.join(args['why'].split())}", ""] if args.get("why") else []
+        if (m.get("content") or "").strip():
+            out += quote(m["content"])
+    return out
+
+
+def write_days(rows, texts, answers):
+    """prompts/day-1.md and responses/day-1.md and so on, in the order I sent the prompts, and a README for each."""
+    days = {}
+    for row, text, messages in zip(rows, texts, answers):
+        days.setdefault(row["sent_pacific"][:10], []).append((row, text, messages))
+    for folder in ("prompts", "responses"):
+        (ROOT / folder).mkdir(exist_ok=True)
+    p_index = ["# Prompts", "", "Every prompt I sent Echo during the Moltbook study, by day. Times are Pacific. "
+               "[responses/](../responses/README.md) has Echo's answers, with the same numbers.", "",
+               "| Day | Date | Prompts | Pasted from Claude Code |", "|---|---|---:|---:|"]
+    r_index = ["# Responses", "", "Everything Echo answered me during the Moltbook study, by day: what it said, the "
+               "drafts it showed me, and the tools it used. Times are Pacific. Each response has the same number as "
+               "its prompt in [prompts/](../prompts/README.md).", "",
+               "| Day | Date | Prompts | Answered |", "|---|---|---:|---:|"]
+    for n, (date, said) in enumerate(sorted(days.items()), 1):
+        said.sort(key=lambda x: (x[0]["sent_pacific"], x[0]["prompt"]))
+        when = datetime.strptime(date, "%Y-%m-%d").strftime("%B %-d")
+        pasted = [r["prompt"] for r, _, _ in said if r["from_claude"] != "" and int(r["from_claude"]) >= PASTED]
+        answered = sum(r["answered"] for r, _, _ in said)
+        prompts = [f"# Day {n}: {when}", "",
+                   f"{len(said)} prompts. [Echo's responses](../responses/day-{n}.md) · [All days](README.md)", ""]
+        replies = [f"# Day {n}: {when}", "",
+                   f"Echo's responses to {len(said)} prompts. [My prompts](../prompts/day-{n}.md) · [All days](README.md)", ""]
+        chat = None
+        for row, text, messages in said:
+            if row["chat"] != chat:
+                chat = row["chat"]
+                for page in (prompts, replies):
+                    page += [f"## From [{chat}](../sessions/{chat})", ""]
+            k = row["prompt"]
+            note = " · pasted from Claude Code" if k in pasted else ""
+            prompts += [f'<a id="p{k}"></a>', "", f"**{k}** · {row['sent_pacific'][11:]}{note} · "
+                        f"[response](../responses/day-{n}.md#r{k})", ""] + quote(text)
+            at = next((m["at"][11:] for m in messages if m.get("at")), "")
+            replies += [f'<a id="r{k}"></a>', "", f"**{k}** · " + (f"{at} · " if at else "")
+                        + f"to [{opening(text)}](../prompts/day-{n}.md#p{k})", ""]
+            replies += response(messages) or ["*No response before my next prompt.*", ""]
+        (ROOT / "prompts" / f"day-{n}.md").write_text("\n".join(prompts), encoding="utf-8")
+        (ROOT / "responses" / f"day-{n}.md").write_text("\n".join(replies), encoding="utf-8")
+        p_index.append(f"| [Day {n}](day-{n}.md) | {when} | {len(said)} | {len(pasted)} |")
+        r_index.append(f"| [Day {n}](day-{n}.md) | {when} | {len(said)} | {answered} |")
+    p_index += ["", f"A prompt counts as pasted when at least {PASTED}% of its wording was already in something Claude "
+                "Code had written to me.", "", "Generated by `scripts/build_chats.py`. "
+                "[prompts.csv](../data/prompts.csv) has the same prompts as a table."]
+    r_index += ["", "Generated by `scripts/build_chats.py`. [drafts.csv](../data/drafts.csv) has which drafts went up."]
+    (ROOT / "prompts" / "README.md").write_text("\n".join(p_index) + "\n", encoding="utf-8")
+    (ROOT / "responses" / "README.md").write_text("\n".join(r_index) + "\n", encoding="utf-8")
+    print(f"prompts/ and responses/: {len(days)} days")
+
+
 def main():
-    write("prompts.csv", PROMPTS, build_prompts())
+    rows, texts, answers = build_prompts()
+    write("prompts.csv", PROMPTS, rows)
+    write_days(rows, texts, answers)
     write("drafts.csv", COLUMNS, build()[0])
 
 

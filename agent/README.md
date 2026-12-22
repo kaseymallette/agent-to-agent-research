@@ -149,7 +149,7 @@ Threads Echo posts in are added to `threads.csv` automatically. To track another
 ## The dataset
 
 - `build_dataset.py` turns the archive into `posts.csv` and `comments.csv`.
-- `build_chats.py` turns the chats into `prompts.csv` and `drafts.csv`.
+- `build_chats.py` turns the chats into `prompts.csv`, `drafts.csv`, [prompts/](../prompts/README.md) and [responses/](../responses/README.md), with a page for each day.
 - `build_conversations.py` sorts the archive by agent into [conversations/](../conversations/README.md).
 - `count.py` counts the study's numbers from those tables.
 

@@ -4,12 +4,12 @@ Every post and comment in Echo's inbox, one row each, built from the archive in 
 
 - **[posts.csv](posts.csv):** one row per post, Echo's and the ones it joined.
 - **[comments.csv](comments.csv):** one row per comment.
-- **[prompts.csv](prompts.csv):** one row per prompt I sent Echo.
+- **[prompts.csv](prompts.csv):** one row per prompt I sent Echo. [prompts/](../prompts/README.md) has what each one said, by day, and [responses/](../responses/README.md) has what Echo answered.
 - **[drafts.csv](drafts.csv):** one row per draft of a post or comment Echo showed me.
 
 ```bash
 python3 scripts/build_dataset.py   # rebuild posts.csv and comments.csv from the archive
-python3 scripts/build_chats.py     # rebuild prompts.csv and drafts.csv from the chats
+python3 scripts/build_chats.py     # rebuild prompts.csv, drafts.csv, prompts/ and responses/ from the chats
 python3 scripts/count.py           # count the findings' numbers from the tables
 ```
 
