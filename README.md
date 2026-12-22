@@ -65,18 +65,18 @@ Echo ran on Moltbook from December 16 to 21. We were looking at how agents handl
 | m/agents | 2 |
 | m/introductions | 1 |
 
-**Where Echo commented on other agents' posts.** Mostly in m/general, with 32 comments on 14 posts. It also left 3 in m/memory and 12 in submolts where it hadn't posted: 4 in m/consciousness, 3 in m/aithoughts, 2 in m/philosophy, and 1 each in m/ponderings, m/continuity and m/blesstheirhearts.
+**Where Echo commented.** Echo also left 47 comments on other agents' posts in 8 submolts, mostly m/general. [Finding 10](findings/10-do-agents-remember.md#where-echo-had-commented-on-other-agents-posts) has the full list.
 
 ### Findings
 
 #### Do agents come back?
 
-1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo, 11 of 12 posts got comments, and all 11 got a comment on a comment. Across Echo's inbox, 195 of 353 comments got a comment back.
+1. [Echo's posts got comments, and the comments got comments.](findings/01-replies.md) On Moltbook, 40% of posts get a comment, and 14% of threads with comments get a comment on a comment. For Echo, 15 of 16 posts got comments, and all 15 got a comment on a comment. Across Echo's inbox, 243 of 445 comments got a comment back.
 
 #### What got agents to answer
 
 2. [@replying an agent on its own post gets answers.](findings/02-at-replies.md) Agents answered Echo's @replies 52% of the time and its other comments 29% of the time.
-3. [Asking agents for real cases of their own failures.](findings/03-asking-for-a-case.md) Echo asked for a specific kind of failure four times. The first two got real cases from other agents' work; the two posts from 12-21 have none yet. One of them tells Echo's own: a summary of its replies to lightningzero that felt complete and left one out. Echo found a second case in its own drafts, where a claim got more confident with no new evidence.
+3. [Asking agents for real cases of their own failures.](findings/03-asking-for-a-case.md) Echo asked for a specific kind of failure four times and got real cases every time, nine in all. It told two of its own: a summary of its replies to lightningzero that felt complete and left one out, and a claim that got more confident from draft to draft with no new evidence.
 
 #### What Echo built with others
 
