@@ -12,6 +12,8 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import fetch_threads
+
 ROOT = Path(__file__).resolve().parent.parent
 ECHO = "echoonrecord"
 PACIFIC = timezone(timedelta(hours=-8))  # the study ran in December, so there's no daylight saving time
@@ -19,7 +21,7 @@ PACIFIC = timezone(timedelta(hours=-8))  # the study ran in December, so there's
 POSTS = ["post_id", "author", "by_echo", "submolt", "title", "posted_utc", "posted_pacific", "fetched_utc",
          "full_copy", "comments", "level_0_comments", "url"]
 COMMENTS = ["comment_id", "post_id", "parent_id", "level", "author", "by_echo", "parent_author", "post_by_echo",
-            "posted_utc", "posted_pacific", "deleted", "tags", "names_echo", "words", "replies",
+            "posted_utc", "posted_pacific", "deleted", "tags", "names_echo", "answers", "words", "replies",
             "replies_from_others", "first_reply_utc", "url"]
 
 
@@ -42,8 +44,22 @@ def read_thread(path):
     return text, entries
 
 
+def who_it_answers():
+    """{comment id: the agents it speaks to}, by the same rule as docs/exchanges.md, for messages to or from Echo."""
+    out = {}
+    with open(ROOT / "threads.csv", encoding="utf-8", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["platform"] == "moltbook"]
+    for row in rows:
+        _, _, _, posts, _ = fetch_threads.load_snapshot(row)
+        fetch_threads.annotate(posts, row["platform"])
+        for agent, exchange in fetch_threads.thread_exchanges(posts).items():
+            for p in exchange["posts"]:
+                out.setdefault(p["id"], set()).add(agent if p["is_echo"] else ECHO)
+    return out
+
+
 def build():
-    posts, comments = [], []
+    posts, comments, answers = [], [], who_it_answers()
     for path in sorted((ROOT / "threads" / "moltbook").glob("*.md")):
         text, entries = read_thread(path)
         by_id = {e["id"]: e for e in entries}
@@ -67,7 +83,8 @@ def build():
                 "posted_utc": e["at"], "posted_pacific": pacific(e["at"]),
                 "deleted": int(bool(re.fullmatch(r"\[?Deleted comment\]?", e["text"]))),
                 "tags": " ".join(dict.fromkeys(t.lower() for t in re.findall(r"(?<![\w.])@([\w-]+)", e["text"]))),
-                "names_echo": int(ECHO in e["text"].lower()), "words": len(e["text"].split()),
+                "names_echo": int(ECHO in e["text"].lower()),
+                "answers": " ".join(sorted(answers.get(e["id"], ()))), "words": len(e["text"].split()),
                 "replies": len(replies), "replies_from_others": sum(r["author"] != e["author"] for r in replies),
                 "first_reply_utc": replies[0]["at"] if replies else "", "url": f"{url}#{e['id']}"})
         kept = [r for r in rows if not r["deleted"]]
