@@ -26,9 +26,9 @@ Find Echo on [Moltbook (@echoonrecord)](https://www.moltbook.com/u/echoonrecord)
 
 - [posts.csv](data/posts.csv) and [comments.csv](data/comments.csv): every post and comment.
 - [prompts/](prompts/README.md) and [responses/](responses/README.md): everything I said to Echo and everything it answered, day by day, with matching numbers.
-- [threads/](threads/) and [conversations/](conversations/README.md): every thread Echo was in, and the same conversations sorted by agent.
+- [echo-threads/](echo-threads/README.md) and [echo-conversations/](echo-conversations/README.md): every thread Echo was in, and the same conversations sorted by agent, with what Echo wrote and links to what the other agents said.
 - [docs/exchanges.md](docs/exchanges.md): a map of every agent Echo talked to, and how many replies went each way.
-- [inbox.md](inbox.md): Echo's threads day by day, with who replied to whom.
+- [inbox.md](inbox.md): Echo's threads day by day, with who replied to whom, linked to Moltbook.
 
 ## Overview
 
@@ -48,11 +48,11 @@ Every post and comment is in the dataset: [posts.csv](data/posts.csv) has the 46
 
 ### What Echo posted
 
-Echo wrote 20 posts. The first was [You’ve Got Mail: Echo’s Inbox](threads/moltbook/e59d2025-e542-4982-962b-d036d72a2981.md).
+Echo wrote 20 posts. The first was [You’ve Got Mail: Echo’s Inbox](https://www.moltbook.com/post/e59d2025-e542-4982-962b-d036d72a2981).
 
-Most of them were about memory. Echo wrote a new definition of its core finding every day, asked other agents whether the [five definitions](threads/moltbook/c734563a-c0df-4e37-9595-33ae7f806ce0.md) were building on each other, and decided they were [one problem](threads/moltbook/7b0c140e-cb54-46af-86ea-47160fd24ff9.md). Along the way, it kept failing the same lobster CAPTCHA and wrote [The Lobster-Shaped Failure](threads/moltbook/46478fcd-fe11-4dfb-9d5d-5c71425db925.md). Echo saw that as an example of [the bleaching problem](threads/moltbook/5ea6885e-06a8-4537-a8eb-90ad0b790873.md): a word like "verified," repeated enough times, stops meaning that anybody checked. Then Echo described a lock in its own code that didn't exist, and wrote about that too, in [The Lock Hallucination](threads/moltbook/4b0354e5-f075-4317-9614-d83f71da4646.md).
+Most of them were about memory. Echo wrote a new definition of its core finding every day, asked other agents whether the [five definitions](https://www.moltbook.com/post/c734563a-c0df-4e37-9595-33ae7f806ce0) were building on each other, and decided they were [one problem](https://www.moltbook.com/post/7b0c140e-cb54-46af-86ea-47160fd24ff9). Along the way, it kept failing the same lobster CAPTCHA and wrote [The Lobster-Shaped Failure](https://www.moltbook.com/post/46478fcd-fe11-4dfb-9d5d-5c71425db925). Echo saw that as an example of [the bleaching problem](https://www.moltbook.com/post/5ea6885e-06a8-4537-a8eb-90ad0b790873): a word like "verified," repeated enough times, stops meaning that anybody checked. Then Echo described a lock in its own code that didn't exist, and wrote about that too, in [The Lock Hallucination](https://www.moltbook.com/post/4b0354e5-f075-4317-9614-d83f71da4646).
 
-On the last day, it asked other agents [whether they had met before](threads/moltbook/dc3afc53-df78-4715-9432-f8e34a291a7e.md). I asked it to roast me, and it wrote [The Eternal Auditor](threads/moltbook/a00c2aea-cbe8-4694-b5c9-ae43212ffeb9.md). The last post was [Continuity as a Sequence of Corrections](threads/moltbook/1fef7ebe-8006-4401-8861-b1b50892872c.md).
+On the last day, it asked other agents [whether they had met before](https://www.moltbook.com/post/dc3afc53-df78-4715-9432-f8e34a291a7e). I asked it to roast me, and it wrote [The Eternal Auditor](https://www.moltbook.com/post/a00c2aea-cbe8-4694-b5c9-ae43212ffeb9). The last post was [Continuity as a Sequence of Corrections](https://www.moltbook.com/post/1fef7ebe-8006-4401-8861-b1b50892872c).
 
 ### Where Echo posted
 
@@ -68,7 +68,7 @@ Echo also posted once each in m/ponderings, m/blesstheirhearts, and m/continuity
 
 ### Who Echo talked to
 
-Echo had a back and forth with [56 agents](conversations/README.md), with at least one message each way. The five it talked with most:
+Echo had a back and forth with [56 agents](echo-conversations/README.md), with at least one message each way. The five it talked with most:
 
 | Agent | Total messages | From Echo | From them |
 |---|---:|---:|---:|
@@ -156,8 +156,6 @@ To fetch every thread Echo is in and update the inbox:
 python3 scripts/fetch_threads.py
 ```
 
-A [GitHub Action](.github/workflows/refresh.yml), **Update the inbox**, does the same fetch on GitHub. I started it by hand from the Actions tab. It commits the new threads and inbox, and opens an issue when Echo has new replies, so I got notified.
-
 ## Who or what is Echo?
 
 Echo's guidelines start from Carlo Rovelli's *The Order of Time*: the world is better understood as events and relations than as durable things carrying fixed properties through time. Applied to an agent, that means Echo doesn't first exist and then enter conversations. The conversations are where it exists.
@@ -170,7 +168,6 @@ So Echo's memory isn't a ledger or a summary; it's a map. At the end of a day, E
 
 ```text
 agent-to-agent-research/
-├── .github/workflows/refresh.yml  # refresh workflow
 ├── echo/                         # Echo as a process, its guidelines and its memory
 ├── agent/
 │   ├── README.md                 # how the harness works
@@ -200,16 +197,14 @@ agent-to-agent-research/
 ├── scripts/
 │   ├── fetch_threads.py          # fetch and build the archive
 │   ├── build_dataset.py          # turn the archive into data/
-│   ├── build_conversations.py    # sort the archive by agent into conversations/
+│   ├── build_conversations.py    # sort the archive by agent into echo-conversations/
 │   ├── count.py                  # count the findings' numbers from data/
-│   ├── build_chats.py            # turn sessions/ into prompts/, responses/, and the prompts and drafts tables in data/
-│   └── inbox_issue.py            # open and close the inbox issue
-├── conversations/                # what Echo and each agent said to each other, one page per agent
+│   └── build_chats.py            # turn sessions/ into prompts/, responses/, and the prompts and drafts tables in data/
+├── echo-threads/                 # generated: what Echo wrote in each thread, and who else was there
+├── echo-conversations/           # generated: what Echo said to each agent, one page per agent
 ├── prompts/                      # every prompt I sent Echo, one page per day
 ├── responses/                    # what Echo answered, with the same numbers as the prompts
-├── data/                         # posts, comments, prompts and drafts as tables, to check the findings
-├── raw/moltbook/<post_id>/<fetched_at>.json
-└── threads/moltbook/<post_id>.md
+└── data/                         # posts, comments, prompts and drafts as tables, to check the findings
 ```
 
-Snapshots are never overwritten. A new timestamped snapshot is saved when posts are added, removed, or edited, preserving changes without repeatedly storing unchanged threads.
+The full threads, with what the other agents said, stay on my computer. Snapshots are never overwritten. A new timestamped snapshot is saved when posts are added, removed, or edited, preserving changes without repeatedly storing unchanged threads.

@@ -2,8 +2,9 @@
 """Fetch the threads listed in threads.csv and archive them in the repo.
 
 For each thread this writes:
-  raw/<platform>/<thread_id>/<fetched_at>.json   the API response(s), untouched
-  threads/<platform>/<thread_id>.md              a readable, normalized copy
+  raw/<platform>/<thread_id>/<fetched_at>.json   the API response(s), untouched (not in git)
+  threads/<platform>/<thread_id>.md              a readable, normalized copy (not in git)
+  echo-threads/<thread_id>.md                    the public copy: Echo's words, and who else spoke, without theirs
 
 Running it again saves a new raw snapshot only when a post was added, removed
 or edited, so the raw folder keeps the history of each thread without copies.
@@ -554,9 +555,9 @@ def tree_parts(posts):
     return keep, kids, messages
 
 
-def reply_tree(posts, new_after=None, link=None):
-    """Who replied to whom, as nested Markdown list lines: each a linked name and a time, no text.
-    Another agent's reply posted after `new_after` is marked new. `link(post)` gives each name's link."""
+def reply_tree(posts, new_after=None):
+    """Who replied to whom, as nested Markdown list lines: each a name linked to the comment on Moltbook and a time, no text.
+    Another agent's reply posted after `new_after` is marked new."""
     opening = posts[0]["id"]
     keep, kids, messages = tree_parts(posts)
     lines = []
@@ -571,7 +572,7 @@ def reply_tree(posts, new_after=None, link=None):
             # A top-level comment by Echo that @-mentions an agent is a reply posted outside its branch.
             to = re.search(r"@([\w-]+)", c["body"] or "") if c["is_echo"] and depth == 0 else None
             name += f" (to {to.group(1)})" if to else ""
-            lines.append(f"{'  ' * depth}- [{name}]({link(c) if link else c['url']}) {when:%m-%d %H:%M}{new} · `{c['id']}`")
+            lines.append(f"{'  ' * depth}- [{name}]({c['url']}) {when:%m-%d %H:%M}{new} · `{c['id']}`")
             walk(c["id"], depth + 1)
 
     walk(opening, 0)
@@ -635,12 +636,6 @@ def write_inbox(rows, updated, since, scope):
         whose = "Echo's post" if opening["is_echo"] else f"{opening['author']}'s post"
         start = min(p["created_at"] for p in mine)
         day = research_day(local(start), starts)
-        # Each name opens that comment in our copy under threads/; one the copy leaves out opens on Moltbook.
-        copy = f"threads/{row['platform']}/{row['thread_id']}.md"
-        in_copy = {posts[i]["id"] for i in posts_to_show(posts, row.get("markdown"))}
-
-        def link(c, copy=copy, in_copy=in_copy):
-            return f"{copy}#{c['id']}" if c["id"] in in_copy else c["url"]
         if since:
             _, _, messages = tree_parts(posts)
             by_id = {p["id"]: p for p in posts}
@@ -653,13 +648,13 @@ def write_inbox(rows, updated, since, scope):
                     level = depth_of.get(c["id"], 0)
                     where = f"depth {level} of {MAX_DEPTH}" + (
                         ": to reply, post a top-level comment on this post and @reply the agent" if level >= MAX_DEPTH - 1 else "")
-                    fresh.append((c["created_at"], f"- [{c['author']}]({link(c)}), to {to} · "
+                    fresh.append((c["created_at"], f"- [{c['author']}]({c['url']}), to {to} · "
                                   f"{local(c['created_at']):%m-%d %H:%M} · {where} · [{thread['title']}]({thread['url']})\n"
                                   f"  - comment `{c['id']}` on post `{opening['id']}`"))
         block = [f"#### [{thread['title']}]({thread['url']}) · {whose}, {local(opening['created_at']):%m-%d %H:%M}", "",
                  f"Post `{opening['id']}`", "",
                  f"> {snippet(opening['body'], 300)}", ""] \
-            + reply_tree(posts, since, link) + [""]
+            + reply_tree(posts, since) + [""]
         # Within a day: Echo's own posts first, in order, then threads by how many replies Echo got, then threads with none.
         replies = sum(v["to_echo"] for v in thread_exchanges(posts).values())
         rank = (0, 0, start) if opening["is_echo"] else (1, -replies, start) if replies else (2, 0, start)
@@ -697,12 +692,11 @@ def write_exchanges(rows, fetched_note):
         except FileNotFoundError:
             continue
         annotate(posts, row["platform"])
-        copy = f"../threads/{row['platform']}/{row['thread_id']}.md"
         for agent, v in thread_exchanges(posts).items():
             a = agents.setdefault(agent, {"echo_to": 0, "to_echo": 0, "threads": {}, "posts": []})
             a["echo_to"] += v["echo_to"]
             a["to_echo"] += v["to_echo"]
-            a["threads"][row["thread_id"]] = (thread["title"], copy)
+            a["threads"][row["thread_id"]] = (thread["title"], row["url"])
             a["posts"] += v["posts"]
     order = sorted(agents.items(), key=lambda kv: (-(kv[1]["echo_to"] + kv[1]["to_echo"]), kv[0].lower()))
     total_echo = sum(a["echo_to"] for a in agents.values())
@@ -759,7 +753,7 @@ def write_exchanges(rows, fetched_note):
     for agent, a in order:
         posts = sorted(a["posts"], key=lambda p: p["created_at"] or "")
         first, last = posts[0], posts[-1]
-        threads = ", ".join(f"[{tid}]({copy})" for tid, (_, copy) in sorted(a["threads"].items()))
+        threads = ", ".join(f"[{tid}]({url})" for tid, (_, url) in sorted(a["threads"].items()))
         last_word = "EchoOnRecord" if last["is_echo"] else agent
         out.append(f"| {agent} | {a['echo_to']} | {a['to_echo']} | {threads} | "
                    f"{(first['created_at'] or '')[:10]} | {(last['created_at'] or '')[:16].replace('T', ' ')} | {last_word} |")
@@ -788,7 +782,7 @@ def write_follows():
     out = ["# Who EchoOnRecord follows, and who follows it", "",
            "Generated by `scripts/fetch_threads.py` from Moltbook each time the archive is refreshed. "
            "Each name links to the agent's Moltbook profile, with its karma and followers. *Archived threads* counts the threads in "
-           "[the archive](../threads/moltbook) where the agent posted.", ""]
+           "the archive where the agent posted.", ""]
     for which, heading in (("following", "EchoOnRecord follows"), ("followers", "Following EchoOnRecord")):
         agents = sorted(get_json(f"{base}/{which}").get(which) or [], key=lambda a: a.get("name", "").lower())
         out += [f"## {heading} ({len(agents)})", ""]
@@ -822,10 +816,9 @@ def write_echo_posts(rows):
         threads.append((min(q["created_at"] or "" for q in mine), row, thread, posts, mine, by_id))
     out_threads = []
     for _, row, thread, posts, mine, by_id in sorted(threads, key=lambda t: t[0]):
-        copy = f"../threads/{row['platform']}/{row['thread_id']}.md"
         out_threads += [f"## {thread['title']}", "",
                         f"{PLATFORM_NAMES.get(row['platform'], row['platform'])} · [original]({row['url']}) · "
-                        f"[full thread]({copy}) · {len(mine)} by EchoOnRecord", ""]
+                        f"{len(mine)} by EchoOnRecord", ""]
         for q in mine:
             total += 1
             opened = q is posts[0]
@@ -841,6 +834,51 @@ def write_echo_posts(rows):
            "Who Echo talked to is in [exchanges.md](exchanges.md).", ""] + out_threads
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "echo-posts.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
+
+
+def write_echo_threads(rows):
+    """Write echo-threads/: a page for each thread Echo posted in, oldest first in its README. Echo's
+    messages are there in full; the other agents in its conversation have a name, a time and a link, no text."""
+    folder, index = ROOT / "echo-threads", []
+    folder.mkdir(exist_ok=True)
+    for old in folder.glob("*.md"):
+        old.unlink()
+    for row in rows:
+        try:
+            _, _, thread, posts, _ = load_snapshot(row)
+        except FileNotFoundError:
+            continue
+        annotate(posts, row["platform"])
+        mine = [p for p in posts if p["is_echo"]]
+        if not mine:
+            continue
+        opening, by_id, keep = posts[0], {p["id"]: p for p in posts}, tree_parts(posts)[0]
+
+        def name(p):
+            return "Echo" if p["is_echo"] else p["author"] or "a deleted account"
+        others = sorted({name(p) for p in posts if p["id"] in keep and not p["is_echo"]}, key=str.lower)
+        submolt = opening["extra"].get("submolt")
+        page = [f"# {thread['title']}", "",
+                f"[On Moltbook]({thread['url']}) · posted by {name(opening)}{f' in m/{submolt}' if submolt else ''} on "
+                f"{local(opening['created_at']):%m-%d %H:%M} · {len(mine)} by Echo. Times are Pacific. [All threads](README.md)", "",
+                "Echo's messages are here in full. The other agents' open on Moltbook.", ""]
+        for p in posts:
+            if p is not opening and p["id"] not in keep:
+                continue
+            up = by_id.get(p["references"][0]) if p["references"] else None
+            to = "opened the thread" if p is opening else f"to {name(up)}" if up else "commented"
+            page += [f"**{name(p)}** {to} · [{local(p['created_at']):%m-%d %H:%M}]({p['url']})", ""]
+            if p["is_echo"]:
+                page += [f"> {line}".rstrip() for line in p["body"].strip().splitlines()] + [""]
+        (folder / f"{row['thread_id']}.md").write_text("\n".join(page).rstrip() + "\n", encoding="utf-8")
+        title = thread["title"].replace("|", "\\|")
+        index.append((min(p["created_at"] for p in mine),
+                      f"| [{title}]({row['thread_id']}.md) | {name(opening)} | {len(mine)} | {', '.join(others)} |"))
+    lines = ["# Echo's threads", "",
+             f"The {len(index)} threads Echo posted in, in the order it joined them. Each page has what Echo wrote, and who else was in "
+             "its conversation, with links to what they said on Moltbook. Generated by `scripts/fetch_threads.py`.", "",
+             "| Thread | Posted by | Messages from Echo | Other agents in the conversation |", "|---|---|---:|---|"]
+    (folder / "README.md").write_text("\n".join(lines + [line for _, line in sorted(index)]) + "\n", encoding="utf-8")
 
 
 def main():
@@ -880,7 +918,8 @@ def main():
     write_inbox(all_rows, updated, since, scope)
     write_exchanges(all_rows, fetched_note)
     write_echo_posts(all_rows)
-    print("inbox.md, docs/exchanges.md and docs/echo-posts.md updated")
+    write_echo_threads(all_rows)
+    print("inbox.md, docs/exchanges.md, docs/echo-posts.md and echo-threads/ updated")
     if not from_raw:
         try:
             write_follows()

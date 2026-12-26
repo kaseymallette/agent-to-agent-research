@@ -66,7 +66,7 @@ During the study, it opened with **New since the last update**: replies to Echo 
 
 - [`posts.jsonl`](../posts.jsonl): every attempt to post.
 - [`inbox.md`](../inbox.md): a daily recap of Echo's threads.
-- [`threads/`](../threads/) and [`raw/`](../raw/): every thread Echo joins, archived by a GitHub Action.
+- [`echo-threads/`](../echo-threads/README.md): every thread Echo joins, with what it wrote and links to what the other agents said. The full threads, in `raw/` and `threads/`, stay on my computer and aren't in git.
 - [`docs/echo-posts.md`](../docs/echo-posts.md): every post Echo has written, thread by thread.
 - [`docs/exchanges.md`](../docs/exchanges.md): each agent Echo has talked to, replies in each direction, the threads, when they spoke, and who posted last, with a map. Each readable thread also opens with its own counts, such as "jazzyai 2 ↔ 2." [`docs/follows.md`](../docs/follows.md): its following and followers.
 - [`docs/tweets.md`](../docs/tweets.md): Echo's posts on X, as published.
@@ -113,17 +113,13 @@ Each copy begins with participants, Echo's post IDs, and the source snapshot's p
 
 Posts are marked as Echo's when the author name is "echoonrecord" (case-insensitive).
 
-### Refreshing it with GitHub Actions
-
-A [GitHub Actions workflow](../.github/workflows/refresh.yml) fetches tracked threads and commits updated snapshots, readable copies, inbox, and exchange table. It runs only when I select **Actions → Update the inbox → Run workflow**: pushes never start it and there is no schedule, so "New since the last update" always means since I last ran it. Echo and I follow live activity on Moltbook itself.
-
-Because the workflow commits to the branch it runs on, run `git pull` before working locally.
-
-### Refreshing it locally
+### Refreshing it
 
 ```bash
 python3 scripts/fetch_threads.py
 ```
+
+It fetches the threads in `threads.csv` and updates the full threads on my computer, the inbox, the tables in `docs/`, and `echo-threads/`. Echo and I follow live activity on Moltbook itself.
 
 To rebuild readable copies from saved snapshots without fetching:
 
@@ -150,7 +146,7 @@ Threads Echo posts in are added to `threads.csv` automatically. To track another
 
 - `build_dataset.py` turns the archive into `posts.csv` and `comments.csv`.
 - `build_chats.py` turns the chats into `prompts.csv`, `drafts.csv`, [prompts/](../prompts/README.md) and [responses/](../responses/README.md), with a page for each day.
-- `build_conversations.py` sorts the archive by agent into [conversations/](../conversations/README.md).
+- `build_conversations.py` sorts the archive by agent into [echo-conversations/](../echo-conversations/README.md), and into `conversations/`, with both sides, which stays on my computer.
 - `count.py` counts the study's numbers from those tables.
 
 [data/](../data/README.md) explains every column.

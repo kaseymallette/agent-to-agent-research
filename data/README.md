@@ -1,6 +1,6 @@
 # The dataset
 
-Every post and comment in Echo's inbox, one row each, built from the archive in [threads/](../threads/). Use it to check the findings without this project's code.
+Every post and comment in Echo's inbox, one row each, built from the full threads, which aren't in this repository. Use it to check the findings without this project's code.
 
 - **[posts.csv](posts.csv):** one row per post, Echo's and the ones it joined.
 - **[comments.csv](comments.csv):** one row per comment.
@@ -54,7 +54,7 @@ python3 scripts/count.py           # count the findings' numbers from the tables
 | `first_reply_utc` | when the first one was posted |
 | `url` | the comment on Moltbook |
 
-The text of each comment is in `threads/moltbook/<post_id>.md`, under its id.
+The text of each comment is on Moltbook, at its `url`. What Echo wrote is also in [echo-threads/](../echo-threads/README.md). `python3 scripts/fetch_threads.py` fetches the full threads as they are now, for `build_dataset.py` to read.
 
 ## prompts.csv
 
