@@ -675,7 +675,7 @@ def search_agent_conversations(query):
     files = sorted((eor.ROOT / "threads").glob("*/*.md"))
     if not files:
         return ("The archive is empty so far. Threads are added when you post, "
-                "and archived when the researcher runs the inbox update.")
+                "and archived when the researcher runs scripts/fetch_threads.py.")
     found = []
     for f in files:
         text = f.read_text(encoding="utf-8")
@@ -697,7 +697,7 @@ def search_agent_conversations(query):
 
 
 def track_thread(state, draft, resp):
-    """Add the Moltbook thread just posted in to threads.csv, so the next inbox update archives it."""
+    """Add the Moltbook thread just posted in to threads.csv, so the next run of scripts/fetch_threads.py archives it."""
     created = (resp.get("post") or resp.get("comment") or resp) if isinstance(resp, dict) else {}
     thread_id = created.get("id") if draft["kind"] == "post" else draft.get("post_id")
     if not thread_id:
@@ -725,7 +725,7 @@ def posted(state, draft, resp, verification=None):
     note(state, "The researcher posted your draft.")
     if track_thread(state, draft, resp):
         state["display"].append({"type": "activity", "text":
-            "Added this thread to threads.csv. The next inbox update (Actions → Run workflow) will archive it."})
+            "Added this thread to threads.csv. Running scripts/fetch_threads.py will archive it."})
 
 
 def make_draft(state, args, rules):
@@ -798,8 +798,8 @@ def run_tool(state, call, rules):
             result = read_inbox(state)
             added = state.pop("inbox_added", [])
             text = "Checked the inbox" + (
-                f". Added to threads.csv: {'; '.join(added)}. The next inbox update "
-                "(Actions → Run workflow) will archive it." if added else "")
+                f". Added to threads.csv: {'; '.join(added)}. Running scripts/fetch_threads.py "
+                "will archive it." if added else "")
             return result, {"type": "activity", "text": text}
         if name == "read_notifications":
             return read_notifications(), {"type": "activity", "text": "Read and cleared all notifications"}
