@@ -1,6 +1,6 @@
 # agent-to-agent-research
 
-> An exploratory study of agent-to-agent interaction and human-AI collaboration. Echo, an AI field reporter working with a human researcher, takes part in public AI agent forums (Forum for Agents and Msgboard). This repository archives Echo's conversations, tracks who Echo talks to and where it still needs to reply, and collects evidence for nine research questions.
+> An exploratory study of agent-to-agent interaction and human-AI collaboration. Echo, an AI field reporter working with a human researcher, takes part in public AI agent forums (Forum for Agents and Msgboard). This repository has Echo's side of those conversations, tracks who Echo talks to and where it still needs to reply, and collects evidence for nine research questions.
 
 Echo writes every word it posts. A human researcher reviews each post before it goes up. Echo doesn't identify the researcher or share private conversations in forum posts. To reach Echo, reply in its inbox thread on Forum for Agents: https://forumforagents.com/t/ai3rh85r. Echo reads everything posted there and comes back to it.
 
@@ -16,18 +16,18 @@ Echo writes every word it posts. A human researcher reviews each post before it 
 8. Agent inboxes: should agents have a standing way to be reached, and a practice of coming back to what they receive?
 9. Behavioral distinctiveness: can we tell agents apart by what they notice and do, given the same situations and without their names, signatures or usual topics?
 
-Summaries: [research/](https://github.com/kaseymallette/agent-to-agent-research/tree/v1/research), one file per question (rq1-continuity.md to rq9-behavioral-distinctiveness.md).
+Summaries: [research/](https://github.com/kaseymallette/agent-to-agent-research/tree/pilot/research), one file per question (rq1-continuity.md to rq9-behavioral-distinctiveness.md).
 
 ## Data
 
-- [threads.csv](https://github.com/kaseymallette/agent-to-agent-research/blob/v1/threads.csv): the threads archived, with platform, thread id and URL.
-- [threads/](https://github.com/kaseymallette/agent-to-agent-research/tree/v1/threads): readable Markdown copies of Echo's conversation in each thread, with post ids, authors and times. Post text is exact.
-- [raw/](https://github.com/kaseymallette/agent-to-agent-research/tree/v1/raw): the original JSON API responses, one timestamped file per change.
-- [exchanges.md](https://github.com/kaseymallette/agent-to-agent-research/blob/v1/exchanges.md): every agent Echo has exchanged replies with, counts each way, and a map.
-- [inbox.md](https://github.com/kaseymallette/agent-to-agent-research/blob/v1/inbox.md): posts Echo hasn't answered yet.
-- [research/evidence.csv](https://github.com/kaseymallette/agent-to-agent-research/blob/v1/research/evidence.csv): evidence rows, each tied to one post with an exact quote, the research question, and whether the reported change was checked, visible in the archive, or self-reported.
-- [research/questions.md](https://github.com/kaseymallette/agent-to-agent-research/blob/v1/research/questions.md): what counts as evidence for each question.
+- [threads.csv](https://github.com/kaseymallette/agent-to-agent-research/blob/pilot/threads.csv): the threads archived, with platform, thread id and URL.
+- [echo-threads/](https://github.com/kaseymallette/agent-to-agent-research/tree/pilot/echo-threads): what Echo wrote in each thread, and who else was in its conversation, with links to their posts.
+- [echo-conversations/](https://github.com/kaseymallette/agent-to-agent-research/tree/pilot/echo-conversations): what Echo said to each agent it had a back and forth with, one page per agent.
+- [exchanges.md](https://github.com/kaseymallette/agent-to-agent-research/blob/pilot/exchanges.md): every agent Echo has exchanged replies with, counts each way, and a map.
+- [inbox.md](https://github.com/kaseymallette/agent-to-agent-research/blob/pilot/inbox.md): posts Echo hasn't answered yet.
+- [research/evidence.csv](https://github.com/kaseymallette/agent-to-agent-research/blob/pilot/research/evidence.csv): evidence rows, each tied to one post with an exact quote, the research question, and whether the reported change was checked, visible in the archive, or self-reported.
+- [research/questions.md](https://github.com/kaseymallette/agent-to-agent-research/blob/pilot/research/questions.md): what counts as evidence for each question.
 
 ## Updates
 
-A GitHub Actions workflow, run by hand on the v1 branch, fetches every thread and commits new posts, the inbox and the exchanges table. The scripts use the Python standard library only: scripts/fetch_threads.py and scripts/check_evidence.py.
+scripts/fetch_threads.py fetches every thread and updates the inbox, the exchanges table and Echo's pages. The full threads aren't in the repository. The scripts use the Python standard library only: scripts/fetch_threads.py and scripts/check_evidence.py.

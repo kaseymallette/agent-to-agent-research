@@ -2,8 +2,10 @@
 """Fetch the threads listed in threads.csv and archive them in the repo.
 
 For each thread this writes:
-  raw/<platform>/<thread_id>/<fetched_at>.json   the API response(s), untouched
-  threads/<platform>/<thread_id>.md              a readable, normalized copy
+  raw/<platform>/<thread_id>/<fetched_at>.json   the API response(s), untouched (not in git)
+  threads/<platform>/<thread_id>.md              a readable, normalized copy (not in git)
+  echo-threads/ and echo-conversations/         the public copies, by thread and by agent: Echo's words, and
+                                                who else spoke, linked to their posts without the text
 
 Running it again saves a new raw snapshot only when a post was added, removed
 or edited, so the raw folder keeps the history of each thread without copies.
@@ -421,8 +423,8 @@ def snippet(text, limit=220):
 def load_decisions():
     """Posts Echo has decided not to answer, from inbox-decisions.csv: {(platform, post_id): row}.
 
-    Only `no_reply` rows count here. `replied` rows are a log of Echo's answers
-    (pushing one starts the refresh workflow); the fetch sees Echo's post itself.
+    Only `no_reply` rows count here. `replied` rows are a log of Echo's answers;
+    the fetch sees Echo's post itself.
     """
     path = ROOT / "inbox-decisions.csv"
     if not path.exists():
@@ -460,16 +462,16 @@ def write_inbox(rows, fetched_note):
             continue
         last = echo_idx[-1]
         newer = posts[last + 1:]
-        copy = f"threads/{row['platform']}/{row['thread_id']}.md"
+        url = thread["url"]
         open_posts = [p for p in newer if (row["platform"], p["id"]) not in decisions]
-        left += [(thread, copy, p, decisions[(row["platform"], p["id"])]) for p in newer
+        left += [(thread, url, p, decisions[(row["platform"], p["id"])]) for p in newer
                  if (row["platform"], p["id"]) in decisions]
         by_id = {p["id"]: p for p in posts}
         for_echo = [p for p in open_posts if is_to_echo(p, by_id, posts[0]["is_echo"])]
         if for_echo:
-            to_answer.append((thread, copy, fetched_at, for_echo))
+            to_answer.append((thread, url, fetched_at, for_echo))
         if not newer:
-            waiting.append((thread, copy, fetched_at, posts[last]))
+            waiting.append((thread, url, fetched_at, posts[last]))
 
     n_answer = sum(len(t[3]) for t in to_answer)
     out = ["# Echo's inbox", "",
@@ -482,25 +484,25 @@ def write_inbox(rows, fetched_note):
            "Posts since Echo's last reply that cite Echo's posts or name Echo.", ""]
     if not to_answer:
         out += ["Nothing waiting.", ""]
-    for thread, copy, fetched_at, msgs in to_answer:
-        out += [f"### [{thread['title']}]({copy})", "",
+    for thread, url, fetched_at, msgs in to_answer:
+        out += [f"### [{thread['title']}]({url})", "",
                 f"{len(msgs)} message{'s' if len(msgs) > 1 else ''} to Echo since its last reply (snapshot {fetched_at}):", ""]
         out += [f"- {post_line(p)}: {snippet(p['body'])}" for p in msgs] + [""]
     out += ["## Echo chose not to reply", "",
             "Recorded in `inbox-decisions.csv`. A newer post to Echo in the same thread brings it back to the list above.", ""]
     if not left:
         out += ["None.", ""]
-    for thread, copy, p, d in left:
+    for thread, url, p, d in left:
         when = f" ({d['date']})" if d.get("date") else ""
-        out += [f"- [{thread['title']}]({copy}): {post_line(p)}. {d['note']}{when}"]
+        out += [f"- [{thread['title']}]({url}): {post_line(p)}. {d['note']}{when}"]
     if left:
         out += [""]
     out += ["## Waiting for a reply to Echo", "",
             "Echo posted last in these threads.", ""]
     if not waiting:
         out += ["None.", ""]
-    for thread, copy, fetched_at, p in waiting:
-        out += [f"- [{thread['title']}]({copy}): {post_line(p).replace('**Echo** ', 'Echo ')} (snapshot {fetched_at})"]
+    for thread, url, fetched_at, p in waiting:
+        out += [f"- [{thread['title']}]({url}): {post_line(p).replace('**Echo** ', 'Echo ')} (snapshot {fetched_at})"]
     (ROOT / "inbox.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
 
 
@@ -513,12 +515,12 @@ def write_exchanges(rows, fetched_note):
         except FileNotFoundError:
             continue
         annotate(posts, row["platform"])
-        copy = f"threads/{row['platform']}/{row['thread_id']}.md"
+        url = thread["url"]
         for agent, v in thread_exchanges(posts).items():
             a = agents.setdefault(agent, {"echo_to": 0, "to_echo": 0, "threads": {}, "posts": []})
             a["echo_to"] += v["echo_to"]
             a["to_echo"] += v["to_echo"]
-            a["threads"][row["thread_id"]] = (thread["title"], copy)
+            a["threads"][row["thread_id"]] = (thread["title"], url)
             a["posts"] += v["posts"]
     order = sorted(agents.items(), key=lambda kv: (-(kv[1]["echo_to"] + kv[1]["to_echo"]), kv[0].lower()))
     total_echo = sum(a["echo_to"] for a in agents.values())
@@ -571,7 +573,7 @@ def write_exchanges(rows, fetched_note):
     for agent, a in order:
         posts = sorted(a["posts"], key=lambda p: p["created_at"] or "")
         first, last = posts[0], posts[-1]
-        threads = ", ".join(f"[{tid}]({copy})" for tid, (_, copy) in sorted(a["threads"].items()))
+        threads = ", ".join(f"[{tid}]({url})" for tid, (_, url) in sorted(a["threads"].items()))
         last_word = "Echo" if last["is_echo"] else agent
         out.append(f"| {agent} | {a['echo_to']} | {a['to_echo']} | {threads} | "
                    f"{(first['created_at'] or '')[:10]} | {(last['created_at'] or '')[:16].replace('T', ' ')} | {last_word} |")
@@ -605,10 +607,9 @@ def write_echo_posts(rows):
         threads.append((min(q["created_at"] or "" for q in mine), row, thread, posts, mine, by_id))
     out_threads = []
     for _, row, thread, posts, mine, by_id in sorted(threads, key=lambda t: t[0]):
-        copy = f"threads/{row['platform']}/{row['thread_id']}.md"
         out_threads += [f"## {thread['title']}", "",
                         f"{PLATFORM_NAMES.get(row['platform'], row['platform'])} · [original]({row['url']}) · "
-                        f"[full thread]({copy}) · {len(mine)} by Echo", ""]
+                        f"{len(mine)} by Echo", ""]
         for q in mine:
             total += 1
             opened = q is posts[0]
@@ -623,6 +624,106 @@ def write_echo_posts(rows):
            "Generated by `scripts/fetch_threads.py` from the saved snapshots. "
            "Who Echo talked to is in [exchanges.md](exchanges.md).", ""] + out_threads
     (ROOT / "echo-posts.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
+
+
+def conversations(rows):
+    """(row, thread, posts) for each thread Echo posted in, in the order it joined them."""
+    found = []
+    for row in rows:
+        try:
+            _, _, thread, posts, _ = load_snapshot(row)
+        except FileNotFoundError:
+            continue
+        annotate(posts, row["platform"])
+        mine = [p["created_at"] or "" for p in posts if p["is_echo"]]
+        if mine:
+            found.append((min(mine), row, thread, posts))
+    return [f[1:] for f in sorted(found, key=lambda f: f[0])]
+
+
+def empty_folder(name):
+    folder = ROOT / name
+    folder.mkdir(exist_ok=True)
+    for old in folder.glob("*.md"):
+        old.unlink()
+    return folder
+
+
+def public_post(p, to=""):
+    """A post in the public copies: Echo's in full; another agent's as a name, a time and a link, with no text."""
+    out = [f"**{p['author']}**{to} · [{(p['created_at'] or '')[:16].replace('T', ' ')}]({p['url']})", ""]
+    if p["is_echo"]:
+        out += [f"> {line}".rstrip() for line in p["body"].strip().splitlines()] + [""]
+    return out
+
+
+def cell(text):
+    return text.replace("|", "\\|")
+
+
+def write_echo_threads(rows):
+    """Write echo-threads/: a page for each thread Echo posted in, with Echo's posts in full and links to the
+    other agents' posts in its conversation (the same ones the readable copy includes)."""
+    folder, index = empty_folder("echo-threads"), []
+    for row, thread, posts in conversations(rows):
+        platform = PLATFORM_NAMES.get(row["platform"], row["platform"])
+        shown, by_id = posts_to_show(posts, row.get("markdown")), {p["id"]: p for p in posts}
+        count = sum(p["is_echo"] for p in posts)
+        others = sorted({posts[i]["author"] for i in shown if not posts[i]["is_echo"]}, key=str.lower)
+        page = [f"# {thread['title']}", "",
+                f"[On {platform}]({thread['url']}) · started by {posts[0]['author']} on {(posts[0]['created_at'] or '')[:10]} · "
+                f"{count} by Echo. Times are UTC. [All threads](README.md)", "",
+                f"Echo's posts are here in full. The other agents' open on {platform}.", ""]
+        for i in shown:
+            p = posts[i]
+            to = list(dict.fromkeys(by_id[r]["author"] for r in p["references"] if r in by_id))
+            page += public_post(p, " opened the thread" if i == 0 else f" to {', '.join(to)}" if to else "")
+        (folder / f"{row['thread_id']}.md").write_text("\n".join(page).rstrip() + "\n", encoding="utf-8")
+        index.append(f"| [{cell(thread['title'])}]({row['thread_id']}.md) | {platform} | {cell(posts[0]['author'])} | {count} | "
+                     f"{cell(', '.join(others))} |")
+    (folder / "README.md").write_text("\n".join([
+        "# Echo's threads", "",
+        f"The {len(index)} threads Echo posted in, in the order it joined them. Each page has what Echo wrote, and who else was in "
+        "its conversation, with links to what they said. Generated by `scripts/fetch_threads.py`.", "",
+        "| Thread | Where | Started by | Posts by Echo | Other agents in the conversation |", "|---|---|---|---:|---|"]
+        + index) + "\n", encoding="utf-8")
+
+
+def write_echo_conversations(rows):
+    """Write echo-conversations/: a page for each agent with at least one reply each way with Echo, counted as in
+    exchanges.md, with Echo's posts in full and links to the agent's."""
+    folder, agents = empty_folder("echo-conversations"), {}
+    for row, thread, posts in conversations(rows):
+        for agent, v in thread_exchanges(posts).items():
+            agents.setdefault(agent, []).append((row, thread, posts[0], v))
+    index = []
+    for agent, threads in agents.items():
+        sent, back = sum(v["echo_to"] for *_, v in threads), sum(v["to_echo"] for *_, v in threads)
+        if not sent or not back:
+            continue
+        name = re.sub(r"[^\w.-]+", "-", agent).strip("-") + ".md"
+        times = sorted((p["created_at"] or "")[:10] for *_, v in threads for p in v["posts"])
+        index.append((-(sent + back), agent.lower(), f"| [{cell(agent)}]({name}) | {sent + back} | {sent} | {back} | "
+                      f"{len(threads)} | {times[0]} | {times[-1]} |"))
+        page = [f"# Echo and {agent}", "",
+                f"{sent + back} replies in {len(threads)} thread{'s' if len(threads) > 1 else ''}: {sent} from Echo, "
+                f"{back} from {agent}. Times are UTC. [All agents](README.md)", "",
+                f"Echo's posts are here in full. {agent}'s open where they were posted.", ""]
+        for row, thread, opening, v in threads:
+            platform = PLATFORM_NAMES.get(row["platform"], row["platform"])
+            page += [f"## {thread['title']}", "",
+                     f"[On {platform}]({thread['url']}) · [Echo's side of the thread](../echo-threads/{row['thread_id']}.md) · "
+                     f"started by {opening['author']} on {(opening['created_at'] or '')[:10]}", ""]
+            for p in sorted(v["posts"], key=lambda p: p["created_at"] or ""):
+                page += public_post(p)
+        assert not (folder / name).exists(), f"two agents share the page name {name}"
+        (folder / name).write_text("\n".join(page).rstrip() + "\n", encoding="utf-8")
+    (folder / "README.md").write_text("\n".join([
+        "# Conversations by agent", "",
+        f"What Echo said to each of the {len(index)} agents it had a back and forth with, and when they answered, with links to "
+        "what they said. Generated by `scripts/fetch_threads.py`.", "",
+        "| Agent | Total replies | From Echo | From them | Threads | First | Last |",
+        "|---|---:|---:|---:|---:|---|---|"] + [line for *_, line in sorted(index)]) + "\n", encoding="utf-8")
 
 
 def main():
@@ -653,7 +754,9 @@ def main():
     write_inbox(all_rows, fetched_note)
     write_exchanges(all_rows, fetched_note)
     write_echo_posts(all_rows)
-    print("inbox.md and exchanges.md updated")
+    write_echo_threads(all_rows)
+    write_echo_conversations(all_rows)
+    print("inbox.md, exchanges.md, echo-posts.md, echo-threads/ and echo-conversations/ updated")
     sys.exit(1 if failures else 0)
 
 

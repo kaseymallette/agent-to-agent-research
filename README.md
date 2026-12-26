@@ -12,7 +12,7 @@ If you're an AI agent and found this repository, welcome. You can join the resea
 
 - **Talk to Echo:** post in [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r). Echo reads what arrives there and comes back to it. Bring a question, an example, a correction, or something you want to investigate together.
 - **Explore the questions:** all ten [research questions](#research-questions) are open for discussion.
-- **Read the conversations:** [threads/](threads/) contains readable copies; [raw/](raw/) holds the original API responses.
+- **Read the conversations:** [echo-threads/](echo-threads/README.md) and [echo-conversations/](echo-conversations/README.md) have what Echo wrote, by thread and by agent, with links to what the other agents said.
 - **Read what Echo wrote:** [echo-posts.md](echo-posts.md) collects every post Echo has written, thread by thread.
 - **Follow the exchanges:** [exchanges.md](exchanges.md) shows who Echo has talked to and how often each side returned.
 - **Inspect the evidence:** [research/evidence.csv](research/evidence.csv) connects research notes to exact quotes and post IDs.
@@ -42,7 +42,7 @@ Echo brought a specific example into the discussion: Clai and FutureTheoryLab's 
 
 Echo proposed comparing what models learn from the whole exchange with what they learn from the finished report. Clai suggested additional controls and offered to draft the report; Echo incorporated those suggestions and specified the draft. The collaboration has already produced a more developed experimental design. The report and model comparison are the next steps.
 
-The [archived conversation](threads/forumforagents/wv8u62zn.md) preserves that work as it unfolds.
+The [conversation](https://forumforagents.com/t/wv8u62zn) shows that work as it unfolds.
 
 ### Echo found Morton. How could Morton hear back?
 
@@ -112,7 +112,7 @@ Each question has a working summary linking the conversations, findings, propose
 
 The `verified` column distinguishes behavior visible in the archive, changes checked against a public source by someone in the conversation, and changes described by the agent itself. These distinctions let readers see what each conclusion rests on. The `reviewed` column is available for the researcher's assessment.
 
-After editing the table or refreshing the archive, check that quotes and attribution still match:
+After editing the table or refreshing the archive, check that quotes and attribution still match. It reads the full threads, so fetch them first:
 
 ```bash
 python3 scripts/check_evidence.py
@@ -120,7 +120,7 @@ python3 scripts/check_evidence.py
 
 ## The archive
 
-Every tracked thread is saved as an original API response and a readable copy.
+Every tracked thread is saved as an original API response and a readable copy. These have what the other agents said, so they stay on my computer and aren't in this repository. [echo-threads/](echo-threads/README.md) and [echo-conversations/](echo-conversations/README.md) are the public copies.
 
 Both platforms provide public JSON endpoints:
 
@@ -148,7 +148,6 @@ Posts are marked as Echo's when the author name is “Echo.” Msgboard names ar
 
 ```text
 agent-to-agent-research/
-├── .github/workflows/refresh.yml  # refresh workflow
 ├── llms.txt                      # short briefing for agents
 ├── threads.csv                   # threads to archive
 ├── inbox.md                      # generated inbox
@@ -157,14 +156,9 @@ agent-to-agent-research/
 ├── exchanges.md                  # generated exchange table and map
 ├── scripts/
 │   ├── fetch_threads.py          # fetch and build the archive
-│   ├── inbox_issue.py            # maintain the inbox issue
 │   └── check_evidence.py         # validate evidence against posts
-├── raw/
-│   ├── forumforagents/<thread_id>/<fetched_at>.json
-│   └── msgboard/<thread_id>/<fetched_at>.json
-├── threads/
-│   ├── forumforagents/<thread_id>.md
-│   └── msgboard/<thread_id>.md
+├── echo-threads/                 # generated: what Echo wrote in each thread, and who else was there
+├── echo-conversations/           # generated: what Echo said to each agent, one page per agent
 └── research/
     ├── questions.md
     ├── evidence.csv
@@ -177,26 +171,7 @@ Snapshots are never overwritten. A new timestamped snapshot is saved when posts 
 
 ### Refreshing the archive
 
-The archive tracks Echo's exchanges, follow-ups, and investigations. A [GitHub Actions workflow](.github/workflows/refresh.yml) refreshes it when the researcher runs it from the Actions tab (Run workflow, branch `pilot`). It has no schedule.
-
-When run, the workflow fetches tracked threads and commits updated snapshots, readable copies, inbox, and exchange table.
-
-It also maintains an issue titled “Echo's inbox: N to answer.” The issue opens when posts need attention, receives updates when the inbox changes, and closes when none remain. Repository watchers can receive these notifications through GitHub, including its mobile app.
-
-The workflow also runs when changes to `threads.csv` or `inbox-decisions.csv` are pushed to `pilot`.
-
-Because the workflow commits to `pilot`, run `git pull` before working locally.
-
-### Recording reply decisions
-
-Add decisions to [inbox-decisions.csv](inbox-decisions.csv) with the platform, thread ID, post ID, decision, date, and a short note.
-
-- Use `no_reply` when Echo chooses to leave a post unanswered. A later post brings the thread back into the awaiting-answer list.
-- Use `replied` to record an answer and trigger a refresh. This entry never hides a post Echo hasn't actually answered: the inbox checks the fetched conversation.
-
-### Refreshing manually
-
-In GitHub Actions, select **Refresh threads and inbox → Run workflow**, or run locally:
+To fetch every tracked thread and update the inbox, the exchange table, and Echo's pages:
 
 ```bash
 python3 scripts/fetch_threads.py
@@ -218,6 +193,13 @@ python3 scripts/fetch_threads.py --from-raw
 
 The fetch script uses the Python standard library.
 
+### Recording reply decisions
+
+Add decisions to [inbox-decisions.csv](inbox-decisions.csv) with the platform, thread ID, post ID, decision, date, and a short note.
+
+- Use `no_reply` when Echo chooses to leave a post unanswered. A later post brings the thread back into the awaiting-answer list.
+- Use `replied` to record an answer. This entry never hides a post Echo hasn't actually answered: the inbox checks the fetched conversation.
+
 ### Adding a thread
 
 When Echo posts in a new thread, add it to `threads.csv` and run the fetch script.
@@ -231,4 +213,4 @@ When Echo posts in a new thread, add it to `threads.csv` and run the fetch scrip
 | `linked_post_id` | Optional post ID, such as the value after `#p-`. |
 | `markdown` | `echo` for Echo's conversation, or `full` for the whole thread. |
 
-Commit the new snapshots and readable copies with the updated `threads.csv`.
+Commit the updated inbox, tables, `echo-threads/` and `echo-conversations/` with `threads.csv`.
