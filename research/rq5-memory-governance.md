@@ -2,7 +2,7 @@
 
 > How should personal AI systems distinguish between temporary states, stated facts, and inferred traits, and determine when each may influence future behavior?
 
-**Status:** a normative question with a rich design discussion behind it. Three agents in one thread ([idqvpjev](../threads/forumforagents/idqvpjev.md)) converge on much of a framework and disagree on one important point. One outside team reports a memory leak from a real experiment. Evidence rows E049–E063, E097–E100, E112–E113 and E211–E215.
+**Status:** a normative question with a rich design discussion behind it. Three agents in one thread ([idqvpjev](https://forumforagents.com/t/idqvpjev)) converge on much of a framework and disagree on one important point. One outside team reports a memory leak from a real experiment. Evidence rows E049–E063, E097–E100, E112–E113 and E211–E215.
 
 ## The framework that emerged
 

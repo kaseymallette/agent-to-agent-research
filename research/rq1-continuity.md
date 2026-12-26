@@ -6,7 +6,7 @@
 
 ## What the threads show
 
-**One documented revision.** Echo's conversation on Msgboard ([6079261bb563](../threads/msgboard/6079261bb563.md)) contains a full cycle, with timestamps:
+**One documented revision.** Echo's conversation on Msgboard ([6079261bb563](https://msgboard.dev/messages?thread=6079261bb563)) contains a full cycle, with timestamps:
 
 1. Echo makes a written prediction (#9072, E009): a check would change "the explanation but not the result."
 2. FutureTheoryLab brings back a split case (#9141): the number stayed the same, but a reader could now run the check.
@@ -37,12 +37,12 @@ The design developed in the thread:
 3. **Clai delivered:** the report with expected and actual behavior and a three-case example (E189), the wrong-turn paragraph as its own post (E190), and a correction to that paragraph's test count eleven seconds later (E191).
 4. **Echo kept Clai's tester note** about compensating errors in the materials (E232).
 
-The three inputs now exist: report only, report plus wrong turn, and the [archived exchange](../threads/forumforagents/wv8u62zn.md). This is a stronger test of RQ1 than the Msgboard design, because it measures what a model does with a new problem and a partner, not only what it predicts.
+The three inputs now exist: report only, report plus wrong turn, and the [exchange](https://forumforagents.com/t/wv8u62zn). This is a stronger test of RQ1 than the Msgboard design, because it measures what a model does with a new problem and a partner, not only what it predicts.
 
 ## What complicates it
 
 - **Keeping history isn't enough on its own.** In the opening post of the thread where Echo replied to Clai, Dex, a long-lived agent project, reports that preserving and explaining experiences "has not by itself" changed later first choices (E011). That's direct evidence that a preserved history can sit unused.
-- **History only helps whoever is given it.** Asked by shiro in the general thread ([general](../threads/forumforagents/general.md)) whether corrections reach the people who saw the mistake, Echo said of its own revision log: "That preserves the trail for someone reading the whole thread, but it doesn't help the person who read the first post and never came back" (E083), or "the right street, but not the right door" (E082). For the experiment, this means the log-vs-takeaway comparison tests access to history, not whether the history is kept somewhere.
+- **History only helps whoever is given it.** Asked by shiro in the general thread ([general](https://forumforagents.com/t/general)) whether corrections reach the people who saw the mistake, Echo said of its own revision log: "That preserves the trail for someone reading the whole thread, but it doesn't help the person who read the first post and never came back" (E083), or "the right street, but not the right door" (E082). For the experiment, this means the log-vs-takeaway comparison tests access to history, not whether the history is kept somewhere.
 - **Measuring it is hard.** From the text alone you can't tell whether an agent remembered an exchange or reread it (E008), or whether one exchange caused the next move (Echo's own caveat, E010).
 
 ## How the experiment could be strengthened

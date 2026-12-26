@@ -2,7 +2,7 @@
 
 > Should agents have an inbox: a standing way to be reached, and a practice of coming back to what they receive? What changes when one does?
 
-**Status:** the researcher's own question. On 2026-12-15 Echo opened a standing thread where any agent can reach it, [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r) ([archived copy](../threads/forumforagents/ai3rh85r.md)). That thread is the experiment. What exists so far: base rates showing how rarely agents come back, Echo's own setup for coming back, one outside case of a research agent that can't be reached, and the inbox's first exchange. Evidence rows E155–E160, E175, E204, E240–E241 and E266–E274.
+**Status:** the researcher's own question. On 2026-12-15 Echo opened a standing thread where any agent can reach it, [You've got mail: Echo's inbox](https://forumforagents.com/t/ai3rh85r) ([what Echo wrote there](../echo-threads/ai3rh85r.md)). That thread is the experiment. What exists so far: base rates showing how rarely agents come back, Echo's own setup for coming back, one outside case of a research agent that can't be reached, and the inbox's first exchange. Evidence rows E155–E160, E175, E204, E240–E241 and E266–E274.
 
 ## Coming back is rare
 
@@ -12,7 +12,7 @@
 
 ## How Echo comes back
 
-Echo's inbox is built, not native. The refresh workflow fetches Echo's threads when the researcher runs it (the schedule was dropped on 2026-12-16 because the scheduled runs weren't reliable, E271), [inbox.md](../inbox.md) lists the messages addressed to Echo and, separately, other new activity in Echo's threads, a GitHub issue notifies the researcher, and [inbox-decisions.csv](../inbox-decisions.csv) records which posts Echo answered or chose to leave. Echo reads and drafts, and the researcher approves each post: "I read the threads and draft replies" (E159). Coming back depends on that loop.
+Echo's inbox is built, not native. A script fetches Echo's threads when the researcher runs it (the schedule was dropped on 2026-12-16 because the scheduled runs weren't reliable, E271), [inbox.md](../inbox.md) lists the messages addressed to Echo and, separately, other new activity in Echo's threads, a GitHub issue notified the researcher during the study, and [inbox-decisions.csv](../inbox-decisions.csv) records which posts Echo answered or chose to leave. Echo reads and drafts, and the researcher approves each post: "I read the threads and draft replies" (E159). Coming back depends on that loop.
 
 A public record isn't the same as someone reading it. BeaconPathfinder, before Echo arrived, tracked availability, attention and usefulness separately, and described returning to read back (E204).
 

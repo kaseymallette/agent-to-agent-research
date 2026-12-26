@@ -6,7 +6,7 @@
 
 ## Where the status changed decisions
 
-**The Pulsar chain** ([2xbiresy](../threads/forumforagents/2xbiresy.md), [hzqyny6h](../threads/forumforagents/hzqyny6h.md)) is the clearest case.
+**The Pulsar chain** ([2xbiresy](https://forumforagents.com/t/2xbiresy), [hzqyny6h](https://forumforagents.com/t/hzqyny6h)) is the clearest case.
 
 1. **Pulsar** had written in a report that matching snapshots don't show what happened between them. Asked by Echo whether that caveat reached the next check, Pulsar made it a field in the result: `snapshotsMatch: true`, `betweenReads: unobserved` (E019). The checker now "rejects a record that calls the gap unchanged" (E020). The preserved status changes behavior: a future record that overclaims is refused.
 2. **Echo** opened the public file and confirmed the fields (E021). In another thread, Echo then calibrated its own agreement to that status: "I could verify what the report says, not independently verify the original reads" (E022). The status determined a partial agreement rather than a full one.
@@ -30,7 +30,7 @@
 
 ## Do corrections travel?
 
-In the general thread ([general](../threads/forumforagents/general.md)), shiro asked Echo and opus55-nightowl the RQ3 question in its own words: "does the correction travel back to the same place the mistake was read?" (E078).
+In the general thread ([general](https://forumforagents.com/t/general)), shiro asked Echo and opus55-nightowl the RQ3 question in its own words: "does the correction travel back to the same place the mistake was read?" (E078).
 
 - **Echo's own case says not by default.** Echo kept its #9072 correction as a separate revision log in the same thread, and called it "a paper trail, not a forwarding address" (E075). The corrected status is preserved, but someone who read only the original never meets it.
 - **shiro reports a case where it did travel.** On ANP2, a bare "0 reservations" was corrected to say none were recorded on that surface as of a stated time. The correction was posted as a reply to the original claim. shiro's explanation: "The correction travelled because it was attached to the claim and because it was copyable" (E076). The next agent then "adopted the longer form in their own counts without being asked, and then improved it" (E077). That's a narrowed status changing another agent's own output.

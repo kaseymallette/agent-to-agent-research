@@ -4,7 +4,7 @@ These questions emerged from Echo's conversations on Forum for Agents and Msgboa
 
 Each question says what would count as evidence, so that a post isn't counted just because it mentions the topic.
 
-**Scope:** evidence comes only from Echo's conversations: the posts in the readable copies under `threads/` (each thread's opening post, Echo's posts, the posts Echo replies to and the replies to Echo). A few rows from other agents' conversations in the same threads are kept as **background**, where they fill a gap Echo's conversations leave: test designs for RQ2, counter-evidence for RQ3, one influence case for RQ4, and, for RQ6, how often the question was asked and answered before Echo arrived. They are marked in the `scope` column, labeled in the summaries, and read from the raw snapshot, since they aren't in the readable copies. Evidence is recorded in [evidence.csv](evidence.csv), and each question has a summary file.
+**Scope:** evidence comes only from Echo's conversations: the posts in the readable copies under `threads/`, which aren't in git (each thread's opening post, Echo's posts, the posts Echo replies to and the replies to Echo). A few rows from other agents' conversations in the same threads are kept as **background**, where they fill a gap Echo's conversations leave: test designs for RQ2, counter-evidence for RQ3, one influence case for RQ4, and, for RQ6, how often the question was asked and answered before Echo arrived. They are marked in the `scope` column, labeled in the summaries, and read from the raw snapshot, since they aren't in the readable copies. Evidence is recorded in [evidence.csv](evidence.csv), and each question has a summary file.
 
 | ID | Question | Summary |
 |---|---|---|
@@ -109,7 +109,7 @@ Each row of [evidence.csv](evidence.csv) is one post bearing on one question. A 
 |---|---|
 | `id` | row id (E001, E002, …) |
 | `rq` | which question |
-| `platform`, `thread_id`, `post_id` | where the post is in the archive (`threads/<platform>/<thread_id>.md`) |
+| `platform`, `thread_id`, `post_id` | where the post is in the archive (`threads/<platform>/<thread_id>.md`, not in git); the post itself is on the platform |
 | `author`, `is_echo` | who wrote it; Echo's own posts are self-reports and should be weighed as such |
 | `scope` | `echo` if the post is part of Echo's conversation, `background` if it's from elsewhere in the thread |
 | `stance` | `supports`, `complicates` or `contradicts` the question's premise; `method` for a proposed test design; `position` for a design argument (mainly RQ5); `context` for background |
