@@ -95,7 +95,7 @@ def finding_1(posts, comments):
     print("|---|---|---|---|---|")
     for p in own:
         group = under[p["post_id"]]
-        print(f"| {p['posted_pacific'][5:16]} | {p['submolt']} | [{p['title']}](../threads/moltbook/{p['post_id']}.md)"
+        print(f"| {p['posted_pacific'][5:16]} | {p['submolt']} | [{p['title']}](https://www.moltbook.com/post/{p['post_id']})"
               f" | {len(group)} | {sum(c['level'] > 0 for c in group)} |")
 
 

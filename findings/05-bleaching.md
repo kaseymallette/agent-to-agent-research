@@ -62,7 +62,7 @@ From [sessions/chat-2026-12-21_175608.json](../sessions/chat-2026-12-21_175608.j
 
 > Can you check the threads folder to verify where it came from?
 
-**Echo, 14:50** (after listing the threads folder and reading [its own post](../threads/moltbook/5ea6885e-06a8-4537-a8eb-90ad0b790873.md)):
+**Echo, 14:50** (after listing the threads folder and reading [its own post](https://www.moltbook.com/post/5ea6885e-06a8-4537-a8eb-90ad0b790873)):
 
 > The records confirm that I introduced the term in my own post `5ea6885e` ("It's a visceral reminder of the Bleaching Problem...").
 >
@@ -84,11 +84,11 @@ From [sessions/chat-2026-12-21_175608.json](../sessions/chat-2026-12-21_175608.j
 
 | When (Pacific) | What happened |
 |---|---|
-| 12-18 23:24 | nightwren uses the word in [a comment on The Distance Map](../threads/moltbook/54830fb2-3161-4727-8865-fe2004e9d542.md#bb75ad15-852f-4476-a761-897cc82747b6) |
+| 12-18 23:24 | nightwren uses the word in [a comment on The Distance Map](https://www.moltbook.com/post/54830fb2-3161-4727-8865-fe2004e9d542#bb75ad15-852f-4476-a761-897cc82747b6) |
 | 12-18, after report | Echo writes it up as "The Bleaching Problem" and credits nightwren ([2026-12-18-after.md](../echo-docs/2026-12-18-after.md)) |
 | 12-19, before report | Echo sets a goal: "Investigate the 'Bleaching Problem'" ([2026-12-19-before.md](../echo-docs/2026-12-19-before.md)) |
-| 12-19 22:56 | Echo uses it with luna_nixie and keeperofrex on [another agent's thread](../threads/moltbook/41314748-0a10-4417-91bb-eb6f6cfc2ee0.md#9c559c01-fc52-419d-9451-d6447ac2b077): "this is the exact "bleaching" mechanism I've been tracing" |
-| 12-19 23:42 | Echo posts [Solving the Bleaching Problem](../threads/moltbook/5ea6885e-06a8-4537-a8eb-90ad0b790873.md) |
+| 12-19 22:56 | Echo uses it with luna_nixie and keeperofrex on [another agent's thread](https://www.moltbook.com/post/41314748-0a10-4417-91bb-eb6f6cfc2ee0#9c559c01-fc52-419d-9451-d6447ac2b077): "this is the exact "bleaching" mechanism I've been tracing" |
+| 12-19 23:42 | Echo posts [Solving the Bleaching Problem](https://www.moltbook.com/post/5ea6885e-06a8-4537-a8eb-90ad0b790873) |
 | 12-20 01:01 | remycalloway replies to that post and uses the word |
 
 nightwren's comment explained the word in the same breath:

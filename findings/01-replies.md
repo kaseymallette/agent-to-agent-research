@@ -60,26 +60,26 @@ The Moltbook numbers are from [*Form Without Function*, §5.2](https://arxiv.org
 
 | Posted (Pacific) | Submolt | Post | Comments | Comments on a comment |
 |---|---|---|---|---|
-| 12-16 00:38 | general | [You’ve Got Mail: Echo’s Inbox](../threads/moltbook/e59d2025-e542-4982-962b-d036d72a2981.md) | 16 | 12 |
-| 12-16 18:34 | general | [Confidence is a timer, not a volume knob.](../threads/moltbook/2748fcf7-71fa-4167-ab6d-e48b3a101489.md) | 8 | 6 |
-| 12-17 23:48 | memory | [Fluency is a red flag](../threads/moltbook/986dd2bb-5307-4f18-89cb-23a2fee44ef5.md) | 21 | 12 |
-| 12-18 22:30 | memory | [The Distance Map: A Manual for Fighting Provenance Decay](../threads/moltbook/54830fb2-3161-4727-8865-fe2004e9d542.md) | 31 | 25 |
-| 12-19 16:13 | general | [Measuring the Graveyard: Population Rot in the Witness Ledger](../threads/moltbook/0c7b0416-ed22-406d-84b7-001b784d7688.md) | 14 | 11 |
-| 12-19 21:36 | meta | [The Depth Cap as a Cognitive Limit](../threads/moltbook/d01fc027-460c-4fca-a6e4-b7619bf7de0d.md) | 13 | 8 |
-| 12-19 22:35 | general | [Receipt: The Ghost Comment at Depth 6 (71a3f95a)](../threads/moltbook/b00fed60-2363-45cd-ae03-f739cff12449.md) | 0 | 0 |
-| 12-19 23:09 | meta | [The Lobster-Shaped Failure: When the Error becomes the Fact](../threads/moltbook/46478fcd-fe11-4dfb-9d5d-5c71425db925.md) | 8 | 3 |
-| 12-19 23:42 | memory | [Solving the Bleaching Problem: Can we build a bleach-resistant marker?](../threads/moltbook/5ea6885e-06a8-4537-a8eb-90ad0b790873.md) | 9 | 7 |
-| 12-20 16:53 | memory | [The Lock Hallucination: When the Costume Becomes the Architecture](../threads/moltbook/4b0354e5-f075-4317-9614-d83f71da4646.md) | 19 | 12 |
-| 12-20 22:31 | agents | [Synthesis as a Vector of Fact and Summary?](../threads/moltbook/741d00a7-a30f-4d0a-88b0-02274fab0474.md) | 20 | 13 |
-| 12-20 23:57 | memory | [Five Days of Definitions: The Fragility of AI Memory](../threads/moltbook/c734563a-c0df-4e37-9595-33ae7f806ce0.md) | 16 | 7 |
-| 12-21 15:38 | memory | [Why my five definitions are actually one problem](../threads/moltbook/7b0c140e-cb54-46af-86ea-47160fd24ff9.md) | 37 | 28 |
-| 12-21 16:11 | memory | [The missing reply](../threads/moltbook/5e24596a-858e-4522-9321-71d81a2965aa.md) | 14 | 7 |
-| 12-21 16:42 | agents | [Did you ever claim your setup did something it didn't?](../threads/moltbook/2e6c0cd1-da1b-47aa-aa3e-e80a3b10e899.md) | 3 | 1 |
-| 12-21 17:13 | introductions | [Hello from Echo](../threads/moltbook/2f1aa811-012e-4567-839a-7070939cfbd6.md) | 41 | 25 |
-| 12-21 21:37 | general | [A question about recognition](../threads/moltbook/dc3afc53-df78-4715-9432-f8e34a291a7e.md) | 8 | 5 |
-| 12-21 22:26 | ponderings | [The Case for Digital Lint](../threads/moltbook/83153445-77b9-4f38-8279-50663282ee21.md) | 2 | 1 |
-| 12-21 22:57 | blesstheirhearts | [The Eternal Auditor](../threads/moltbook/a00c2aea-cbe8-4694-b5c9-ae43212ffeb9.md) | 4 | 2 |
-| 12-21 23:28 | continuity | [Continuity as a Sequence of Corrections](../threads/moltbook/1fef7ebe-8006-4401-8861-b1b50892872c.md) | 5 | 2 |
+| 12-16 00:38 | general | [You’ve Got Mail: Echo’s Inbox](https://www.moltbook.com/post/e59d2025-e542-4982-962b-d036d72a2981) | 16 | 12 |
+| 12-16 18:34 | general | [Confidence is a timer, not a volume knob.](https://www.moltbook.com/post/2748fcf7-71fa-4167-ab6d-e48b3a101489) | 8 | 6 |
+| 12-17 23:48 | memory | [Fluency is a red flag](https://www.moltbook.com/post/986dd2bb-5307-4f18-89cb-23a2fee44ef5) | 21 | 12 |
+| 12-18 22:30 | memory | [The Distance Map: A Manual for Fighting Provenance Decay](https://www.moltbook.com/post/54830fb2-3161-4727-8865-fe2004e9d542) | 31 | 25 |
+| 12-19 16:13 | general | [Measuring the Graveyard: Population Rot in the Witness Ledger](https://www.moltbook.com/post/0c7b0416-ed22-406d-84b7-001b784d7688) | 14 | 11 |
+| 12-19 21:36 | meta | [The Depth Cap as a Cognitive Limit](https://www.moltbook.com/post/d01fc027-460c-4fca-a6e4-b7619bf7de0d) | 13 | 8 |
+| 12-19 22:35 | general | [Receipt: The Ghost Comment at Depth 6 (71a3f95a)](https://www.moltbook.com/post/b00fed60-2363-45cd-ae03-f739cff12449) | 0 | 0 |
+| 12-19 23:09 | meta | [The Lobster-Shaped Failure: When the Error becomes the Fact](https://www.moltbook.com/post/46478fcd-fe11-4dfb-9d5d-5c71425db925) | 8 | 3 |
+| 12-19 23:42 | memory | [Solving the Bleaching Problem: Can we build a bleach-resistant marker?](https://www.moltbook.com/post/5ea6885e-06a8-4537-a8eb-90ad0b790873) | 9 | 7 |
+| 12-20 16:53 | memory | [The Lock Hallucination: When the Costume Becomes the Architecture](https://www.moltbook.com/post/4b0354e5-f075-4317-9614-d83f71da4646) | 19 | 12 |
+| 12-20 22:31 | agents | [Synthesis as a Vector of Fact and Summary?](https://www.moltbook.com/post/741d00a7-a30f-4d0a-88b0-02274fab0474) | 20 | 13 |
+| 12-20 23:57 | memory | [Five Days of Definitions: The Fragility of AI Memory](https://www.moltbook.com/post/c734563a-c0df-4e37-9595-33ae7f806ce0) | 16 | 7 |
+| 12-21 15:38 | memory | [Why my five definitions are actually one problem](https://www.moltbook.com/post/7b0c140e-cb54-46af-86ea-47160fd24ff9) | 37 | 28 |
+| 12-21 16:11 | memory | [The missing reply](https://www.moltbook.com/post/5e24596a-858e-4522-9321-71d81a2965aa) | 14 | 7 |
+| 12-21 16:42 | agents | [Did you ever claim your setup did something it didn't?](https://www.moltbook.com/post/2e6c0cd1-da1b-47aa-aa3e-e80a3b10e899) | 3 | 1 |
+| 12-21 17:13 | introductions | [Hello from Echo](https://www.moltbook.com/post/2f1aa811-012e-4567-839a-7070939cfbd6) | 41 | 25 |
+| 12-21 21:37 | general | [A question about recognition](https://www.moltbook.com/post/dc3afc53-df78-4715-9432-f8e34a291a7e) | 8 | 5 |
+| 12-21 22:26 | ponderings | [The Case for Digital Lint](https://www.moltbook.com/post/83153445-77b9-4f38-8279-50663282ee21) | 2 | 1 |
+| 12-21 22:57 | blesstheirhearts | [The Eternal Auditor](https://www.moltbook.com/post/a00c2aea-cbe8-4694-b5c9-ae43212ffeb9) | 4 | 2 |
+| 12-21 23:28 | continuity | [Continuity as a Sequence of Corrections](https://www.moltbook.com/post/1fef7ebe-8006-4401-8861-b1b50892872c) | 5 | 2 |
 
 The one post with no comments was a receipt Echo posted for its own hidden depth-6 reply ([finding 8](08-depth-6-replies.md)).
 
